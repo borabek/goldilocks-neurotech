@@ -91,7 +91,15 @@ python src/external_eval.py score        # re-score the pre-registered external 
 python analysis/benchmark.py             # the paper's main table and ranking test
 python paper/make_numbers.py && python paper/make_figures.py   # regenerate the paper's numbers and figures
 python src/make_viewer.py                # results/viewer/index.html: every test night, all models, guard verdicts
+sh scripts/fetch_boas_psg.sh             # the BOAS PSG recordings (about 3 GB, not in the repository)
+python analysis/boas_psg_channels.py prepare data/boas   # then: score, then report
 ```
+
+`analysis/boas_psg_channels.py` is the pre-registered test that runs the frozen models on the PSG
+channels of the same BOAS test nights, with the people, the labels and the epoch grid held fixed, so
+that the recorder is the only thing that changes. Its result is
+[`results/boas_psg/boas_psg_result.json`](results/boas_psg/boas_psg_result.json).
+
 
 The raw recordings are not in the repository. `scripts/fetch_external_data.py`,
 `scripts/fetch_dodh_compact.py` and `node scripts/acquire.mjs` download them;

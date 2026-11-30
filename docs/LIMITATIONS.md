@@ -13,6 +13,13 @@ section is a short version of this.
   any sleep disorder in particular.
 - **One headband.** Every headband model was trained on a single device. Whether the findings hold for
   other headbands is not tested.
+- **What the PSG channel test does and does not show.** Running the frozen models on BOAS's own PSG
+  recordings changes the amplifier, the electrodes and their position with the people, the nights and
+  the labels held fixed, and the headband models score as they did on the headband. Both recordings
+  were made in the same laboratory on the same night, the reference labels were scored on those PSG
+  signals, and 20 people rule out a drop the size of the DOD-H one but not a small one. The test says
+  the recorder is not what breaks these models; it does not say which of population, scorers, scoring
+  rules, derivation or recording length does, because the external datasets change all of them at once.
 - **Rank correlations are imprecise.** Eight frozen models, or 19 with retrained models and extra seeds,
   give wide uncertainty on Kendall's tau. Five of the 19 are seeds of one recipe with nearly identical
   BOAS kappa, which pulls tau towards zero, and the person-resampled intervals are shrunk towards zero

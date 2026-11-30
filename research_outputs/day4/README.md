@@ -1,7 +1,9 @@
-# Day 4 (30 November 2026): a guard, a viewer, and a cold read of the paper
+# Day 4 (30 November 2026): a guard, a viewer, a cold read, and the test that changed the paper
 
-Everything here is exploratory. The guard was designed after every external result was known, so its
-numbers describe how it would have behaved, not how well it predicts anything new.
+Everything here is exploratory except the PSG channel test in the last section, which was
+pre-registered before its data was opened and which contradicted three of its four predictions.
+The guard was designed after every external result was known, so its numbers describe how it would
+have behaved, not how well it predicts anything new.
 
 ## A label-free shift guard (`src/shift_check.py`)
 
@@ -80,3 +82,56 @@ would push on. The changes made:
   something measured here.
 
 `scripts/verify_claims.py` passes on the revised paper.
+
+## The same nights on the PSG amplifier (`analysis/boas_psg_channels.py`)
+
+Reading the paired-PSG proposal in `roadmap/` made it obvious that part of that study needs no lab
+and no money. BOAS recorded a full PSG at the same time as the headband and publishes both, and the
+expert scoring in `sub-*_task-Sleep_acq-psg_events.tsv` is already this project's reference. So the
+frozen models can be run on the PSG channels of the same 20 test people with the people, the nights,
+the epoch grid and the labels all held fixed. Only the amplifier (Micromed instead of Bitbrain), the
+electrodes (gel cup instead of dry forehead) and their position change.
+
+Pre-registered first, pushed before any PSG signal was read (`PREREGISTRATION.md`, last addendum).
+Every file was checked against the SHA-256 in the pinned OpenNeuro commit's annex pointer before use.
+
+| Model | Headband kappa | PSG frontal (F3, F4 vs M1) | Paired change |
+| --- | --- | --- | --- |
+| v2 | 0.661 | 0.651 | -0.010 [-0.080, 0.047], p 0.82 |
+| CNN | 0.728 | 0.740 | +0.012 [-0.021, 0.043], p 0.45 |
+| YASA | 0.532 | 0.604 | **+0.072 [0.028, 0.122]** |
+
+Three of the four pre-registered predictions were contradicted. The headband models do not notice the
+device change at all. YASA, trained on clinical PSG, improves on it, which is both expected and a
+check that the PSG input is being read correctly.
+
+Two secondary results:
+
+- **Placement costs more than hardware.** Moving to central channels (C3, C4) costs the CNN -0.123
+  [-0.177, -0.069] and v2 -0.043 [-0.086, -0.002]. Real, but a fraction of the external gaps.
+- **The guard does not fire on a genuine device change.** The amplitude check fired on 1 of 20 frontal
+  PSG recordings, against 24 of 25 on DOD-H. So it is not detecting "a new recorder"; it is detecting
+  something specific to DOD-H.
+
+A fairness check: the headband's quality rule keeps fewer epochs than the PSG's on some nights, so the
+comparison was repeated on the 17,711 epochs both inputs score. Same answer (v2 -0.017, CNN +0.011).
+
+### What this does to the paper
+
+The pre-registration said that if the drop were small, the people, the scorers and the scoring rules
+carry most of the DOD-H and HMC gap, the paper's emphasis on the device is too strong, and the
+Discussion gets rewritten. That is what happened:
+
+- The title changed from "Held-out people are not a new device" to "The recorder is not what breaks
+  it", because the old one asserts the thing this test contradicts.
+- A new Results section reports the test and its failed predictions.
+- The Discussion now says plainly that "device shift" was my own framing until this test, and that the
+  external collapse belongs to what else changes with the dataset. It also says the study cannot
+  apportion the blame between population, scorers and rules, because its datasets change all of them
+  together, and names the two experiments that would (one dataset rescored by another laboratory's
+  scorers; one device used in two populations).
+- Limitations notes what this test does not show: one laboratory, one night per person, labels scored
+  on the PSG signals themselves, and 20 people, which rules out a DOD-H-sized drop but not a small one.
+
+The honest summary is that the paper's practical rule survives and its explanation did not. A score on
+held-out people still fails to predict a new dataset. The reason is not the hardware.

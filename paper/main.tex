@@ -12,7 +12,7 @@
 \setlist{nosep,leftmargin=*}
 \input{numbers}
 
-\title{\Large\bfseries Held-out people are not a new device:\\a pre-registered test of forehead-EEG sleep staging on unseen recorders}
+\title{\Large\bfseries The recorder is not what breaks it:\\a pre-registered test of forehead-EEG sleep staging on unseen datasets}
 \author{Bora Bayrakci\\[1pt]\small University of Essex\\\small\texttt{ilbanbora@gmail.com}}
 \date{\small Preprint, November 2026. Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
 
@@ -30,7 +30,13 @@ and $\val{rank}{hmc}{tau}$, and adding retrained models and extra seeds did not 
 YASA, trained on clinical recordings, came last on the headband and beat every headband model on all
 three clinical-style datasets: what a model was trained on mattered more than how it ranked at home.
 A label-free gain correction helped where the amplitude mismatch was large (DOD-H) and hurt where it
-was small (HMC). The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
+was small (HMC). A second pre-registered test then separated the recorder from everything else, by
+scoring the same nights from the full PSG that BOAS recorded beside the headband: with the people,
+the nights and the expert labels held fixed, changing the amplifier and the electrodes moved v2 by
+$\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by
+\val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}]. Three of that test's
+four predictions were contradicted: the recorder is not what breaks these models, and the external
+collapse belongs to the people, the scorers and the scoring rules that change with it. The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
 power to recognise it, but a retraining meant to break that habit did not survive replication. The
 reason is the main warning of the paper: with data and recipe fixed, the training seed alone moved
 Sleep-EDF wake recall between \val{seeds}{sleep_edf_wake_recall}{min} and
@@ -215,6 +221,50 @@ night recordings, though the CNN still misses between a third and a half of it.
 second: choosing by in-domain score did not find the models that travel, and amplitude correction
 explained part of the drop on only one of the two new datasets.
 
+\subsection{Changing only the recorder costs nothing}
+\label{sec:psg}
+
+Every comparison above changes the recorder together with the people, the laboratory, the scorers and
+the scoring rules, so none of them can say how much of the drop the recorder itself causes. BOAS can,
+because it recorded a full PSG at the same time as the headband and publishes both. Running the frozen
+models on the PSG channels of the same \val{psg}{all}{people} test people holds the people, the nights,
+the epoch grid and the expert labels fixed and changes only the amplifier, the electrodes and their
+placement. The design, the predictions and the thresholds were fixed before any PSG signal was read;
+the labels, however, are the same expert scoring used everywhere else in this paper, so this is a blind
+test of the models and not of the labels.
+
+The headband models do not notice. On the frontal PSG channels (F3 and F4 against M1, the closest
+equivalent of the headband's position) v2 moves by $\val{psg}{v2}{change}$
+[$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by \val{psg}{cnn}{change}
+[$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}]; neither interval excludes zero, and after
+Holm correction both p-values are \val{psg}{v2}{p_holm}. This is a real change of device: a different
+manufacturer's amplifier, gel cup electrodes instead of dry ones, and an estimated gain of
+\val{psg}{all}{gain}. The headband's quality check keeps fewer epochs than the PSG's on some nights,
+so the comparison was repeated on the \val{psg}{matched}{epochs} epochs that both inputs score, with
+the same answer (v2 $\val{psg}{matched_v2}{change}$, CNN \val{psg}{matched_cnn}{change}).
+
+Two things do move. YASA, which was trained on clinical PSG, gains \val{psg}{yasa}{change}
+[\val{psg}{yasa}{change_lo}, \val{psg}{yasa}{change_hi}] when it finally sees a PSG amplifier, which
+is what one would expect and a check that the PSG input is being read correctly. And moving the
+electrodes from frontal to central (C3 and C4) costs the CNN $\val{psg}{place_cnn}{change}$
+[$\val{psg}{place_cnn}{change_lo}$, $\val{psg}{place_cnn}{change_hi}$] and v2
+$\val{psg}{place_v2}{change}$ [$\val{psg}{place_v2}{change_lo}$,
+$\val{psg}{place_v2}{change_hi}$]: where the electrode sits matters more than what records it, though
+even that is far smaller than the external gaps in Table~\ref{tab:bench}.
+
+A label-free guard built afterwards from the training nights, which withholds v2's sleep-time figure
+when a recording's amplitude falls outside the range seen in training, fires on
+\val{psg}{guard}{amplitude} of the \val{psg}{all}{people} frontal PSG recordings, against 24 of 25 on
+DOD-H. Whatever it detects there, it is not ``a different recorder''.
+
+Three of the four pre-registered predictions were therefore contradicted, and the conclusion of this
+paper has to be stated more carefully than its external results alone would suggest. Swapping the
+recorder under otherwise identical conditions is harmless. The collapse on DOD-H and HMC comes from
+what the headband test never varied: different people (healthy volunteers, then patients), different
+scorers and scoring rules, a different derivation and electrode position, different recording lengths
+and each laboratory's own filtering. The practical rule survives --- a score on held-out people does
+not transfer to a new dataset --- but the reason is not the hardware.
+
 \subsection{Why the CNNs lose wake}
 
 Several explanations fell away on Sleep-EDF. Changing the normalisation window or rescaling the input
@@ -325,6 +375,18 @@ alone. The CNNs are built to ignore amplitude and fail on wake instead, partly b
 high-frequency wake cue that clinical frontal channels carry less of. Neither failure showed up on
 held-out headband people.
 
+What the lesson is \emph{not} about is hardware, and I only learned that by testing it
+(Section~\ref{sec:psg}). ``Device shift'' is the natural way to describe the drop, and it is the way I
+described it until the PSG channels of the same nights showed otherwise: swap the amplifier and the
+electrodes under otherwise identical conditions and both headband models score as they did before.
+Electrode position costs something, but a tenth of a kappa, not half of one. Whatever else a new
+dataset brings --- a different population, different scorers, different rules, different lengths,
+another laboratory's filtering --- is doing the work, and this study cannot say in what proportion,
+because its external datasets change all of them at once. Separating them needs recordings made for
+the purpose: the same people scored by two groups of scorers, and the same device used in two
+populations. Until then, ``validate on data that looks like the deployment setting'' should be read
+as the whole setting, not the recorder in it.
+
 The seed result is the one I would most like someone else to check. Five networks that are
 indistinguishable on the headband differ by more than a factor of three in how much wake they find on
 Sleep-EDF.
@@ -336,7 +398,8 @@ however carefully its in-domain score was measured.
 recording falls outside the training conditions, and a viewer that shows when it does. On the research
 side: train the sleep-window detector on data with real daytime wake, replace the single gain statistic
 with a detector that uses several features, repeat the ranking test with more model families and more
-seeds, and validate on paired headband and PSG nights recorded for the purpose. Further out, the daytime
+seeds, and, most of all, take apart what the PSG test leaves bundled together, by rescoring one
+dataset with another laboratory's scorers and by recording one device in two populations. Further out, the daytime
 half of the original idea, attention during a focus task, needs its own consented recordings and ethics
 approval.
 
@@ -348,7 +411,16 @@ clinical sample, but a small one. Rank correlations over this many models are im
 intervals show. The frozen CNN numbers come from one training seed, and the seed check shows how much
 that matters. DOD-H's signals are band-limited compared with the others, which I noted before scoring
 but which still muddies the H2 reading there. The H2 thresholds I chose turned out to sit either side of
-the values observed, which made a mixed verdict likely. Nothing here supports clinical use.
+the values observed, which made a mixed verdict likely.
+
+The PSG comparison has limits of its own. Both recordings were made in the same laboratory, by the
+same company, on the same night, so it isolates the recorder but says nothing about a recorder used
+somewhere else. The reference labels were scored on those PSG signals, which if anything favours the
+PSG input; the headband models still matched their headband scores on it. Twenty people is enough to
+rule out a drop of the size seen on DOD-H, not a small one: the intervals admit changes of a few
+hundredths of a kappa in either direction. And the PSG montage was chosen to resemble the headband's
+position, so ``the recorder'' here means the amplifier and the electrodes, with placement reported
+separately. Nothing here supports clinical use.
 
 \section*{Data and code availability}
 The repository linked above holds all code, the frozen models, every saved prediction and metric file,
@@ -389,6 +461,17 @@ Family gap, macro-F1 & mixed: $-0.149$ & closes: $-0.034$ [$-0.075$, 0.005] \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The PSG channel test of Section~\ref{sec:psg} was pre-registered separately, on 30 November 2026,
+before any PSG signal was read. Its four predictions: (1) both headband models drop ---
+\textbf{contradicted}, neither interval excludes zero; (2) the drop is at least half the size of the
+DOD-H drop, 0.275 for v2 and 0.216 for the CNN --- \textbf{contradicted}; (3) YASA does not drop ---
+\textbf{supported}, it gained \val{psg}{yasa}{change} [\val{psg}{yasa}{change_lo},
+\val{psg}{yasa}{change_hi}]; (4) the amplitude guard fires on at least 15 of the 20 recordings ---
+\textbf{contradicted}, it fired on \val{psg}{guard}{amplitude}. Secondary, with no threshold set:
+applying the q75 gain correction to the PSG input changed v2 by $\val{psg}{gaincal}{change}$
+[$\val{psg}{gaincal}{change_lo}$, \val{psg}{gaincal}{change_hi}], so it neither helped nor clearly
+hurt where the mismatch was mild, which matches the HMC reading.
 
 \subsection{Checks added after the pre-registered result}
 These were logged as addenda before they were run. Holm correction across the six wake tests of the
