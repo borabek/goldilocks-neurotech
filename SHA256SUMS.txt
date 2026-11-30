@@ -330,7 +330,7 @@ af82192201108cf9c0c63d36065730b8178aed84c639f0b688317b663cf6784a  ./data/release
 34feff9871eeead6b29dda957ec3dc0e65661dbc204b156b3826ce4e39a9e22b  ./data/release/mp_dataset_processed.xlsx
 eddff082070d8d4bd8cd78cb0f191a5f1f2dbded468e2bcb5a411e58148332cd  ./data/source_tree.json
 d419d201ff6204de9906d2fb580dad8e102124f0e803464c66e1979ddc7e11a6  ./docs/DATA_SOURCES.md
-4af11370bded0ef5bf82b531971eba1f745dfa11a3cfaee635e2ded052c29361  ./docs/LAYOUT.md
+5209cb0c27b38727f76d2fb5e57ec01240e0df2e5a251374436c4d981a88da37  ./docs/LAYOUT.md
 0ec5bf9b5703c9bd0054e85008f275bb6379715cd826e024e5a26a296d8fd561  ./docs/LIMITATIONS.md
 7d278e012318a6f5ef370959b5fa718ca070142e461fb0be61ad7dab892889a0  ./docs/REPRODUCIBILITY.md
 d7658c2d938c824b84f6bf53bd87698430881a240a878a34c83d160ce24f03ce  ./docs/model_cards/cnn.md
@@ -342,7 +342,6 @@ b6c7992d01a5bfa4573a818b32c6c826984ee615af31af3bcabfeb648c60a002  ./hackathon/BU
 6332906e388ab6b51a00d7e6fce51b45be5e4747b24cad02ab5e88f75da64e36  ./hackathon/README.md
 118f51f93fcab64c5351300c1754db673dfedaf2ff720b9e084a9a586f9edfc0  ./hackathon/README_V2.md
 a37309d0c3ed7c23c96299dee3c55eff5e97fe6f2e9208079bf5247217bf3a19  ./hackathon/START_HERE.md
-60f6a3b53de79bda6e7a1d9061659cafb5453a61ee6b40365da8c866f9624a96  ./hackathon/demo/Goldilocks_backup_demo.mp4
 7563a8a551c0e9dd80f01b7dfcd9f177af2a96f91626fcaacdfd246508d544b8  ./hackathon/demo/demo.sh
 6c061247a04791e03e8499a95d724ab1b9eb9ea9b21d6458ee2d7d69d08661ef  ./hackathon/demo/demo_video.html
 03700c0bc6a8b4c175d4e013b03f1c435f48dd825639ba47a5ae43e1c5ada481  ./hackathon/demo/demo_video_v2.html

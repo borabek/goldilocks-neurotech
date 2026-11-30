@@ -14,6 +14,10 @@ place: `pipeline.py`, `v2_model.py`, `yasa_evaluate.py`, `protocol.json`, `v2_pr
 `preregistration_hashes.json`, and everything under `analysis/`, `data/` and `results/` (apart from
 the hackathon demo video, which went to `hackathon/demo/`).
 
+Removed on 30 November 2026: `hackathon/demo/Goldilocks_backup_demo.mp4`, the hackathon's backup
+demo video (it was at `results/yasa/Goldilocks_backup_demo.mp4` before the reorganisation). It is
+still in the git history.
+
 Removed: `plan/GOLDILOCKS_Plan_Rev17.md` and `plan/GOLDILOCKS_Plan_Rev18.md` (superseded by
 revision 19, now `hackathon/plan/GOLDILOCKS_Plan_Rev19.md`), and `upload.log` / `upload.exit`
 (a failed upload attempt with no other content). All four are still in the git history.
@@ -27,7 +31,6 @@ revision 19, now `hackathon/plan/GOLDILOCKS_Plan_Rev19.md`), and `upload.log` / 
 | `QA_CARD.md` | `hackathon/QA_CARD.md` |
 | `README_V2.md` | `hackathon/README_V2.md` |
 | `START_HERE.md` | `hackathon/START_HERE.md` |
-| `results/yasa/Goldilocks_backup_demo.mp4` | `hackathon/demo/Goldilocks_backup_demo.mp4` |
 | `demo.sh` | `hackathon/demo/demo.sh` |
 | `demo_video.html` | `hackathon/demo/demo_video.html` |
 | `demo_video_v2.html` | `hackathon/demo/demo_video_v2.html` |
