@@ -24,10 +24,11 @@ Sleep stagers for wearable EEG are usually picked by how well they do on held-ou
 the same device. I wanted to know whether that score tells you anything about a different device.
 I trained two kinds of model on a two-channel forehead headband (BOAS), froze them, and tested them
 on Sleep-EDF and, under an analysis plan committed before any label was opened, on DOD-H and 25
-recordings from HMC. Across \val{rankx}{all}{models} headband models the in-domain ranking said little
-about the external one: Kendall's $\tau$ ranged from $\val{rankx}{sleep_edf}{tau}$ to
-$\val{rankx}{dodh}{tau}$, and every 95\% interval included zero. YASA, a stager trained on clinical
-recordings and never shown the headband, beat the best headband model on all three new datasets.
+recordings from HMC. The in-domain ranking was not a reliable guide to the external one: across the
+eight frozen headband models Kendall's $\tau$ was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$
+and $\val{rank}{hmc}{tau}$, and adding retrained models and extra seeds did not change the picture.
+YASA, trained on clinical recordings, came last on the headband and beat every headband model on all
+three clinical-style datasets: what a model was trained on mattered more than how it ranked at home.
 A label-free gain correction helped where the amplitude mismatch was large (DOD-H) and hurt where it
 was small (HMC). The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
 power to recognise it, but a retraining meant to break that habit did not survive replication. The
@@ -150,14 +151,19 @@ first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa}, ahead of v2
 (\val{boas}{v2}{kappa}) and YASA (\val{boas}{yasa}{kappa}). On every external dataset the order changes.
 Across the eight frozen headband models, Kendall's $\tau$ between BOAS kappa and external kappa was
 $\val{rank}{sleep_edf}{tau}$ on Sleep-EDF, $\val{rank}{dodh}{tau}$ on DOD-H and $\val{rank}{hmc}{tau}$
-on HMC. Eight models is a small sample, so I widened the test to all \val{rankx}{all}{models}
-headband-trained models with predictions everywhere, adding the retrained CNNs and the extra seeds
-(planned and logged before it ran). The correlations became $\val{rankx}{sleep_edf}{tau}$,
-$\val{rankx}{dodh}{tau}$ and $\val{rankx}{hmc}{tau}$, and their 95\% intervals, from resampling people,
-all include zero: [$\val{rankx}{sleep_edf}{tau_lo}$, $\val{rankx}{sleep_edf}{tau_hi}$],
-[$\val{rankx}{dodh}{tau_lo}$, $\val{rankx}{dodh}{tau_hi}$] and [$\val{rankx}{hmc}{tau_lo}$,
-$\val{rankx}{hmc}{tau_hi}$]. The model with the best BOAS kappa came \val{rankx}{sleep_edf}{bestrank}th,
-\val{rankx}{dodh}{bestrank}th and \val{rankx}{hmc}{bestrank}rd of \val{rankx}{all}{models}. The
+on HMC, none of them positive enough to choose by. Eight is a small sample, so I widened the test to
+all \val{rankx}{all}{models} headband-trained models with predictions everywhere, adding the retrained
+CNNs and the extra seeds (planned and logged before it ran). The correlations became
+$\val{rankx}{sleep_edf}{tau}$, $\val{rankx}{dodh}{tau}$ and $\val{rankx}{hmc}{tau}$ ($p$ =
+\val{rankx}{sleep_edf}{p}, \val{rankx}{dodh}{p} and \val{rankx}{hmc}{p}). This wider test needs two
+caveats. Five of the models are seeds of one recipe whose BOAS kappas differ by less than 0.01, so
+their order on BOAS is close to arbitrary, which pulls $\tau$ towards zero; and the intervals from
+resampling people ([$\val{rankx}{sleep_edf}{tau_lo}$, $\val{rankx}{sleep_edf}{tau_hi}$],
+[$\val{rankx}{dodh}{tau_lo}$, $\val{rankx}{dodh}{tau_hi}$], [$\val{rankx}{hmc}{tau_lo}$,
+$\val{rankx}{hmc}{tau_hi}$]) are shrunk towards zero by the same noise. I read it as support for the
+eight-model result, not as a separate test. Either way, the model with the best BOAS kappa came
+\val{rankx}{sleep_edf}{bestrank}th, \val{rankx}{dodh}{bestrank}th and \val{rankx}{hmc}{bestrank}rd of
+\val{rankx}{all}{models}. The
 class-balanced CNN, the weakest of the frozen models on BOAS (\val{boas}{cnn_balanced}{kappa}), was the
 best headband model on DOD-H (\val{dodh}{cnn_balanced}{kappa}) and HMC (\val{hmc}{cnn_balanced}{kappa}).
 
@@ -168,7 +174,8 @@ comparison, its kappa was higher by \val{rankx}{sleep_edf}{yasadiff}
 \val{rankx}{dodh}{yasadiff} [\val{rankx}{dodh}{yasadiff_lo}, \val{rankx}{dodh}{yasadiff_hi}] on DOD-H
 and \val{rankx}{hmc}{yasadiff} [\val{rankx}{hmc}{yasadiff_lo}, \val{rankx}{hmc}{yasadiff_hi}] on HMC.
 On DOD-H its kappa of \val{dodh}{yasa}{kappa} sits just under the range of the individual human
-scorers, each compared with the consensus of the other four (0.690 to 0.789).
+scorers, each compared with the consensus of the other four (0.690 to 0.789); YASA is compared with
+the consensus of all five, so the two are close but not identical references.
 
 \begin{figure}[t]
 \centering
@@ -215,10 +222,12 @@ moved the CNN's macro-F1 by no more than 0.001, as the instance-normalisation ar
 Cropping to a label-free night window hardly helped; only an oracle window built from the labels
 removed the sleep-time error. Feeding it Pz-Oz instead of Fpz-Cz raised wake recall from 0.13 to 0.37,
 still far below the 0.87 it reaches on the headband. Rebuilding the input files from the original
-recordings reproduced them bit for bit, so it is not a preprocessing bug.
+recordings reproduced them bit for bit, which rules out a stale or corrupted cache, though not a flaw in
+the preprocessing itself.
 
 The wake spectrum points somewhere else. Headband wake carries about twice the 16--30\,Hz share of
-Sleep-EDF wake (0.071 against 0.038), which is what forehead muscle activity would do. Taking 16--30\,Hz
+Sleep-EDF wake (0.071 against 0.038). Forehead muscle activity would produce that, but I did not
+measure it. Taking 16--30\,Hz
 out of the frozen CNN's input (Figure~\ref{fig:mech}b) lowers the wake probability of wake epochs on
 every dataset, by two to four times more than it lowers that of sleep epochs. That makes it a genuine
 wake cue, and one the network uses on every device, not only on the headband. Taking out 0.5--4\,Hz has
@@ -305,8 +314,10 @@ different mistakes on the headband.
 The practical lesson is about selection. If a model is going to a new device, choose it on validation
 data that looks like that device, not only on held-out people from the old one. Here the in-domain
 score was close to useless for that choice. The most useful single fact was one the in-domain score
-could not have shown: YASA, trained on many clinical recordings, held up under the change of device,
-and none of the models trained on one headband did.
+could not have shown. YASA was not robust to a change of device either: it was the worst model on the
+headband. It won on the three clinical-style datasets because it had been trained on recordings like
+them. What a model was trained on predicted where it worked far better than how it ranked on held-out
+people from its own device.
 
 The two families broke in different ways. v2 depends on absolute amplitude, so a gross gain mismatch
 wrecks it and a label-free correction repairs much of the damage; a small mismatch is better left

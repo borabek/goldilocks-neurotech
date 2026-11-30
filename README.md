@@ -20,12 +20,13 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
 
 ## What came out
 
-- Picking a model by its headband score doesn't pick the one that travels. Across 19 models trained
-  on the headband, the rank correlation between headband kappa and kappa on a new dataset was
-  between -0.27 and 0.27, and none of the 95% intervals excluded zero. The weakest frozen CNN on
-  the headband was the best headband model on DOD-H and HMC.
-- YASA, which never saw the headband, beat the best headband model on all three new datasets
-  (kappa 0.655 on DOD-H and 0.614 on HMC; the human scorers on DOD-H range from 0.690 to 0.789).
+- Picking a model by its headband score doesn't pick the one that travels. Across the eight frozen
+  headband models, the rank correlation between headband kappa and kappa on a new dataset was -0.43,
+  -0.14 and 0.07; widening the test to 19 models, including retrained ones and extra seeds, did not
+  change that. The weakest frozen CNN on the headband was the best headband model on DOD-H and HMC.
+- What a model was trained on mattered more than its rank at home. YASA, trained on clinical PSG, was
+  the worst model on the headband and the best on all three clinical-style datasets (kappa 0.655 on
+  DOD-H and 0.614 on HMC; the human scorers on DOD-H range from 0.690 to 0.789).
 - A label-free gain correction, fixed in advance, helps v2 where the amplitude mismatch is large
   (DOD-H, estimated gain 4.06) and hurts it where the mismatch is small (HMC, 1.38), where it
   pushes REM over into wake.
@@ -64,7 +65,8 @@ data/                     derived features, selections and manifests (raw record
 results/                  every saved model, prediction and metric
 research_outputs/         dated write-ups of the research rounds
 paper/                    the preprint: LaTeX source, figure and number scripts, built PDF
-docs/                     data sources and licences, model cards, where files moved
+docs/                     reproducibility, limitations, data sources and licences, model cards, where files moved
+roadmap/                  what comes next: studies, regulatory notes, product specs
 hackathon/                the hackathon submission, kept as it was
 neurorelease/             the drug-delivery research track from the hackathon
 ```
@@ -93,7 +95,9 @@ python paper/make_numbers.py && python paper/make_figures.py   # regenerate the 
 The raw recordings are not in the repository. `scripts/fetch_external_data.py`,
 `scripts/fetch_dodh_compact.py` and `node scripts/acquire.mjs` download them;
 `src/build_epoch_cache.py` builds the 64 Hz caches the CNN scripts read. Each script's docstring
-gives its exact command line. Datasets and licences: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+gives its exact command line. Datasets and licences: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md). The full guide, including
+what needs raw data, is [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); everything that limits the
+results is in [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 
 ## How the evidence is kept honest
 
@@ -103,3 +107,8 @@ gives its exact command line. Datasets and licences: [`docs/DATA_SOURCES.md`](do
 - Evaluation is person-level throughout, with paired bootstrap intervals (10,000 resamples) and
   a Holm correction over the confirmatory tests.
 - Results that went against the hypotheses are reported the same way as those that held.
+
+## Licence and citation
+
+Code is MIT-licensed (`LICENSE`); the paper, figures and result files are CC BY 4.0. Third-party data
+keeps its own licence. To cite this work, see `CITATION.cff`. Who did what: `CONTRIBUTIONS.md`.

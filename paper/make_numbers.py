@@ -55,6 +55,7 @@ def main():
         put(f'rankx@{ds}@tau_lo', r['tau_ci95'][0], 2)
         put(f'rankx@{ds}@tau_hi', r['tau_ci95'][1], 2)
         put(f'rankx@{ds}@bestrank', r['boas_best_rank_here'], 0)
+        put(f'rankx@{ds}@p', r['p_value'], 2)
         put(f'rankx@{ds}@yasadiff', r['yasa_minus_best_headband_kappa']['mean_difference'], 3)
         put(f'rankx@{ds}@yasadiff_lo', r['yasa_minus_best_headband_kappa']['ci95'][0], 3)
         put(f'rankx@{ds}@yasadiff_hi', r['yasa_minus_best_headband_kappa']['ci95'][1], 3)

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the preprint."
+title: "Goldilocks: forehead-EEG sleep staging on unseen recorders"
+authors:
+  - family-names: Bayrakci
+    given-names: Bora
+    affiliation: University of Essex
+    email: ilbanbora@gmail.com
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/borabek/goldilocks-neurotech"
+keywords:
+  - sleep staging
+  - EEG
+  - wearable
+  - distribution shift
+  - pre-registration
+preferred-citation:
+  type: report
+  title: "Held-out people are not a new device: a pre-registered test of forehead-EEG sleep staging on unseen recorders"
+  authors:
+    - family-names: Bayrakci
+      given-names: Bora
+  year: 2026
+  month: 11
+  notes: "Preprint. Source and PDF in paper/."
