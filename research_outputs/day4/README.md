@@ -135,3 +135,19 @@ Discussion gets rewritten. That is what happened:
 
 The honest summary is that the paper's practical rule survives and its explanation did not. A score on
 held-out people still fails to predict a new dataset. The reason is not the hardware.
+
+## One-command check from a clean clone (`scripts/clean_clone_check.sh`)
+
+`sh scripts/clean_clone_check.sh` clones the repository fresh from GitHub, installs the pinned
+`requirements.txt` into a new virtual environment, and runs the tests, the claim checker, the v2
+reproduction from the frozen weights and the paper's main table, comparing every regenerated value
+with the committed one. Run on commit `a27d4b7`: 30 tests pass, 588 figures checked with none
+unsupported, all file hashes match, and `benchmark.json` reproduces with 0 of 902 values differing.
+
+Re-running does change six result files, and that is worth being precise about rather than hiding:
+every difference is at the last digit of a double (largest 2.2e-16), which is what floating-point
+arithmetic does on a different machine. The script prints the count and says what size of change is
+acceptable, so anyone checking the repository sees the same thing I did.
+
+The check deliberately leaves out the CNN scripts and the external re-scoring, because they need the
+EEG caches and the JAX environment in `requirements_live.txt`. CI covers those on every push.
