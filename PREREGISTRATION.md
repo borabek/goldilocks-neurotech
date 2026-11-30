@@ -291,3 +291,65 @@ plain CNNs at all seeds, and the lowpass and dropout CNNs at their three seeds. 
 from resampling people within each dataset (10,000 resamples, seed 20261126) and recomputing every
 model's mean kappa and the tau. Also reported: the paired difference in kappa between YASA and the
 best headband model on each external dataset, with its person-level interval.
+
+## Addendum, 30 November 2026: the same nights on the PSG amplifier
+
+Written and pushed before any PSG signal was read. Confirmatory for the predictions below, with one
+honesty note: the PSG **labels** are not new, because the expert scoring in
+`sub-*_task-Sleep_acq-psg_events.tsv` is already the reference for every BOAS number in this project.
+What has never been opened is the PSG **signal**. So this is a blind test of the models, not of the
+labels, and it is labelled that way in the write-up.
+
+**Why.** Every external dataset in this project changes the recorder, the people, the lab, the scorers
+and the scoring rules at once, so the paper cannot say how much of the drop is the device. BOAS
+recorded a headband and a full PSG on the same nights, and both are published (OpenNeuro ds005555,
+`acq-psg`, pinned to commit `face0956`). Running the frozen models on the PSG channels of the same 20
+test people holds the people, the nights, the epoch grid and the expert labels fixed, and changes only
+the amplifier, the electrodes and their placement.
+
+**Data.** The 20 BOAS test people already reported. PSG EDF of the same night, 256 Hz, referenced to
+M1 (left mastoid). Epoch grid, labels and quality rule exactly as in `pipeline.py`: onsets and
+one-based sample bounds from the PSG events file, `stage_hum` as the reference, an epoch good when
+every sample is finite and no channel is flat.
+
+**Three inputs, same code path for each:**
+
+- **headband**: HB_1, HB_2, the already-reported result, reused unchanged as the baseline.
+- **psg_frontal**: PSG_F3, PSG_F4 (both against M1), the closest PSG equivalent to the headband's
+  forehead position.
+- **psg_central**: PSG_C3, PSG_C4, the standard AASM placement, which also changes where on the head
+  the signal comes from.
+
+**Models.** Frozen v2 (`results/v2/frozen_model.joblib`), the frozen plain CNN, and YASA 0.7.0. No
+model is retrained, refitted or recalibrated, and no gain calibration is applied in the primary test.
+YASA takes one channel: PSG_F4 for psg_frontal, PSG_C4 for psg_central, HB_2 for headband.
+
+**Primary test.** For v2 and for the CNN, the per-person Cohen's kappa on psg_frontal minus the same
+person's kappa on headband, over scored epochs. Reported as the mean paired difference with a 95%
+interval and a two-sided p-value from 10,000 person-level bootstrap resamples (seed 20261130), with a
+Holm correction across the two models.
+
+**Predictions, fixed now:**
+
+1. **Both headband models drop.** Supported for a model if the paired interval lies entirely below 0.
+2. **The drop is large, not marginal.** The device alone accounts for at least half of what was seen
+   on DOD-H if the mean drop is at least 0.275 for v2 (half of 0.661 - 0.111) and at least 0.216 for
+   the CNN (half of 0.728 - 0.297). Stated per model.
+3. **YASA does not drop.** YASA was trained on PSG, so moving to a PSG amplifier should not hurt it.
+   Supported if the lower end of its paired interval is above -0.05.
+4. **The shift guard notices.** `src/shift_check.py`, with the envelope already stored in
+   `results/shift_guard/envelope.json`, is run on the psg_frontal features. Supported if the amplitude
+   check fires on at least 15 of the 20 recordings, as it did on 24 of 25 DOD-H recordings.
+
+**Secondary, reported with intervals and no threshold:** macro-F1, wake recall and total sleep time
+error for all three inputs; psg_central against psg_frontal, which isolates the placement change; and
+whether v2 with its q75 gain calibration recovers any of the drop.
+
+**What each outcome would mean.** If prediction 1 and 2 hold, the device change alone explains most of
+the external failure, and the paper's practical rule is strengthened. If the drop is small, then the
+people, the scorers and the scoring rules carry most of the DOD-H and HMC gap, the paper's emphasis on
+the device is too strong, and the Discussion is rewritten to say so.
+
+**Deviation that would be logged:** if any test person's PSG file is missing, unreadable, or fails the
+epoch-grid assertions in `pipeline.py`, that person is dropped, the number is reported, and the
+baseline is recomputed on the remaining people.
