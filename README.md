@@ -90,6 +90,7 @@ python src/reproduce_v2.py               # v2 tests and evaluation from the save
 python src/external_eval.py score        # re-score the pre-registered external test
 python analysis/benchmark.py             # the paper's main table and ranking test
 python paper/make_numbers.py && python paper/make_figures.py   # regenerate the paper's numbers and figures
+python src/make_viewer.py                # results/viewer/index.html: every test night, all models, guard verdicts
 ```
 
 The raw recordings are not in the repository. `scripts/fetch_external_data.py`,

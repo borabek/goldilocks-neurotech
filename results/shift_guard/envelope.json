@@ -1,0 +1,10 @@
+{
+  "built_from": "59 BOAS fitting nights (protocol.json split \"fit\")",
+  "q75_log_sd_median": 3.5825148820877075,
+  "log_gain_range": [
+    -0.9624845445156097,
+    0.699199694395065
+  ],
+  "beta_share_min": 0.005027277208864689,
+  "long_hours": 14.4
+}
