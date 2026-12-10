@@ -1,16 +1,16 @@
-"""Fetch DOD-H from Zenodo one record at a time and keep only what the pre-registered test uses.
+"""Fetch a Dreem Open Dataset from Zenodo one record at a time, keeping only what the tests use.
 
-DOD-H now lives on Zenodo (record 15900394, DOI 10.5281/zenodo.15900394, MIT licence) as a
-single 21.9 GB zip. Rather than download all of it, this reads the zip remotely with HTTP range
+Both datasets live in Zenodo record 15900394 (DOI 10.5281/zenodo.15900394, MIT licence):
+dodh.zip, 21.9 GB, the 25 healthy volunteers, and dodo.zip, 36.2 GB, the 55 apnoea patients. Rather than download all of it, this reads the zip remotely with HTTP range
 requests, pulls one .h5 record at a time, hashes it, copies out the hypnogram and the frontal
 derivations into a small .npz, and deletes the .h5. Peak extra disk use is about one record.
 
 Nothing here scores anything. The hypnogram is copied, not read.
 
   python -m venv .venv && .venv/bin/pip install remotezip h5py numpy
-  .venv/bin/python scripts/fetch_dodh_compact.py
+  .venv/bin/python scripts/fetch_dodh_compact.py [dodh|dodo]      (default: dodh)
 
-Output: data/external_dodh/compact/<record>.npz and data/external_dodh/compact/manifest.json.
+Output: data/external_<dataset>/compact/<record>.npz and .../manifest.json.
 Safe to re-run; finished records are skipped.
 """
 import hashlib
@@ -21,8 +21,10 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = 'https://zenodo.org/records/15900394/files/dodh.zip?download=1'
-OUT = ROOT / 'data/external_dodh/compact'
+DATASET = sys.argv[1] if len(sys.argv) > 1 else 'dodh'
+assert DATASET in ('dodh', 'dodo'), DATASET
+URL = f'https://zenodo.org/records/15900394/files/{DATASET}.zip?download=1'
+OUT = ROOT / f'data/external_{DATASET}/compact'
 KEEP = ['FP1_F3', 'FP2_F4']   # the two frontal derivations named in PREREGISTRATION.md
 
 

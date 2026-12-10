@@ -446,3 +446,36 @@ have been looked at.
 then part of any model drop from DOD-H to DOD-O is a property of the reference, not of the model,
 and Arm A's result has to be read against B5 rather than on its own. Registering it first means the
 reading cannot be chosen after seeing which way Arm A came out.
+
+### Deviation and channel decision for Arm A, 10 December 2026, before any DOD-O signal was scored
+
+Arm A was registered on the assumption that DOD-H and DOD-O differ only in who was recorded. Opening
+the channel inventory of one record from each zip shows that is not true: the two datasets do not
+share a montage.
+
+- DOD-H: C3_M2, F3_F4, F3_M2, F3_O1, F4_M1, F4_O2, FP1_F3, FP1_M2, FP1_O1, FP2_F4, FP2_M1, FP2_O2.
+- DOD-O: C3_M2, C4_M1, F3_F4, F3_M2, F3_O1, F4_O2, O1_M2, O2_M1.
+
+DOD-O has no Fp derivations at all, so the FP1-F3 and FP2-F4 pair this project used for DOD-H, chosen
+to mirror the BOAS headband, cannot be used on DOD-O. Comparing the published DOD-H result with a
+DOD-O result would therefore confound the population with the derivation, which is exactly the
+mistake this arm exists to avoid. Only the channel inventories have been read; no signal has been
+scored.
+
+**The fix, fixed now.** The five derivations common to both datasets are C3_M2, F3_F4, F3_M2, F3_O1
+and F4_O2. All five are saved for both datasets, and the comparison is run twice:
+
+- **Primary, derivation held fixed:** both cohorts scored on F3_F4 and F3_M2, the two frontal
+  derivations present in both, which also means re-scoring DOD-H on channels it has not been scored
+  on before. Predictions A1 to A4 are judged on this comparison. Because DOD-H is re-scored, its
+  numbers here will not equal the published ones, and both are reported.
+- **Secondary, as published:** DOD-O on F3_F4 and F3_M2 against the existing DOD-H result on
+  FP1-F3 and FP2-F4. This is the comparison a reader would make from the two papers, and it is
+  reported with the derivation confound named.
+- **Placement, free of extra cost:** C3_M2 is common to both and central, so the frontal-to-central
+  step measured on BOAS's PSG can be repeated here, in both cohorts.
+
+**Noted for the write-up, not a hypothesis.** That two sibling datasets from the same group, released
+together, do not share a montage is itself an illustration of the paper's argument: a new dataset
+changes several things at once, and someone comparing the two published numbers without opening the
+files would not know it.
