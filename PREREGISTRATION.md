@@ -425,3 +425,24 @@ struggle, which bears directly on any later work on REM parasomnias.
 **Deviation rules.** If DOD-O cannot be obtained, Arm A is reported as not run, with the reason, and
 Arm B proceeds alone. If a recording is missing scorer files or fails the epoch-grid checks, it is
 dropped, the count is reported, and the rest proceeds.
+
+### Amendment to Arm B, 10 December 2026, before any of it was run
+
+The per-scorer hypnograms for **both** DOD-H and DOD-O turn out to be published together, in the
+`scorers/` folder of Dreem's `dreem-learning-evaluation` repository: five scorers for each of
+DOD-H's 25 records and DOD-O's 55, under the same record identifiers this project already uses. The
+labels therefore do not depend on getting the signals from Zenodo, and one more question can be
+asked now, before Arm A runs at all. Nothing below has been computed yet; only the file counts above
+have been looked at.
+
+- **B5.** Human scorers agree less on patients than on healthy sleepers. Measured as the mean
+  pairwise Cohen's kappa between the five scorers for each recording, and as the share of epochs
+  where all five agree. Supported if the two-sample person-level bootstrap interval on the
+  DOD-H minus DOD-O difference excludes zero, in the direction of less agreement on DOD-O.
+- **B6.** The stages drive it. Per stage, in each cohort, the share of epochs where all five agree.
+  Reported with no threshold.
+
+**Why this is registered before Arm A rather than after.** If humans agree less on apnoea patients,
+then part of any model drop from DOD-H to DOD-O is a property of the reference, not of the model,
+and Arm A's result has to be read against B5 rather than on its own. Registering it first means the
+reading cannot be chosen after seeing which way Arm A came out.
