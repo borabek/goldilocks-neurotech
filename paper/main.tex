@@ -265,6 +265,71 @@ scorers and scoring rules, a different derivation and electrode position, differ
 and each laboratory's own filtering. The practical rule survives --- a score on held-out people does
 not transfer to a new dataset --- but the reason is not the hardware.
 
+\subsection{Taking the rest of the gap apart}
+\label{sec:decomp}
+
+If the recorder is not the cause, the obvious next question is what is, and two more factors can be
+isolated in public data. Both tests were pre-registered before their data was opened.
+
+\textbf{The population.} DOD-O is DOD-H's sibling: \val{pop}{all}{patients} patients with
+obstructive sleep apnoea, recorded by the same group on the same device and scored by five
+technologists under the same protocol, against DOD-H's \val{pop}{all}{healthy} healthy volunteers.
+The two do not share a montage --- DOD-O carries no Fp derivations --- so both cohorts were scored
+on the two frontal derivations they do share, which meant re-scoring DOD-H on channels its result
+above did not use. Holding the recorder, the laboratory and the scoring protocol fixed, healthy
+minus patients in mean per-person kappa is \val{pop}{v2}{change} [$\val{pop}{v2}{change_lo}$,
+\val{pop}{v2}{change_hi}] for v2, \val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo},
+\val{pop}{cnn}{change_hi}] for the frozen CNN and \val{pop}{yasa}{change}
+[$\val{pop}{yasa}{change_lo}$, \val{pop}{yasa}{change_hi}] for YASA. Only the CNN's interval
+excludes zero. Patients are not the hard part.
+
+\textbf{The derivation.} Re-scoring DOD-H on the common pair also gives the cleanest comparison in
+this paper: the same 25 recordings, the same labels, the same window, two different pairs of
+frontal electrodes. The paired change is \val{pop}{deriv_v2}{change}
+[\val{pop}{deriv_v2}{change_lo}, \val{pop}{deriv_v2}{change_hi}] for v2 and
+$\val{pop}{deriv_cnn}{change}$ [$\val{pop}{deriv_cnn}{change_lo}$,
+\val{pop}{deriv_cnn}{change_hi}] for the CNN. For v2, which pair of electrodes is read off the same
+head on the same night matters more than the recorder and more than the population. This comparison
+was not pre-registered and is exploratory.
+
+\textbf{The reference.} Five technologists scored every DOD-H epoch, so the reference has a
+measurable error bar of its own. On the epochs where all five agree on the stage, v2 is still wrong
+\val{sc}{v2}{easy} of the time and the CNN \val{sc}{cnn}{easy}, against \val{sc}{v2}{hard} and
+\val{sc}{cnn}{hard} where three or fewer agree. The pre-registered prediction was that model errors
+would concentrate where the humans disagree; the ratio is only \val{sc}{v2}{ratio} for v2 and
+\val{sc}{cnn}{ratio} for the CNN, against \val{sc}{yasa}{ratio} for YASA, whose errors do behave
+that way. So label noise does not explain the gap, though measuring against a five-scorer consensus
+does flatter every model: scored against individual scorers instead, YASA falls from
+\val{sc}{yasa}{consensus} to \val{sc}{yasa}{individual} and the CNN from \val{sc}{cnn}{consensus} to
+\val{sc}{cnn}{individual}.
+
+Table~\ref{tab:decomp} puts the factors together. They do not add up to the gap. Each isolated
+factor is worth at most about a tenth of a kappa, in different directions for the two model
+families, while meeting a new dataset costs about half of one. Whatever carries the rest --- the
+scoring rules, the recording setup, the interactions between all of them --- this study has not
+isolated it, and the one explanation that would have been convenient, a noisy reference, is ruled
+out.
+
+\begin{table}[t]
+\caption{What each factor costs, with everything else held fixed. Change in mean per-person kappa;
+positive means the first condition scores higher. The last row is the headband result against DOD-H
+as published, on the FP derivations, and so is not on the same footing as the rows above it.}
+\label{tab:decomp}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Factor & v2 & CNN & Measured on \\
+\midrule
+Recorder & $\val{psg}{v2}{change}$ & \val{psg}{cnn}{change} & BOAS, same nights \\
+Derivation & \val{pop}{deriv_v2}{change} & $\val{pop}{deriv_cnn}{change}$ & DOD-H, same nights \\
+Position & \val{pop}{place_dodh_v2}{change} & \val{pop}{place_dodh_cnn}{change} & DOD-H \\
+Population & \val{pop}{v2}{change} & \val{pop}{cnn}{change} & DOD-H vs DOD-O \\
+\midrule
+All at once & 0.550 & 0.431 & headband to DOD-H \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Why the CNNs lose wake}
 
 Several explanations fell away on Sleep-EDF. Changing the normalisation window or rescaling the input

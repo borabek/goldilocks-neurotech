@@ -189,7 +189,7 @@ These cannot be brought forward by finding better public data; they need partici
 
 | Horizon | What |
 | --- | --- |
-| 2 weeks | Stage 0: DOD-O and the scorer decomposition |
+| Done, 10 Dec | Stage 0: the recorder, the derivation, the position, the population and the reference |
 | 1-3 months | Autism arm on the Simons data; RBD arm on CAP; NCH and BDSP access applications submitted |
 | 3-6 months | Day model, if a supervisor is found; ADHD retrospective once NCH access arrives |
 | 6-12 months | Alzheimer arm; paired PSG study; the ADHD prospective study with a clinician |
@@ -199,8 +199,9 @@ These cannot be brought forward by finding better public data; they need partici
 | Item | Status | Data | Blocked on |
 | --- | --- | --- | --- |
 | Device axis | **Done**, negative | BOAS PSG, open | — |
-| Population axis (DOD-O) | Next | Open | Nothing |
-| Scorer axis, per stage | Next | In hand | Nothing |
+| Population axis (DOD-O) | **Done**, small and CNN-only | Open | — |
+| Scorer axis, per stage | **Done**, the gap is not label noise | In hand | — |
+| Derivation axis | **Done**, exploratory, the largest single factor for v2 | DOD-H, open | — |
 | Autism (Simons Sleep Project) | Ready to start | Open, registration | Reading the terms |
 | Parkinson / RBD (CAP) | Ready to start | Open | Stage mapping work |
 | ADHD retrospective (NCH) | Application stage | Credentialed | Data use agreement |
