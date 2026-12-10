@@ -13,6 +13,13 @@ section is a short version of this.
   any sleep disorder in particular.
 - **One headband.** Every headband model was trained on a single device. Whether the findings hold for
   other headbands is not tested.
+- **What the decomposition can and cannot carry.** The population comparison is healthy volunteers
+  against apnoea patients, so it mixes who is recorded with a condition that fragments sleep, and it
+  is unpaired, 25 people against 55. The derivation comparison is paired and clean but exploratory:
+  it was decided after the two datasets turned out not to share a montage. The factors were each
+  measured in a different setting, so they cannot be added, and the table in the paper does not
+  claim they can; the point is that each is small. The scorer analysis rests on one dataset's five
+  technologists, recruited to score it, who need not represent scoring practice in general.
 - **What the PSG channel test does and does not show.** Running the frozen models on BOAS's own PSG
   recordings changes the amplifier, the electrodes and their position with the people, the nights and
   the labels held fixed, and the headband models score as they did on the headband. Both recordings
