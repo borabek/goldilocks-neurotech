@@ -35,8 +35,16 @@ scoring the same nights from the full PSG that BOAS recorded beside the headband
 the nights and the expert labels held fixed, changing the amplifier and the electrodes moved v2 by
 $\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by
 \val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}]. Three of that test's
-four predictions were contradicted: the recorder is not what breaks these models, and the external
-collapse belongs to the people, the scorers and the scoring rules that change with it. The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
+four predictions were contradicted: the recorder is not what breaks these models. Two further
+pre-registered tests took the rest apart. Swapping healthy volunteers for \val{pop}{all}{patients}
+apnoea patients recorded by the same group under the same protocol cost the CNN
+\val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo}, \val{pop}{cnn}{change_hi}] and v2 nothing
+measurable, while changing which pair of frontal electrodes is read off the same head on the same
+night moved v2 by \val{pop}{deriv_v2}{change} [\val{pop}{deriv_v2}{change_lo},
+\val{pop}{deriv_v2}{change_hi}]. The reference is not the explanation either: on the epochs where
+all five DOD-H technologists agree on the stage, v2 is still wrong \val{sc}{v2}{easy} of the time.
+No isolated factor is worth more than about a tenth of a kappa, in different directions for the two
+model families, against the half a kappa that meeting a new dataset costs. The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
 power to recognise it, but a retraining meant to break that habit did not survive replication. The
 reason is the main warning of the paper: with data and recipe fixed, the training seed alone moved
 Sleep-EDF wake recall between \val{seeds}{sleep_edf_wake_recall}{min} and
@@ -444,13 +452,27 @@ What the lesson is \emph{not} about is hardware, and I only learned that by test
 (Section~\ref{sec:psg}). ``Device shift'' is the natural way to describe the drop, and it is the way I
 described it until the PSG channels of the same nights showed otherwise: swap the amplifier and the
 electrodes under otherwise identical conditions and both headband models score as they did before.
-Electrode position costs something, but a tenth of a kappa, not half of one. Whatever else a new
-dataset brings --- a different population, different scorers, different rules, different lengths,
-another laboratory's filtering --- is doing the work, and this study cannot say in what proportion,
-because its external datasets change all of them at once. Separating them needs recordings made for
-the purpose: the same people scored by two groups of scorers, and the same device used in two
-populations. Until then, ``validate on data that looks like the deployment setting'' should be read
-as the whole setting, not the recorder in it.
+
+The sequel is less tidy. Having ruled out the recorder, I expected the population to carry the
+weight, and pre-registered that it would: apnoea patients, recorded by the same group under the same
+protocol, should be where these models fall apart. They are not. The CNN loses about a tenth of a
+kappa there and v2 loses nothing measurable, while the factor that moves v2 most is the one nobody
+would write a hypothesis about --- which pair of frontal electrodes is read off the same head on the
+same night. The reference is not the hiding place either: the models are wrong on more than a third
+of the epochs where all five technologists agree. Table~\ref{tab:decomp} is the honest summary, and
+what it shows is that the pieces do not add up to the whole. Four factors, each isolated with the
+others held fixed, account for at most a fifth of a drop of half a kappa, and they push the two
+model families in opposite directions.
+
+I take two things from that. The first is that the useful unit is the dataset, not any of its
+parts: ``validate on data that looks like the deployment setting'' has to mean the whole setting,
+and a model that has been checked against one changed factor at a time has not been checked.  The
+second is methodological and less comfortable. Each of these tests was pre-registered, and each
+contradicted the prediction I wrote for it. A study that had tested only its author's favourite
+explanation would have reported the recorder, stopped, and been wrong in a way nobody could see from
+the outside. What is left --- the scoring rules, the recording setup, and the interactions between
+all of them --- needs recordings made for the purpose: the same nights scored by two laboratories'
+scorers, and one device carried across settings that differ in one way at a time.
 
 The seed result is the one I would most like someone else to check. Five networks that are
 indistinguishable on the headband differ by more than a factor of three in how much wake they find on
@@ -485,7 +507,18 @@ PSG input; the headband models still matched their headband scores on it. Twenty
 rule out a drop of the size seen on DOD-H, not a small one: the intervals admit changes of a few
 hundredths of a kappa in either direction. And the PSG montage was chosen to resemble the headband's
 position, so ``the recorder'' here means the amplifier and the electrodes, with placement reported
-separately. Nothing here supports clinical use.
+separately.
+
+The decomposition in Section~\ref{sec:decomp} has limits of its own, and they matter for how far
+Table~\ref{tab:decomp} can be pushed. The population comparison is between healthy volunteers and
+apnoea patients, so it mixes who is recorded with a condition that fragments sleep; it says nothing
+about age, sex or any other population variable, and it is unpaired, 25 people against 55. The
+derivation comparison is paired and clean but exploratory, decided after the montage mismatch
+between the two datasets forced a choice of channels. The factors were measured one at a time in
+three different settings, so they cannot simply be added, and the table does not claim they can:
+the point is that each is small, not that the arithmetic closes. The scorer analysis rests on one
+dataset's five technologists, who were recruited to score it and need not represent scoring practice
+in general. Nothing here supports clinical use.
 
 \section*{Data and code availability}
 The repository linked above holds all code, the frozen models, every saved prediction and metric file,
