@@ -36,8 +36,13 @@ $\val{rank}{hmc}{tau}$, and YASA, which came last on the headband, beat every he
 external datasets. A second pre-registered test scored the same nights from the PSG that BOAS recorded
 beside the headband: with people, nights and labels fixed, changing the amplifier and electrodes moved
 v2 by $\val{psg}{v2}{change}$ and the CNN by \val{psg}{cnn}{change}, contradicting three of four
-predictions. The external collapse comes from the people, scorers and rules that change with the
-recorder, not from the recorder. Finally, the training seed alone moved Sleep-EDF wake recall between
+predictions. Two further pre-registered tests took the rest apart: swapping healthy volunteers for
+\val{pop}{all}{patients} apnoea patients recorded by the same group under the same protocol cost the
+CNN \val{pop}{cnn}{change} and v2 nothing measurable, while changing which pair of frontal electrodes
+is read off the same head moved v2 by \val{pop}{deriv_v2}{change}; and on epochs where all five DOD-H
+technologists agree, v2 is still wrong \val{sc}{v2}{easy} of the time. No isolated factor is worth more
+than about a tenth of a kappa against the half a kappa a new dataset costs. Finally, the training seed
+alone moved Sleep-EDF wake recall between
 \val{seeds}{sleep_edf_wake_recall}{min} and \val{seeds}{sleep_edf_wake_recall}{max} while headband
 kappa stayed between \val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}.
 \end{abstract}
@@ -155,6 +160,23 @@ from frontal to central cost the CNN $\val{psg}{place_cnn}{change}$, more than t
 less than the external gaps. Three of four pre-registered predictions were contradicted: the practical
 rule survives, but the cause is not the hardware.
 
+\subsection{Taking the rest of the gap apart}
+
+Two more factors can be isolated in public data, both pre-registered before their data was opened.
+DOD-O is DOD-H's sibling: \val{pop}{all}{patients} apnoea patients, same group, same device, same
+five-scorer protocol. The two do not share a montage, so both cohorts were scored on the two frontal
+derivations they do share, which meant re-scoring DOD-H. Healthy minus patients in mean per-person
+kappa is \val{pop}{v2}{change} [$\val{pop}{v2}{change_lo}$, \val{pop}{v2}{change_hi}] for v2 and
+\val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo}, \val{pop}{cnn}{change_hi}] for the CNN; only the
+CNN's interval excludes zero. Re-scoring DOD-H also gives a paired comparison of two electrode pairs
+on the same nights with the same labels: \val{pop}{deriv_v2}{change}
+[\val{pop}{deriv_v2}{change_lo}, \val{pop}{deriv_v2}{change_hi}] for v2, which is more than the
+recorder and more than the population (exploratory, not pre-registered). The reference is not the
+explanation either: where all five technologists agree, v2 is wrong \val{sc}{v2}{easy} of the time
+and the CNN \val{sc}{cnn}{easy}, against \val{sc}{v2}{hard} and \val{sc}{cnn}{hard} where three or
+fewer agree, so the error ratio is \val{sc}{v2}{ratio} and \val{sc}{cnn}{ratio} where the
+pre-registered prediction was 2 or more.
+
 \subsection{The training seed alone moves external wake recall}
 
 The CNNs lose wake off the headband and lean on 16--30\,Hz power to find it. A CNN retrained with that
@@ -181,14 +203,21 @@ reference-wake epochs when one band is removed at test time (symmetric log scale
 If a model is going to a new setting, choose it on validation data that looks like that setting; here
 the in-domain score was close to useless for that choice, and what a model was trained on predicted
 where it worked far better. ``Device shift'' is the natural name for the drop, and the PSG test shows it
-is the wrong one: the people, scorers, rules and recording lengths that change with a new dataset do the
-work, in proportions this study cannot separate. A single-seed comparison of architectures under such
-shift can say very little, however carefully its in-domain score was measured.
+is the wrong one. The sequel is less tidy: having ruled out the recorder we pre-registered the
+population as the cause, and it is not that either, except for the CNN. The factor that moves v2 most
+is the one nobody writes a hypothesis about, which electrodes are read; the reference explains none of
+it; and four factors isolated one at a time account for at most a fifth of a drop of half a kappa,
+pushing the two model families in opposite directions. The useful unit is the dataset, not any of its
+parts. A single-seed comparison of architectures under such shift can say very little, however
+carefully its in-domain score was measured.
 
 \textbf{Limitations.} Only DOD-H and HMC are clean tests, with 25 people each; Sleep-EDF was seen during
 development. Rank correlations over this many models are imprecise. The frozen CNN numbers come from
 one seed. The PSG comparison isolates the recorder within one laboratory and night, rules out a drop of
-the size seen on DOD-H but not a small one, and its labels were scored on the PSG signals. Nothing here
+the size seen on DOD-H but not a small one, and its labels were scored on the PSG signals. The
+population contrast mixes who is recorded with a sleep-fragmenting condition and is unpaired, 25
+against 55; the derivation comparison is exploratory; the factors were measured in three different
+settings and cannot be added; the scorer analysis rests on one dataset's five technologists. Nothing here
 supports clinical use. Code, frozen models, predictions and the pre-registration are released
 (anonymised for review).
 
