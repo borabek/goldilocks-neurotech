@@ -353,3 +353,75 @@ the device is too strong, and the Discussion is rewritten to say so.
 **Deviation that would be logged:** if any test person's PSG file is missing, unreadable, or fails the
 epoch-grid assertions in `pipeline.py`, that person is dropped, the number is reported, and the
 baseline is recomputed on the remaining people.
+
+## Addendum, 10 December 2026: taking the external gap apart
+
+The PSG channel test showed the recorder is not what breaks these models, which leaves the
+population, the scorers, the scoring rules, the derivation and the recording length. This addendum
+pre-registers the two of those that public data can isolate. Written and pushed before DOD-O was
+opened and before any of the scorer analyses below were run.
+
+**One disclosure.** The five DOD-H scorer files have been opened once already, to compute the figure
+the paper reports: each scorer against the consensus of the other four, 0.690 to 0.789. Nothing else
+has been computed from them. Arm B below is therefore blind in its analyses but not in its data, and
+is labelled that way in any write-up.
+
+### Arm A: the population, through DOD-O
+
+DOD-O is DOD-H's sibling dataset: 55 patients with obstructive sleep apnoea, recorded by the same
+group, on the same device, scored by five technologists under the same protocol. DOD-H is 25 healthy
+volunteers. Comparing the two holds the recorder, the laboratory and the scoring rules fixed and
+changes who is being recorded. It is an unpaired comparison between two groups of people, so the
+intervals come from a two-sample person-level bootstrap (10,000 resamples, seed 20261210), not the
+paired one used for the PSG test.
+
+Frozen models only: v2, the frozen plain CNN and YASA 0.7.0, through the existing
+`src/external_eval.py` path, with no retraining and no refitting.
+
+**Predictions, fixed now:**
+
+- **A1.** Both headband models score lower on DOD-O than on DOD-H. Supported for a model if the 95%
+  interval on the difference in mean per-person kappa excludes zero.
+- **A2.** The population effect is substantial, meaning a drop of at least 0.10 in mean kappa for at
+  least one headband model. This threshold is set so that the answer can be "real but small", which
+  is what the recorder turned out to be.
+- **A3.** YASA, trained on clinical PSG that includes patients, drops less than both headband models.
+- **A4.** The shift guard fires on more DOD-O recordings than DOD-H recordings.
+
+Secondary, no threshold: macro-F1, wake recall, REM recall and sleep-time error; what the q75 gain
+correction does on DOD-O; whether apnoea severity, where the dataset reports it, tracks the error.
+
+**Known confound, stated in advance:** apnoea fragments sleep and produces frequent arousals, so this
+compares healthy volunteers with apnoea patients rather than isolating age, sex or any other
+population variable. It will be reported that way.
+
+### Arm B: the scorers, epoch by epoch and stage by stage
+
+Five scorers per recording means the reference itself has a measurable error bar. The question is
+not how large it is on average, which is already reported, but whether the models fail where the
+humans also fail.
+
+For every epoch, agreement is the number of the five scorers who match the consensus label.
+
+- **B1.** Model errors concentrate in epochs where the scorers disagree. Supported for a model if its
+  error rate in epochs with three or fewer agreeing scorers is at least twice its error rate in
+  epochs where all five agree.
+- **B2.** Label noise does not explain the external gap. Supported if, in the epochs where all five
+  scorers agree, v2 and the frozen CNN still misclassify at least 10% on DOD-H.
+- **B3.** Per stage, the stages with the lowest human agreement are the stages with the largest model
+  shortfall. Supported if the rank order of the five stages by human agreement matches their rank
+  order by model recall, for both headband models (Spearman rho above 0.5).
+- **B4.** Scoring against one human is harder than scoring against their consensus. Supported if the
+  mean kappa of each model against individual scorers is lower than its kappa against the consensus.
+
+Holm correction across B1 to B4 within each model family. Person-level bootstrap as above.
+
+**What each outcome would mean.** If B1 holds and B2 fails, much of what this project has been
+calling model failure is disagreement between humans, and the paper's numbers are pessimistic in a
+way that should be stated. If B1 and B2 both hold, the models fail both where humans disagree and
+where they do not, and the gap is real. If B3 holds, REM and N1 are where both humans and models
+struggle, which bears directly on any later work on REM parasomnias.
+
+**Deviation rules.** If DOD-O cannot be obtained, Arm A is reported as not run, with the reason, and
+Arm B proceeds alone. If a recording is missing scorer files or fails the epoch-grid checks, it is
+dropped, the count is reported, and the rest proceeds.
