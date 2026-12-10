@@ -1,5 +1,9 @@
 # Roadmap
 
+**Start with [`PROGRAMME.md`](PROGRAMME.md)**, which holds the whole plan in one place: what is done,
+what comes next, which public dataset each clinical arm would use and what blocks it. The files in
+this folder are the detail behind it.
+
 What comes after the preprint, written down properly so that each piece can be picked up, criticised
 or handed to someone. None of it has started. Nothing here has ethics approval, and nothing here is a
 clinical claim.

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the preprint."
-title: "Goldilocks: forehead-EEG sleep staging on unseen recorders"
+title: "Goldilocks: forehead-EEG sleep staging on unseen datasets"
 authors:
   - family-names: Bayrakci
     given-names: Bora
@@ -17,10 +17,10 @@ keywords:
   - pre-registration
 preferred-citation:
   type: report
-  title: "Held-out people are not a new device: a pre-registered test of forehead-EEG sleep staging on unseen recorders"
+  title: "The recorder is not what breaks it: a pre-registered test of forehead-EEG sleep staging on unseen datasets"
   authors:
     - family-names: Bayrakci
       given-names: Bora
   year: 2026
-  month: 11
+  month: 12
   notes: "Preprint. Source and PDF in paper/."

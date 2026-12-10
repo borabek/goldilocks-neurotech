@@ -35,6 +35,12 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
 - Retraining without that cue looked like a fix on one seed and wasn't one. Five seeds of the same
   plain CNN agree on the headband (kappa 0.719 to 0.727) and disagree off it: Sleep-EDF wake recall
   runs from 0.10 to 0.37. Single-seed comparisons of a few points between CNN variants mean little.
+- Changing only the recorder costs nothing. Scoring the same BOAS nights from the PSG recorded
+  beside the headband -- same people, same labels, same epoch grid, different amplifier and
+  electrodes -- moved v2 by -0.010 [-0.080, 0.047] and the CNN by +0.012 [-0.021, 0.043], while YASA,
+  trained on clinical PSG, gained 0.072 [0.028, 0.122]. Three of that test's four pre-registered
+  predictions were contradicted. So the external collapse is not the hardware; it belongs to the
+  people, the scorers and the scoring rules that change with the dataset.
 - A label-free sleep-window detector, used only on recordings longer than 14.4 hours, cuts YASA's
   sleep-time error on Sleep-EDF from 110 to 41 min and v2's from 236 to 158 min, and leaves night
   recordings alone.
