@@ -138,8 +138,8 @@ def paper_numbers():
     if not (paper / 'main.tex').exists():
         return []
     defs = dict(re.findall(r'\\csname val@([^\\]+)\\endcsname\{([^}]*)\}', (paper / 'numbers.tex').read_text()))
-    text = (paper / 'main.tex').read_text()
-    text = text.split('\\begin{document}', 1)[1]                       # the preamble holds layout lengths
+    text = '\n'.join((paper / n).read_text().split('\\begin{document}', 1)[1]
+                     for n in ('main.tex', 'workshop.tex') if (paper / n).exists())
     text = text.replace('\\input{table1}', (paper / 'table1.tex').read_text())
     text = re.sub(r'(?<!\\)%.*', ' ', text)                               # comments
     text = re.sub(r'\\val\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}', lambda m: defs[f'{m[1]}@{m[2]}@{m[3]}'], text)
