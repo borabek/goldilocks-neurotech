@@ -1,0 +1,1514 @@
+[
+  {
+    "member": "dodo/02fb158a-a658-51ee-89cf-1e1dc2ebfde1.h5",
+    "record": "02fb158a-a658-51ee-89cf-1e1dc2ebfde1",
+    "h5_bytes": 598335402,
+    "h5_sha256": "c728d6642429c3498ed9c99fbb3a3102fd93bf09e81253f04ad744a9796fbbd0",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 861,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796932947.2761838
+  },
+  {
+    "member": "dodo/03341d0d-5927-5838-8a5f-1b8ef39d8f57.h5",
+    "record": "03341d0d-5927-5838-8a5f-1b8ef39d8f57",
+    "h5_bytes": 738267356,
+    "h5_sha256": "017de5f9054a8e94e3b8af23bdb61cfa40f03905bc581d7a4754522ad910a4c5",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1063,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933039.2219017
+  },
+  {
+    "member": "dodo/039ce8ad-a7fa-5272-a3e3-1f4bfebdd087.h5",
+    "record": "039ce8ad-a7fa-5272-a3e3-1f4bfebdd087",
+    "h5_bytes": 635687283,
+    "h5_sha256": "8eb29b40051b293221926f377fffb6dcf4957b4f88c2afd8d5c0bb77da52a39a",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 915,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796932995.7518313
+  },
+  {
+    "member": "dodo/0416d51f-5d69-5326-b74a-a2e31a96a1ef.h5",
+    "record": "0416d51f-5d69-5326-b74a-a2e31a96a1ef",
+    "h5_bytes": 571333597,
+    "h5_sha256": "39e2f61e61803fb441ff1fd16d36ed0e274507927c261b04764d1953b465f42f",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 822,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796932926.4950244
+  },
+  {
+    "member": "dodo/100df108-eb57-5eaa-a413-f7e4436a7895.h5",
+    "record": "100df108-eb57-5eaa-a413-f7e4436a7895",
+    "h5_bytes": 662210269,
+    "h5_sha256": "95cc14c92d290ee7af96293a6d1c602d04d358bbedce3fbab4c90f5a0a56f79e",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 952,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933512.4955013
+  },
+  {
+    "member": "dodo/130f3f52-7d0a-551e-af61-2ee75455e5c9.h5",
+    "record": "130f3f52-7d0a-551e-af61-2ee75455e5c9",
+    "h5_bytes": 676943576,
+    "h5_sha256": "dbb80be3458870b43f1b404c9ac38b5967f9e2a958552a455ae7067a2d5d7d1e",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 989,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933552.4283273
+  },
+  {
+    "member": "dodo/16450f5a-9b65-5536-85e1-93816c8b89eb.h5",
+    "record": "16450f5a-9b65-5536-85e1-93816c8b89eb",
+    "h5_bytes": 566947001,
+    "h5_sha256": "017a8292a7468fb6c3e04af70a67793f534451c1ec6a84aa07ba57c5d86ebe81",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 816,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933548.180386
+  },
+  {
+    "member": "dodo/18482adf-1144-54ca-9e35-27f65c43a105.h5",
+    "record": "18482adf-1144-54ca-9e35-27f65c43a105",
+    "h5_bytes": 572228652,
+    "h5_sha256": "60173daf5e9841269d3e491f173bfb9f433e518b41631da0967d760004e0f3d5",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 824,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934048.6771183
+  },
+  {
+    "member": "dodo/2159377e-ebf3-5565-9014-1e2ae69dc1d2.h5",
+    "record": "2159377e-ebf3-5565-9014-1e2ae69dc1d2",
+    "h5_bytes": 630409533,
+    "h5_sha256": "98c75f245c7b92d796533b230c87703fd9744f495f7cd6f55a74682a9c2a7cc5",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 907,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933309.1455026
+  },
+  {
+    "member": "dodo/22bea84c-5d23-5e49-bc2d-9764f883955b.h5",
+    "record": "22bea84c-5d23-5e49-bc2d-9764f883955b",
+    "h5_bytes": 728275004,
+    "h5_sha256": "9a2e340038f299f2d30ed0af2f96a35b8a76615df7a3c8a4cfeada8e7728522c",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1048,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934120.1131325
+  },
+  {
+    "member": "dodo/2d01dc34-f36c-562e-b24a-d20dc798fdfc.h5",
+    "record": "2d01dc34-f36c-562e-b24a-d20dc798fdfc",
+    "h5_bytes": 580947227,
+    "h5_sha256": "b99189f42bc7d3d3f1fabfe31dbcaf16c911bc75ee97d50f5473ac3fe4f259d6",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 837,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933689.242646
+  },
+  {
+    "member": "dodo/2e865ca9-e20f-5a6f-bd25-45d28cc9eab9.h5",
+    "record": "2e865ca9-e20f-5a6f-bd25-45d28cc9eab9",
+    "h5_bytes": 660155987,
+    "h5_sha256": "18c658d6ea2404e4b39f50a93b2e4411cbd4790b639e952a2197e25e04bf1036",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 950,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933684.5807903
+  },
+  {
+    "member": "dodo/30e8a05b-4cf1-5aa8-9ef7-28d6e2949ad5.h5",
+    "record": "30e8a05b-4cf1-5aa8-9ef7-28d6e2949ad5",
+    "h5_bytes": 486066136,
+    "h5_sha256": "59869561eb0e1a5a6d1b4e4b8caee71eea74e75c4629eacda6331b3a708b9ac4",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 699,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934040.8590412
+  },
+  {
+    "member": "dodo/32556393-bb57-560a-99e8-e09885219647.h5",
+    "record": "32556393-bb57-560a-99e8-e09885219647",
+    "h5_bytes": 768250054,
+    "h5_sha256": "a9d78733c3646ae2bb97ab688cd00e49f167a73b281044b7ff94cfc4f2d8d5e1",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1106,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934096.4936216
+  },
+  {
+    "member": "dodo/3dd35e7b-d7e2-516d-8a85-e0d58a59569f.h5",
+    "record": "3dd35e7b-d7e2-516d-8a85-e0d58a59569f",
+    "h5_bytes": 759530480,
+    "h5_sha256": "92dc77fb233d557148deff479738da412c31e25e4ad4a793fe5a7c1387491a21",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1093,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933790.6608584
+  },
+  {
+    "member": "dodo/40e25dd4-6087-5747-b9c2-4838ada86b15.h5",
+    "record": "40e25dd4-6087-5747-b9c2-4838ada86b15",
+    "h5_bytes": 747061416,
+    "h5_sha256": "c90cf4a3f837ab9580d8d1a2501ed2824f728fd1913666c7db3af6169f245d9c",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1076,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934215.7782142
+  },
+  {
+    "member": "dodo/47f45aa2-31c4-595b-bdb6-f1348bba062b.h5",
+    "record": "47f45aa2-31c4-595b-bdb6-f1348bba062b",
+    "h5_bytes": 717486029,
+    "h5_sha256": "d93ad3f4fe99e4ba62dc77054091c44e882445a76c0fc884ddc7f5664429bb6a",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1032,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933835.2559898
+  },
+  {
+    "member": "dodo/4b72b905-5521-5c57-b666-e20ff9bb195f.h5",
+    "record": "4b72b905-5521-5c57-b666-e20ff9bb195f",
+    "h5_bytes": 603137524,
+    "h5_sha256": "2c2cf7fc2e84db9c72eeaba3a12e5717fc0b0869dfa357c524264f72b6a77fe0",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 868,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933827.0811558
+  },
+  {
+    "member": "dodo/4e3c4ac4-69e2-5347-a3b0-662c204d259d.h5",
+    "record": "4e3c4ac4-69e2-5347-a3b0-662c204d259d",
+    "h5_bytes": 643726634,
+    "h5_sha256": "7189104207d857050ffe7c9e78d27c8240c441e255499a33cf637b548387403f",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 926,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933790.9132953
+  },
+  {
+    "member": "dodo/52fbe46b-206c-584a-9f4f-1eb308e07bac.h5",
+    "record": "52fbe46b-206c-584a-9f4f-1eb308e07bac",
+    "h5_bytes": 739269195,
+    "h5_sha256": "4a55590f049b99154d1dd581054d11def1e8b71393f3d77dbdb6b760b57312d0",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1064,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796933856.1506832
+  },
+  {
+    "member": "dodo/5b94ec8a-c34d-5e45-84d1-bec2ea965609.h5",
+    "record": "5b94ec8a-c34d-5e45-84d1-bec2ea965609",
+    "h5_bytes": 753102101,
+    "h5_sha256": "2c50408d04f17b370377b6d84e33427da29739ef946ce9edb80a490abfe81957",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1090,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934276.1645625
+  },
+  {
+    "member": "dodo/5d8e93a5-d26a-436d-bc2c-e9527dc92cbf.h5",
+    "record": "5d8e93a5-d26a-436d-bc2c-e9527dc92cbf",
+    "h5_bytes": 667937530,
+    "h5_sha256": "e8ba202342878eb843d6087f066dd1f0bf56380df49464155625c209fc86cba5",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 961,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934365.4976177
+  },
+  {
+    "member": "dodo/5ddbc68c-1283-5c27-952b-d7f102291bc2.h5",
+    "record": "5ddbc68c-1283-5c27-952b-d7f102291bc2",
+    "h5_bytes": 761935365,
+    "h5_sha256": "09c5a2513eef83f77d1e69dbe20a8fa7217ac299b10f4e3e3aae4fd6ef0a9be7",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1097,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934414.3601153
+  },
+  {
+    "member": "dodo/6a7503ac-ab3a-5d5b-b474-4b0fe37748dd.h5",
+    "record": "6a7503ac-ab3a-5d5b-b474-4b0fe37748dd",
+    "h5_bytes": 843080504,
+    "h5_sha256": "0b430ab4045bfb3239b36615e41e1e22b2a0c1a00fab6cd55ed381595a850736",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1213,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934403.0849938
+  },
+  {
+    "member": "dodo/6e2aa933-c51c-5a31-8c7b-83da8d076a12.h5",
+    "record": "6e2aa933-c51c-5a31-8c7b-83da8d076a12",
+    "h5_bytes": 628659724,
+    "h5_sha256": "dc2b480c0e035ada0491988c8856477b903f01c9473b30c1ea61e7b90a088492",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 905,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934205.3233085
+  },
+  {
+    "member": "dodo/730aba3b-e310-5be0-9eed-7c3123466834.h5",
+    "record": "730aba3b-e310-5be0-9eed-7c3123466834",
+    "h5_bytes": 777786881,
+    "h5_sha256": "c2eaf06ea4d8e657ffcdaf3b5525b66aad95f87f158c343e2a71d80214231686",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1120,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934688.941342
+  },
+  {
+    "member": "dodo/742f1592-627c-54eb-bbb5-ccd55ffae33a.h5",
+    "record": "742f1592-627c-54eb-bbb5-ccd55ffae33a",
+    "h5_bytes": 677318683,
+    "h5_sha256": "e2f68812c0eeaa4a9602d91ee5054ca7e986eee58db7b905f9a19f5de2c614cf",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 975,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934414.342889
+  },
+  {
+    "member": "dodo/79e8a04e-0fdd-53ae-bedc-d49d08e29103.h5",
+    "record": "79e8a04e-0fdd-53ae-bedc-d49d08e29103",
+    "h5_bytes": 638019227,
+    "h5_sha256": "426569a8c0c3e679f44dbfc64927ef26961e4ef12001036c479348f1ae285071",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 918,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934321.1271641
+  },
+  {
+    "member": "dodo/7f5237b1-2196-5c8a-9543-a5aa70210ef4.h5",
+    "record": "7f5237b1-2196-5c8a-9543-a5aa70210ef4",
+    "h5_bytes": 641522837,
+    "h5_sha256": "e8ebfae40920828ddc22c7a1602e5a57c4a35c8ec2badb6dc7f4fbb762022fda",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 931,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934419.6971016
+  },
+  {
+    "member": "dodo/83c1394e-9c69-5c11-9102-9ff8d59b1cfd.h5",
+    "record": "83c1394e-9c69-5c11-9102-9ff8d59b1cfd",
+    "h5_bytes": 702105937,
+    "h5_sha256": "7304bddc969cb8d23ac85750bee9fc6723a526f4828b58fe1d503e582bbef0bf",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1011,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934648.5664432
+  },
+  {
+    "member": "dodo/90aef91a-252f-5ccc-a82e-78ea7ee9ca1f.h5",
+    "record": "90aef91a-252f-5ccc-a82e-78ea7ee9ca1f",
+    "h5_bytes": 756284148,
+    "h5_sha256": "83b376c74244fc429c9930d56095bf208a5b2f13020849cf951c1ecd161cec24",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1089,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934684.5460134
+  },
+  {
+    "member": "dodo/a0c91989-530f-5117-80c1-2488dbed683c.h5",
+    "record": "a0c91989-530f-5117-80c1-2488dbed683c",
+    "h5_bytes": 706757983,
+    "h5_sha256": "bf05c36b51c333c36ddfdec926863eea24007c4aaca797b47cf62eb0cdbfec9f",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1017,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934659.9430344
+  },
+  {
+    "member": "dodo/a35a118e-e65e-5928-92a9-4354a6a0f4ce.h5",
+    "record": "a35a118e-e65e-5928-92a9-4354a6a0f4ce",
+    "h5_bytes": 564498587,
+    "h5_sha256": "5c029f00dbada9148c06757f76e9b976ca3210f1ef1f652947d87b68df8e823d",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 813,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934347.8399003
+  },
+  {
+    "member": "dodo/a6254c8a-f1b2-5736-b601-18245dd5e0a5.h5",
+    "record": "a6254c8a-f1b2-5736-b601-18245dd5e0a5",
+    "h5_bytes": 752521538,
+    "h5_sha256": "f24f0440c4c9b3c452923d78d5a395e26b82f8dad9a82171f61983e3d0dc2f31",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1084,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934814.704499
+  },
+  {
+    "member": "dodo/a65a9e69-cddf-5711-9a97-de8bfdeb08cc.h5",
+    "record": "a65a9e69-cddf-5711-9a97-de8bfdeb08cc",
+    "h5_bytes": 667691958,
+    "h5_sha256": "6d20949af9f4fdd81dff07d80bac08f43e5f35921b13e34c900d737e9d68164a",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 961,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934649.7238493
+  },
+  {
+    "member": "dodo/a79d1f0e-c133-5aa0-8268-cdcc05825f0f.h5",
+    "record": "a79d1f0e-c133-5aa0-8268-cdcc05825f0f",
+    "h5_bytes": 726304154,
+    "h5_sha256": "c1ad1744ba55235efc9e52150143682980b6cf458c70870c67b322ea99fd303c",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1046,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934672.1328201
+  },
+  {
+    "member": "dodo/aadc9e0c-b7c3-5a47-851d-f21971d10935.h5",
+    "record": "aadc9e0c-b7c3-5a47-851d-f21971d10935",
+    "h5_bytes": 673041589,
+    "h5_sha256": "809ffaf61a6184dce68be3413d6f13516e78cbaf5ca26a04f48819057b308b7d",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 969,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934685.3286521
+  },
+  {
+    "member": "dodo/ad47bc12-199c-5294-9cb8-4351bbbf7b5e.h5",
+    "record": "ad47bc12-199c-5294-9cb8-4351bbbf7b5e",
+    "h5_bytes": 614533991,
+    "h5_sha256": "a9783de6f285164a9b2178104da2c1b948412cb3e0f1d95172aff85cd25e5006",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 893,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934771.0396965
+  },
+  {
+    "member": "dodo/b2d3ccdd-395c-5dd2-81d9-252bcfc0c337.h5",
+    "record": "b2d3ccdd-395c-5dd2-81d9-252bcfc0c337",
+    "h5_bytes": 626623962,
+    "h5_sha256": "b25a13fcdd7705a44e74f35118455827051730808450738f7e0239b1ddba3de9",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 902,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934791.7178407
+  },
+  {
+    "member": "dodo/b3534fa3-7676-50dc-8412-07f0eff4f7a9.h5",
+    "record": "b3534fa3-7676-50dc-8412-07f0eff4f7a9",
+    "h5_bytes": 525820402,
+    "h5_sha256": "2ab577250546acf7701d2fb67799e8778af5b711641dec2485dd1143acef1619",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 757,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934786.703397
+  },
+  {
+    "member": "dodo/b3706da5-748b-5dd1-a552-f57e4456cdf6.h5",
+    "record": "b3706da5-748b-5dd1-a552-f57e4456cdf6",
+    "h5_bytes": 723350239,
+    "h5_sha256": "3ff9ad438732352b372835badbf398e0ac3e6d44cbe447cfdc5f868a4de4afc0",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1041,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934480.926481
+  },
+  {
+    "member": "dodo/c03e27b0-4cb5-584f-aaea-8f1e1ed6513c.h5",
+    "record": "c03e27b0-4cb5-584f-aaea-8f1e1ed6513c",
+    "h5_bytes": 778352697,
+    "h5_sha256": "aa4f03cc463cb84524b3c7b8abcc032e95eee54e8bdd4e30d17b8fdc279f9b41",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1121,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934967.9563663
+  },
+  {
+    "member": "dodo/c11c730f-0b6b-580b-af31-d8f0ebbbdfce.h5",
+    "record": "c11c730f-0b6b-580b-af31-d8f0ebbbdfce",
+    "h5_bytes": 637266983,
+    "h5_sha256": "5883e80fc5818e7ca9918fc8e380c41ed3fbcb0e1eb48c2772201f1dd181d24d",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 917,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934783.1767828
+  },
+  {
+    "member": "dodo/c31a47f9-e400-5841-a22b-521c81042603.h5",
+    "record": "c31a47f9-e400-5841-a22b-521c81042603",
+    "h5_bytes": 685244280,
+    "h5_sha256": "0d09378998a475e505b0515846f266a648aa82764508b8277b38ffbebd6b9493",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 986,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934779.9301379
+  },
+  {
+    "member": "dodo/c8110476-594c-533d-95bd-86147fccc987.h5",
+    "record": "c8110476-594c-533d-95bd-86147fccc987",
+    "h5_bytes": 690604043,
+    "h5_sha256": "7d4dc347c08c9fd9adf294b0165b60e381abfe5391875dd8431af02774cf8846",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 995,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934808.888949
+  },
+  {
+    "member": "dodo/c985916d-46a5-5c3e-9d50-a5a91f460bac.h5",
+    "record": "c985916d-46a5-5c3e-9d50-a5a91f460bac",
+    "h5_bytes": 711305951,
+    "h5_sha256": "77b97f5ce142e8cba9772b801706113e5047b7af9638323af263c48deb7bbedc",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1024,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796935176.3113432
+  },
+  {
+    "member": "dodo/cc3b4b63-4a6f-5f28-ac7e-62f83c271449.h5",
+    "record": "cc3b4b63-4a6f-5f28-ac7e-62f83c271449",
+    "h5_bytes": 747730581,
+    "h5_sha256": "e0a639c3a5d5255923019d26bfc6ecd7a5165099ff706f0fc46eac801bc12628",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1076,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934924.0018377
+  },
+  {
+    "member": "dodo/cebd3520-4e77-5222-a614-d2888e6afc2b.h5",
+    "record": "cebd3520-4e77-5222-a614-d2888e6afc2b",
+    "h5_bytes": 770891903,
+    "h5_sha256": "d0e187c239299723a759c80a33c415e7c7d26ccada49d15b107fbb5d03d34107",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 1109,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796935178.5783348
+  },
+  {
+    "member": "dodo/d5181c33-a43b-5dfe-8ad7-0337facb092a.h5",
+    "record": "d5181c33-a43b-5dfe-8ad7-0337facb092a",
+    "h5_bytes": 672904358,
+    "h5_sha256": "0dfbcda2d532d712158fb3fa59a550be5ed8ff05c4741f8ee11237f470edfb1d",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 977,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934621.5284092
+  },
+  {
+    "member": "dodo/e59c45e0-0c0c-565f-84a9-6cf0ec5ef6c1.h5",
+    "record": "e59c45e0-0c0c-565f-84a9-6cf0ec5ef6c1",
+    "h5_bytes": 586412822,
+    "h5_sha256": "30b05d2cadec042e14e94d4a139d9e7c20ef8f49976140d71ec25f614573a532",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 844,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796935199.4451902
+  },
+  {
+    "member": "dodo/e6b7cbef-4c9d-5541-82e8-04810de0fb60.h5",
+    "record": "e6b7cbef-4c9d-5541-82e8-04810de0fb60",
+    "h5_bytes": 569038765,
+    "h5_sha256": "36ea172fe470478647052ff956f9ae25c881efdf5b1291570e06449f93ae2e1a",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 819,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934864.8212485
+  },
+  {
+    "member": "dodo/e72505f1-21be-5d66-b620-cfcfa2d754bc.h5",
+    "record": "e72505f1-21be-5d66-b620-cfcfa2d754bc",
+    "h5_bytes": 676440419,
+    "h5_sha256": "019d3bc5c75beff6ae4070d93d37a6c2e42f0ca3fd659b3af7d2dfdd851b9bf7",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 973,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934932.5270317
+  },
+  {
+    "member": "dodo/e8ec8ec4-dc48-50ce-985a-a06d87861030.h5",
+    "record": "e8ec8ec4-dc48-50ce-985a-a06d87861030",
+    "h5_bytes": 677255521,
+    "h5_sha256": "3c003e701f411e684f3f338e9fdd1517a6ef9625dc8fa3ccccbc2494dda0fd88",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 975,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796934933.1105683
+  },
+  {
+    "member": "dodo/eb95076c-c470-56a4-b788-ace310f061c6.h5",
+    "record": "eb95076c-c470-56a4-b788-ace310f061c6",
+    "h5_bytes": 670156880,
+    "h5_sha256": "476df2cecc3e76e5f6191cca05933415b4b0692a645623d3e7c6c7a4e2e05f8e",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 965,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796935392.3725336
+  },
+  {
+    "member": "dodo/f66bc75e-778b-5037-af86-b5275cd4c79f.h5",
+    "record": "f66bc75e-778b-5037-af86-b5275cd4c79f",
+    "h5_bytes": 601007008,
+    "h5_sha256": "e6e6138dfa6f30fffa7b8d72fe20243e58948504f3a869a5a75c824134e2a19d",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 865,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796935203.2270024
+  },
+  {
+    "member": "dodo/fc10ee0b-b863-511b-bce8-4dfa7af8ac3a.h5",
+    "record": "fc10ee0b-b863-511b-bce8-4dfa7af8ac3a",
+    "h5_bytes": 632681345,
+    "h5_sha256": "94276b926ab67d60e44d379bc24329b39cf5c12e7b60fec7e084e67acec1da7d",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "C4_M1",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_O2",
+      "O1_M2",
+      "O2_M1"
+    ],
+    "fs": 250.0,
+    "epochs": 910,
+    "source": "https://zenodo.org/records/15900394/files/dodo.zip?download=1",
+    "fetched_unix": 1796935298.4862492
+  }
+]

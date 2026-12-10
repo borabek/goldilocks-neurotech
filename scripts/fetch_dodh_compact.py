@@ -24,8 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET = sys.argv[1] if len(sys.argv) > 1 else 'dodh'
 assert DATASET in ('dodh', 'dodo'), DATASET
 URL = f'https://zenodo.org/records/15900394/files/{DATASET}.zip?download=1'
-OUT = ROOT / f'data/external_{DATASET}/compact'
-KEEP = ['FP1_F3', 'FP2_F4']   # the two frontal derivations named in PREREGISTRATION.md
+OUT = ROOT / os.environ.get('OUTDIR', f'data/external_{DATASET}/compact')
+# For DOD-H, the two frontal derivations named in PREREGISTRATION.md. For DOD-O, which carries no
+# Fp channels at all, the five derivations the two datasets share, so that the population comparison
+# can hold the derivation fixed (see the deviation note of 10 December 2026).
+COMMON = ['F3_F4', 'F3_M2', 'C3_M2', 'F3_O1', 'F4_O2']
+KEEP = COMMON if (DATASET == 'dodo' or os.environ.get('COMMON_CHANNELS')) else ['FP1_F3', 'FP2_F4']
 
 
 def sha256(path):
@@ -49,11 +53,13 @@ def main():
     from remotezip import RemoteZip
 
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest_path = OUT / 'manifest.json'
+    shard = int(os.environ.get('SHARD', '0'))
+    nshards = int(os.environ.get('NSHARDS', '1'))
+    manifest_path = OUT / (f'manifest_{shard}.json' if nshards > 1 else 'manifest.json')
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else []
     done = {m['member'] for m in manifest}
-    tmp = OUT / '_tmp'
-    tmp.mkdir(exist_ok=True)
+    tmp = OUT / '_tmp' / str(shard)
+    tmp.mkdir(parents=True, exist_ok=True)
 
     with RemoteZip(URL) as z:
         # The zip was made on a Mac, so every record has a '._' AppleDouble twin (metadata, not
@@ -62,7 +68,7 @@ def main():
                          and not Path(n).name.startswith('._') and '__MACOSX' not in n)
         print(f'{len(members)} records in the zip', flush=True)
         for i, member in enumerate(members, 1):
-            if member in done:
+            if (i - 1) % nshards != shard or member in done:
                 continue
             record = Path(member).stem
             print(f'[{i}/{len(members)}] {record}', flush=True)
@@ -72,9 +78,9 @@ def main():
                 hyp = np.array(f['hypnogram'])
                 eeg = f['signals/eeg']
                 available = sorted(eeg.keys())
-                keep = [c for c in KEEP if c in eeg] or [c for c in available if c.upper().startswith('FP')]
+                keep = [c for c in KEEP if c in eeg]
                 if not keep:
-                    raise RuntimeError(f'{record}: no frontal EEG channel among {available}')
+                    raise RuntimeError(f'{record}: none of {KEEP} among {available}')
                 fs = find_fs(eeg[keep[0]], len(hyp))
                 signals = np.stack([np.array(eeg[c], dtype='float32') for c in keep])
             np.savez_compressed(OUT / f'{record}.npz', signals=signals, channels=np.array(keep),

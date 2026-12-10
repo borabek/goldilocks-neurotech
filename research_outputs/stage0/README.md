@@ -97,3 +97,99 @@ Two things to carry into the paper when Arm A completes:
 1. The external gap is not label noise (B2), stated with a number rather than assumed.
 2. The reference flatters every model by 0.05 to 0.10 kappa, because it is a consensus (B4). The
    paper's figures, this project's included, are measured against a target no single human hits.
+
+---
+
+# Stage 0, arm A: the population, with the recorder and the laboratory held fixed
+
+Pre-registered before DOD-O was opened, with the montage deviation and the channel choice logged
+before anything was scored. DOD-H is 25 healthy volunteers, DOD-O is 55 apnoea patients, recorded by
+the same group on the same device and scored by five technologists under the same protocol. Both
+cohorts are scored here on F3_F4 and F3_M2, the two frontal derivations they share, which meant
+re-scoring DOD-H on channels its published result did not use. `analysis/population_arm.py`,
+results in `results/population_arm/population_arm.json`.
+
+## An alignment bug, caught before the numbers were believed
+
+The first run gave kappa 0.088 for YASA on DOD-O, against 0.654 on DOD-H. YASA is trained on
+clinical PSG and apnoea patients are its home ground, so that was not credible. It was a bug: the
+DOD-O signals are distributed already trimmed to the scorers' window, so epoch 0 of the signal is
+scorer epoch `lo`, and the code shifted the labels by `lo` on top of that — up to 75 minutes of
+offset. DOD-H records all start at `lo = 0`, which is why the same code was correct there and why
+the existing DOD-H result was never affected.
+
+The check that caught it: every record carries the published consensus hypnogram inside its own
+file, so the reference rebuilt from the scorer files can be compared against it. Agreement was 0.23
+to 0.38 before the fix and 0.91 to 0.99 after, matching DOD-H. The check is now an assertion in the
+script. Everything below is from the corrected run.
+
+## What the pre-registered predictions did
+
+Mean per-person kappa, two-sample person-level bootstrap, 10,000 resamples:
+
+| Model | DOD-H (healthy) | DOD-O (patients) | Healthy minus patients |
+| --- | --- | --- | --- |
+| v2 | 0.217 | 0.200 | +0.017 [-0.059, 0.098], p 0.68 |
+| v2 + q75 gain | 0.389 | 0.354 | +0.034 [-0.054, 0.120], p 0.46 |
+| frozen CNN | 0.250 | 0.134 | **+0.117 [0.061, 0.171], p < 0.001** |
+| YASA | 0.654 | 0.603 | +0.051 [-0.054, 0.140], p 0.31 |
+
+- **A1, both headband models drop: half supported.** The CNN drops; v2 does not move.
+- **A2, the drop is at least 0.10: half supported.** The CNN at 0.117, v2 nowhere near.
+- **A3, YASA drops least: not supported.** YASA loses more than v2 and less than the CNN.
+- **A4, the guard fires more on patients: supported.** The amplitude check fires on 43 of 55 DOD-O
+  recordings and 13 of 25 DOD-H recordings.
+
+So the population effect is real but small, and it is specific to one model family. Swapping healthy
+volunteers for apnoea patients, with everything else held fixed, costs the CNN about a tenth of a
+kappa and costs v2 nothing measurable.
+
+## The thing I did not predict: the derivation
+
+Re-scoring DOD-H on the common channels gave a number for a comparison that was not the point of the
+exercise but is the cleanest one available: the same 25 recordings, the same labels, the same
+window, two different pairs of electrodes off the same head on the same night. This is exploratory,
+not pre-registered.
+
+| Model | Common frontal pair minus the published FP pair |
+| --- | --- |
+| v2 | **+0.106 [0.045, 0.175], p < 0.001** |
+| v2 + q75 gain | +0.071 [0.008, 0.135], p 0.031 |
+| frozen CNN | -0.046 [-0.111, 0.015], p 0.14 |
+| YASA | -0.001 [-0.109, 0.086], p 0.95 |
+
+For v2, which pair of frontal electrodes you read off the same head matters more than changing the
+recorder (-0.010 on BOAS's own PSG) and more than changing the population (+0.017 here). The CNN is
+the other way round: the derivation does not move it, the population does.
+
+## The decomposition so far
+
+Everything below is a change in mean per-person kappa, measured with the other factors held fixed:
+
+| What changes | v2 | frozen CNN | Measured on |
+| --- | --- | --- | --- |
+| The recorder (headband to PSG amplifier) | -0.010 | +0.012 | BOAS, same nights and labels |
+| The derivation (two frontal pairs) | +0.106 | -0.046 | DOD-H, same nights and labels |
+| The electrode position (frontal to central) | +0.011 / -0.016 | +0.078 / +0.014 | DOD-H / DOD-O |
+| The population (healthy to apnoea patients) | +0.017 | +0.117 | DOD-H against DOD-O |
+| Everything at once (headband to DOD-H as published) | +0.550 | +0.431 | the preprint |
+
+The gap between the last row and the rest is the finding. The headband models lose about half a
+kappa when they meet a new dataset, and the four factors this project has been able to isolate
+account for at most a fifth of that, in different directions for the two model families. What is
+left is the scoring rules, the recording setup and the interactions between all of them — and arm B
+has already ruled out the reference itself, since the models are wrong on 34 to 46% of the epochs
+where all five technologists agree.
+
+That is a more uncomfortable conclusion than "device shift" and a more honest one. Nothing simple
+explains it.
+
+## For the write-up
+
+- The two model families are broken by different things, which the paper already says about wake and
+  amplitude and can now say about the derivation and the population.
+- v2's published DOD-H number (kappa 0.111) is partly an artefact of the derivation chosen to mirror
+  the headband: the same model on the same nights reaches 0.217 on another frontal pair. The choice
+  was pre-registered and correct, but the number should be reported as specific to it.
+- The apnoea cohort is not the hard part. That is worth saying plainly, because the natural guess is
+  that patients break these models, and they mostly do not.

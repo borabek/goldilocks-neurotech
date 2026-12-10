@@ -13,6 +13,8 @@ data/external_dodh/compact/*.npz
 data/external_dodh/compact/_tmp/
 data/external_dodo/compact/*.npz
 data/external_dodo/compact/_tmp/
+data/external_dodh/compact_common/*.npz
+results/population_arm/dod*/
 
 # raw BOAS recordings downloaded by acquire.mjs (about 17 GB)
 data/boas/sub-*/
