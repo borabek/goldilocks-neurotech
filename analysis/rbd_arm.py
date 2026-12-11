@@ -44,13 +44,29 @@ def epochs(path):
             'y': z['hypnogram'][:n].astype('int8'), 'meta': json.loads(str(z['meta']))}
 
 
+def trans_prior(boas_cache):
+    """The CNN's smoother needs the fitting people's label statistics.
+
+    They are a fixed function of those labels and are committed as
+    results/live/transition_prior.json, written by the same fit_trans_prior this would call. When
+    the BOAS cache is on the machine the statistics are recomputed from it; when it is not, the
+    saved copy is used and the choice is recorded in the arm's output, because an analysis should
+    say which of the two it ran on.
+    """
+    from pathlib import Path as _P
+    if boas_cache and any(_P(boas_cache).glob('*.npz')):
+        from cnn_posthoc import fit_trans_prior
+        return (*fit_trans_prior(boas_cache), 'recomputed from the BOAS cache')
+    from live_inference import load_trans_prior
+    return (*load_trans_prior(), 'results/live/transition_prior.json')
+
+
 def predict(compact_dir, boas_cache):
     import joblib
     import cnn_challenger as cc
     from pipeline import epoch_features
     from ablation_shift import percentile_log_sd, scale_features, v2_predict
     from cnn_challenger import night_probabilities, rebuild_free, robust_scale, CLIP
-    from cnn_posthoc import fit_trans_prior
     from external_eval import yasa_stages
     from shift_check import check as guard_check
 
@@ -62,7 +78,7 @@ def predict(compact_dir, boas_cache):
     ref_q75 = float(np.median([percentile_log_sd(z, 75) for z in fit]))
     freeze = json.loads((ROOT / 'results/cnn/cnn_freeze_record.json').read_text())
     params = rebuild_free(ROOT / 'results/cnn/cnn_weights.json')
-    trans, prior = fit_trans_prior(boas_cache)
+    trans, prior, prior_source = trans_prior(boas_cache)
     cc.TWOCHANNEL = False
 
     files = sorted(Path(compact_dir).glob('*.npz'))
@@ -109,7 +125,8 @@ def predict(compact_dir, boas_cache):
         (OUT / f'{rec}.json').write_text(json.dumps(
             {'record': rec, 'group': meta['group'], 'meta': meta, 'predictions': preds,
              'reference': c['y'].tolist(), 'good': z['good'].astype(int).tolist(),
-             'gain_q75': gain, 'guard': guard_check(z)}))
+             'gain_q75': gain, 'guard': guard_check(z),
+             'transition_prior': prior_source}))
         print(json.dumps({'scored': rec, 'group': meta['group']}), flush=True)
 
 

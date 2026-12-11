@@ -9,6 +9,7 @@
 .pytest_cache/
 .venv/
 __pycache__/
+_ext/
 _logs/
 _tmp/
 data/boas/sub-*/

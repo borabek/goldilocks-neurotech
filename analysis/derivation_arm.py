@@ -54,13 +54,29 @@ def epochs_one(path, derivation):
             'good': quality(ep), 'n': n, 'raw': sig}
 
 
+def trans_prior(boas_cache):
+    """The CNN's smoother needs the fitting people's label statistics.
+
+    They are a fixed function of those labels and are committed as
+    results/live/transition_prior.json, written by the same fit_trans_prior this would call. When
+    the BOAS cache is on the machine the statistics are recomputed from it; when it is not, the
+    saved copy is used and the choice is recorded in the arm's output, because an analysis should
+    say which of the two it ran on.
+    """
+    from pathlib import Path as _P
+    if boas_cache and any(_P(boas_cache).glob('*.npz')):
+        from cnn_posthoc import fit_trans_prior
+        return (*fit_trans_prior(boas_cache), 'recomputed from the BOAS cache')
+    from live_inference import load_trans_prior
+    return (*load_trans_prior(), 'results/live/transition_prior.json')
+
+
 def predict(scorers_dir, boas_cache, only=None):
     import joblib
     import cnn_challenger as cc
     from pipeline import epoch_features
     from ablation_shift import percentile_log_sd, scale_features, v2_predict
     from cnn_challenger import night_probabilities, rebuild_free, robust_scale, CLIP
-    from cnn_posthoc import fit_trans_prior
     from external_eval import yasa_stages
 
     frozen = joblib.load(ROOT / 'results/v2/frozen_model.joblib')
@@ -69,7 +85,7 @@ def predict(scorers_dir, boas_cache, only=None):
     ref_q75 = float(np.median([percentile_log_sd(z, 75) for z in fit]))
     freeze = json.loads((ROOT / 'results/cnn/cnn_freeze_record.json').read_text())
     params = rebuild_free(ROOT / 'results/cnn/cnn_weights.json')
-    trans, prior = fit_trans_prior(boas_cache)
+    trans, prior, prior_source = trans_prior(boas_cache)
     cc.TWOCHANNEL = False
 
     for cohort, compact in COMPACT.items():
@@ -127,7 +143,8 @@ def predict(scorers_dir, boas_cache, only=None):
                 preds['yasa'] = yasa_stages(ya['signal'].astype('float64'), 250.0, deriv, len(z['good'])).tolist()
                 (part / f'{rec}.json').write_text(json.dumps(
                     {'predictions': preds, 'reference': c['y'].tolist(),
-                     'good': z['good'].astype(int).tolist(), 'gain_q75': gain, 'derivation': deriv}))
+                     'good': z['good'].astype(int).tolist(), 'gain_q75': gain, 'derivation': deriv,
+                     'transition_prior': prior_source}))
                 print(json.dumps({'scored': rec, 'group': group}), flush=True)
             print(json.dumps({'group_done': group, 'records': len(records)}), flush=True)
 
