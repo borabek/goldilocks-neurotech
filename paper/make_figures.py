@@ -51,6 +51,9 @@ def fig_ranking():
         if m in labelled:
             name, col = labelled[m]
             ls = '--' if m == 'cnn_balanced' else '-'
+            lo = [b[ds][m]['kappa']['ci95'][0] for ds in DATASETS]
+            hi = [b[ds][m]['kappa']['ci95'][1] for ds in DATASETS]
+            ax.fill_between(x, lo, hi, color=col, alpha=0.13, lw=0, zorder=1)
             ax.plot(x, y, color=col, lw=2, ls=ls, marker='o', ms=4, mec='white', mew=0.8, zorder=3)
             ends.append([y[-1], name])
         else:
