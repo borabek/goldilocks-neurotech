@@ -90,7 +90,9 @@ Separately, the NCH Sleep DataBank has 149 autistic children aged 8 to 16 with 1
 controls, and published machine-learning results on them (AUC 0.93 to 0.98) that give an external
 comparison point.
 
-**Blocked on:** reading the Simons data use terms and registering. Nothing else.
+**Blocked on:** a supervisor. SFARI Base needs a principal investigator, an institutional
+Signing Official and an IRB approval or exemption, not a student registration. The earlier estimate
+here was wrong; [`data_access.md`](data_access.md) sets out what each dataset actually requires.
 
 ### 1.2 Parkinson's, through REM sleep behaviour disorder (open)
 
@@ -120,8 +122,10 @@ medications. That allows a retrospective question with no recruitment at all: in
 ADHD diagnosis on stimulant medication, how does sleep differ from matched controls, and does the
 staging model hold up on them?
 
-**Blocked on:** the current version is credentialed access, which means the training course, a data
-use agreement and a wait. Start that application early; it costs nothing to have.
+**Blocked on:** less than was thought. The NSRR copy is granted per dataset on a web-based Data
+Access and Use Agreement, non-commercial use only; the credentialed copy with the training course is
+the PhysioNet one. Submit the NSRR agreement now: it costs an evening and the wait runs in the
+background. See [`data_access.md`](data_access.md).
 
 ### 1.4 Alzheimer's and dementia — longest lead time
 
@@ -202,9 +206,9 @@ These cannot be brought forward by finding better public data; they need partici
 | Population axis (DOD-O) | **Done**, small and CNN-only | Open | — |
 | Scorer axis, per stage | **Done**, the gap is not label noise | In hand | — |
 | Derivation axis | **Done**, exploratory, the largest single factor for v2 | DOD-H, open | — |
-| Autism (Simons Sleep Project) | Ready to start | Open, registration | Reading the terms |
-| Parkinson / RBD (CAP) | Ready to start | Open | Stage mapping work |
-| ADHD retrospective (NCH) | Application stage | Credentialed | Data use agreement |
+| Autism (Simons Sleep Project) | Application stage | Controlled, SFARI Base | A supervisor to be PI |
+| Parkinson / RBD (CAP) | **Pre-registered**, code written and tested | Open | Network access to physionet.org |
+| ADHD retrospective (NCH) | Ready to apply | NSRR agreement | Submitting the DAUA |
 | Alzheimer (BDSP, HAASSA) | Reading stage | Credentialed | Access, and a sharper question |
 | Day model | Written, unsubmitted | Collected by the study | A supervisor |
 | Paired PSG | Proposal | Collected by the study | A sleep lab |
