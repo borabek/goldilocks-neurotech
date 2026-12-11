@@ -658,3 +658,31 @@ reader can judge that for themselves rather than take it on trust.
 Running the full arm on a subset would have been the worse error, because the label-free gain
 correction is calibrated as a median across the records in a group, so a partial run would produce
 a different correction than the complete one. The arm is run once, on every record.
+
+### Arm D scorer provenance, 11 December 2026, found before the arm was reported
+
+Arm D reads the five scorers' hypnograms from the dataset authors' own evaluation repository,
+`Dreem-Organization/dreem-learning-evaluation`, pinned to commit `1e4c142d`. `scripts/fetch_scorers.sh`
+fetches exactly that commit, so the reference labels are reproducible from this repository alone.
+
+Pinning it exposed a difference from the earlier arms. For two DOD-H records,
+`5bf0f969-304c-581e-949c-50c108f62846` and `b5d5785d-87ee-5078-b9b9-aac6abd4d8de`, the scored window
+from the pinned source is 947 and 918 epochs, while the window the population arm used was 887 and
+858: 60 epochs, half an hour, shorter at the end of each night. The earlier scorers directory was
+not kept in this repository and cannot now be inspected.
+
+**Which one is right.** Both are correctly aligned at the start, which was checked against the
+hypnogram stored inside each record's own HDF5 file: agreement 0.962 and 0.957 for the earlier
+window, 0.960 for the pinned one. The difference is only that the earlier window stopped half an
+hour early. The pinned source is the one used from here on, because it is the dataset authors'
+published file, it is reproducible from a commit hash, and nothing distinguishes the earlier one
+except that it scored less of each night.
+
+**What this costs.** Two of 25 DOD-H records now carry about 6 per cent more scored epochs than they
+did in the population arm, so Arm D's DOD-H numbers are not exactly comparable with Arm A's. D1
+compares Arm D's derivation spread against Arm A's population effect, and that comparison inherits
+the difference. It is reported with this note attached rather than silently.
+
+**Not fixed here.** The clean repair is to re-run the earlier arms on the pinned source and
+republish whatever changes. That re-runs numbers already in the paper, so it is not done inside an
+arm that was registered for something else. It is recorded as the open item it is.
