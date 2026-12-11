@@ -26,6 +26,43 @@ def get(obj, path):
     return obj
 
 
+def render_markdown(defs):
+    """Fill every <file>.md.in template, so a figure in a markdown page is tied to a result field.
+
+    The paper's figures go through \\val macros and cannot drift from the results. Figures typed by
+    hand into a README or an abstract had no such tie, and the claim check could not supply one:
+    with tens of thousands of numbers across the result files, a made-up three-decimal figure
+    matches one of them about 96 times in 100, which scripts/verify_claims.py now measures and
+    reports. A template closes that hole for the pages that carry the headline numbers: a
+    {{group@item@field}} placeholder is replaced by the same value the paper's macro would print,
+    and verify_claims re-renders every template and fails if a rendered page has drifted from it.
+    """
+    import re
+    written = []
+    for tpl in sorted(ROOT.glob('**/*.md.in')):
+        if any(part in ('.git', 'node_modules') for part in tpl.parts):
+            continue
+        missing = []
+
+        def sub(m):
+            key = m.group(1)
+            if key not in defs:
+                missing.append(key)
+                return m.group(0)
+            return defs[key]
+
+        out = re.sub(r'\{\{([a-zA-Z0-9_@.]+)\}\}', sub, tpl.read_text())
+        if missing:
+            raise SystemExit(f'{tpl}: no such value: ' + ', '.join(sorted(set(missing))))
+        target = tpl.with_suffix('')
+        header = ('<!-- Generated from ' + tpl.name + ' by paper/make_numbers.py. '
+                  'Edit the template, not this file. -->\n')
+        target.write_text(header + out)
+        written.append(str(target.relative_to(ROOT)))
+    if written:
+        print('rendered', ', '.join(written))
+
+
 def main():
     defs = {}
 
@@ -129,6 +166,7 @@ def main():
     for m, d in sc['B1_errors_concentrate_where_scorers_disagree'].items():
         put(f'sc@{m}@hard', d['error_when_three_or_fewer_agree']['mean'])
         put(f'sc@{m}@easy', d['error_when_all_five_agree']['mean'])
+        put(f'sc@{m}@easy_pct', round(100 * d['error_when_all_five_agree']['mean']), 0)
         put(f'sc@{m}@ratio', d['ratio'], 1)
     for m, d in sc['B4_harder_against_one_human_than_their_consensus'].items():
         put(f'sc@{m}@individual', d['mean_kappa_vs_individual_scorers'])
@@ -163,6 +201,7 @@ def main():
             rows.append('\\midrule')
     rows += ['\\bottomrule', '\\end{tabular}']
     (OUT / 'table1.tex').write_text('\n'.join(rows) + '\n')
+    render_markdown(defs)
     print(len(defs), 'values written')
 
 

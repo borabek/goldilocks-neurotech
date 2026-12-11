@@ -122,5 +122,67 @@
     "epochs": 990,
     "source": "https://zenodo.org/records/15900394/files/dodh.zip?download=1",
     "fetched_unix": 1797024605.1051683
+  },
+  {
+    "member": "dodh/7ab8ff5f-a77f-567d-9882-f8bee0c3c9bf.h5",
+    "record": "7ab8ff5f-a77f-567d-9882-f8bee0c3c9bf",
+    "h5_bytes": 915705282,
+    "h5_sha256": "dc6d574d33469063c4a1d1af45d58138f347eccd22033deff420e5bbb378c0e4",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_M1",
+      "F4_O2",
+      "FP1_F3",
+      "FP1_M2",
+      "FP1_O1",
+      "FP2_F4",
+      "FP2_M1",
+      "FP2_O2"
+    ],
+    "fs": 250.0,
+    "epochs": 989,
+    "source": "https://zenodo.org/records/15900394/files/dodh.zip?download=1",
+    "fetched_unix": 1797024714.9265404
+  },
+  {
+    "member": "dodh/a25b2296-343b-53f6-8792-ada2669d466e.h5",
+    "record": "a25b2296-343b-53f6-8792-ada2669d466e",
+    "h5_bytes": 932613178,
+    "h5_sha256": "255fb27a4074d88b074a836e183ab587338cd4c8812abe24a07cfaeb37512932",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_M1",
+      "F4_O2",
+      "FP1_F3",
+      "FP1_M2",
+      "FP1_O1",
+      "FP2_F4",
+      "FP2_M1",
+      "FP2_O2"
+    ],
+    "fs": 250.0,
+    "epochs": 1008,
+    "source": "https://zenodo.org/records/15900394/files/dodh.zip?download=1",
+    "fetched_unix": 1797024862.1402137
   }
 ]

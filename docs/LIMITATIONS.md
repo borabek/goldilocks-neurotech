@@ -68,3 +68,24 @@ section is a short version of this.
 
 These are research models. Nothing here has been validated for clinical use or for any decision about a
 person's care.
+
+## What the claim checker does and does not guarantee
+
+`scripts/verify_claims.py` is quoted in this repository as evidence that no figure in the paper or
+the README has drifted from the results. That is true of some figures and much weaker for others,
+and the distinction was not made clearly enough until 11 December 2026.
+
+- **Figures tied to a result field cannot be wrong.** In the paper they go through a
+  `\val{group}{item}{field}` macro; in the README and the submission abstracts they go through a
+  `{{group@item@field}}` placeholder in a `.md.in` template. Both are filled from the result files
+  by `paper/make_numbers.py`, so the number printed is the number computed.
+- **Every other figure is only matched against the pool of values in the result files**, and that
+  pool holds tens of thousands of numbers. The checker now measures what that is worth and reports
+  it as `coincidence_rate`: a made-up three-decimal figure in this project's range passes about 96
+  times in 100. A loose match therefore proves almost nothing on its own.
+
+This was not hypothetical. Two confidence intervals in the README were a digit away from their
+source, and the check passed them because the wrong values happened to appear elsewhere among the
+results. They were corrected, and the headline figures in the README are now template-tied. The
+figures still matched loosely are the incidental ones: counts, thresholds and figures quoted inside
+prose that no result field holds on its own.

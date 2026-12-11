@@ -1,0 +1,40 @@
+# World Sleep 2027, fast-track abstract (deadline 20 January 2027)
+
+Draft of 11 December 2026. Every figure below is filled in from the saved results by
+`paper/make_numbers.py`, not typed by hand, so it cannot drift from the analysis. The length limit
+has not been confirmed on the submission site; this draft is about 300 words and will be trimmed to
+whatever the form allows.
+
+**Title.** Held-out people do not predict a new dataset: a pre-registered test of forehead-EEG sleep
+staging
+
+**Author.** Bora Bayrakci, University of Essex
+
+## Abstract
+
+**Introduction.** Automatic sleep staging from reduced-montage wearables is usually validated on
+held-out participants from the same device and recording setup. Whether that protocol selects a
+model that performs on recordings it has never seen has not been tested directly.
+
+**Methods.** Four model families were frozen after training on forehead-headband recordings with
+simultaneous polysomnography: a gradient-boosted feature model, a convolutional network, a
+label-free amplitude-corrected variant, and YASA 0.7.0 as a polysomnography-trained comparator.
+Hypotheses, thresholds and analysis code were registered publicly before any external recording was
+scored. The frozen models were then evaluated on three unseen datasets. All intervals are
+person-level bootstraps over 10,000 resamples.
+
+**Results.** Rank correlation between performance on held-out headband participants and performance
+on the external datasets was {{rank@sleep_edf@tau}}, {{rank@dodh@tau}} and {{rank@hmc@tau}}. Scoring
+the same nights from their simultaneous polysomnography, with identical participants, labels and
+epoch grid, moved the feature model by {{psg@v2@change}} (95% CI {{psg@v2@change_lo}} to
+{{psg@v2@change_hi}}) and the convolutional model by {{psg@cnn@change}} ({{psg@cnn@change_lo}} to
+{{psg@cnn@change_hi}}), while YASA gained {{psg@yasa@change}} ({{psg@yasa@change_lo}} to
+{{psg@yasa@change_hi}}). Three of four pre-registered predictions were contradicted. Isolating the
+population ({{pop@all@healthy}} healthy volunteers against {{pop@all@patients}} apnoea patients),
+electrode position and derivation accounted for at most a fifth of the total drop. On epochs where
+all five technologists agreed, the feature model was still wrong on {{sc@v2@easy_pct}}% of them and the
+convolutional model on {{sc@cnn@easy_pct}}%, so reference noise does not explain the gap.
+
+**Conclusion.** Validation on held-out participants from the same recording setup does not predict
+transfer, and the recording device is not the cause. An external, pre-registered result should be
+the default for wearable staging.

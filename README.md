@@ -1,3 +1,4 @@
+<!-- Generated from README.md.in by paper/make_numbers.py. Edit the template, not this file. -->
 # Goldilocks: forehead-EEG sleep staging, and what actually breaks it
 
 [![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386)
@@ -37,15 +38,18 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
   runs from 0.10 to 0.37. Single-seed comparisons of a few points between CNN variants mean little.
 - Changing only the recorder costs nothing. Scoring the same BOAS nights from the PSG recorded
   beside the headband -- same people, same labels, same epoch grid, different amplifier and
-  electrodes -- moved v2 by -0.010 [-0.080, 0.047] and the CNN by +0.012 [-0.021, 0.043], while YASA,
-  trained on clinical PSG, gained 0.072 [0.028, 0.122]. Three of that test's four pre-registered
+  electrodes -- moved v2 by -0.010 [-0.081, 0.048] and the CNN by
+  +0.012 [-0.022, 0.043], while YASA, trained on
+  clinical PSG, gained 0.072 [0.028, 0.121]. Three of that test's four pre-registered
   predictions were contradicted. So the external collapse is not the hardware; it belongs to the
   people, the scorers and the scoring rules that change with the dataset.
 - Nor is the population, except for the CNN. DOD-O is DOD-H's sibling: 55 apnoea patients, same
   group, same device, same five-scorer protocol, against 25 healthy volunteers. The two do not share
   a montage, so both were scored on the two frontal derivations they do share. Healthy minus
-  patients in mean per-person kappa: v2 +0.017 [-0.059, 0.098], the frozen CNN +0.117 [0.061,
-  0.171], YASA +0.051 [-0.054, 0.140]. Patients are not the hard part.
+  patients in mean per-person kappa: v2 +0.017 [-0.059,
+  0.098], the frozen CNN +0.117 [0.061,
+  0.171], YASA +0.051 [-0.054,
+  0.140]. Patients are not the hard part.
 - The largest single factor found so far is the one nobody would predict. Re-scoring the same 25
   DOD-H nights on a different pair of frontal electrodes, with the same labels and the same window,
   moves v2 by +0.106 [0.045, 0.175] -- more than changing the recorder and more than changing the
@@ -54,7 +58,8 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
 - The reference is not the explanation either. Five technologists scored every DOD-H epoch; on the
   epochs where all five agree on the stage, v2 is still wrong 46% of the time and the frozen CNN
   34%. The pre-registered prediction that model errors would concentrate where humans disagree
-  failed for both headband models (ratios 1.3 and 1.7, threshold 2) and held only for YASA (3.2),
+  failed for both headband models (ratios 1.3 and 1.7, threshold 2) and
+  held only for YASA (3.2),
   whose errors behave like a human's.
 - **The pieces do not add up to the whole.** Each isolated factor is worth at most about a tenth of
   a kappa, in different directions for the two model families, while meeting a new dataset costs

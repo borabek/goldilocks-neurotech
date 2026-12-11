@@ -23,6 +23,7 @@ Usage:  python scripts/verify_claims.py [--verbose]
 """
 import hashlib
 import json
+import random
 import re
 import sys
 from pathlib import Path
@@ -101,12 +102,42 @@ def result_values():
         elif isinstance(o, (int, float)) and named:
             add(o)
 
+    # Model parameter files are excluded. They hold tens of thousands of arbitrary floats, and a
+    # figure quoted in a document should not count as supported because it happens to equal a
+    # weight. This was not a hypothetical: two intervals in the README matched nothing but a
+    # convolutional layer's weights, and the check passed them until these files were dropped.
+    def is_parameters(path):
+        return path.name in ('cnn_weights.json',) or path.name.endswith('_weights.json')
+
     for p in sorted(ROOT.glob('results/**/*.json')) + sorted(ROOT.glob('neurorelease/**/out/*.json')):
+        if is_parameters(p):
+            continue
         try:
             walk(json.loads(p.read_text()))
         except Exception:
             continue
     return found
+
+
+def coincidence_rate(values, trials=4000, seed=20261211):
+    """How often a made-up figure would also pass, which is what the pass rate has to be read against.
+
+    Figures in the generated pages are tied to a result field by the macro that printed them. Figures
+    typed by hand into a README, a model card or an abstract are not: they are matched against every
+    number in every result file, and there are tens of thousands of those. So a three-decimal number
+    in the range this project reports will often match something it has nothing to do with. This
+    draws random figures in that range and reports the share of them the check would accept, so the
+    verdict can be read for what it is rather than for what its name suggests.
+    """
+    rng = random.Random(seed)
+    hit = 0
+    for _ in range(trials):
+        x = rng.uniform(-1, 1)
+        for digits in (2, 3):
+            if f'{x:.{digits}f}' in values:
+                hit += 1
+                break
+    return round(hit / trials, 3)
 
 
 def shown_numbers(html_path):
@@ -163,6 +194,27 @@ def paper_numbers():
     return out
 
 
+def check_templates():
+    """Every rendered markdown page must match what its template produces from the results now.
+
+    A figure inside a {{group@item@field}} placeholder is tied to a result field the way the
+    paper's macros are, so it cannot be wrong; this check is what stops the rendered copy from
+    being edited by hand and quietly drifting away from the template again.
+    """
+    import subprocess
+    stale = []
+    before = {t.with_suffix(''): t.with_suffix('').read_text() if t.with_suffix('').exists() else None
+              for t in sorted(ROOT.glob('**/*.md.in')) if '.git' not in t.parts}
+    if not before:
+        return []
+    subprocess.run([sys.executable, str(ROOT / 'paper/make_numbers.py')],
+                   cwd=ROOT, capture_output=True, check=True)
+    for target, old_text in before.items():
+        if target.read_text() != old_text:
+            stale.append(str(target.relative_to(ROOT)))
+    return stale
+
+
 def check_hashes():
     manifest = ROOT / 'SHA256SUMS.txt'
     if not manifest.exists():
@@ -213,27 +265,36 @@ def main():
                 continue
             unsupported.append({'page': name, 'number': num, 'context': ' '.join(context.split())})
 
+    stale = check_templates()
     hash_problems = check_hashes()
     report = {
         'figures_checked': checked,
         'unsupported_figures': len(unsupported),
         'result_values_available': len(values),
+        'coincidence_rate': coincidence_rate(values),
+        'stale_rendered_pages': len(stale),
         'hash_problems': len(hash_problems),
-        'verdict': ('every figure shown is backed by a saved result, and the hashes match'
-                    if not unsupported and not hash_problems else 'see the lists below'),
+        'verdict': ('every figure tied to a result field is correct by construction, every other '
+                    'figure matches some saved value, the rendered pages are current and the hashes '
+                    'match -- but see coincidence_rate: a loose match proves little on its own'
+                    if not unsupported and not hash_problems and not stale else 'see the lists below'),
     }
     print(json.dumps(report, indent=2))
     if unsupported:
         print('\nFigures with no matching result value:')
         for u in unsupported[:40]:
             print(f"  {u['page']}  {u['number']}   ...{u['context']}...")
+    if stale:
+        print('\nRendered pages that no longer match their template:')
+        for t in stale:
+            print(' ', t, '-- run python paper/make_numbers.py and commit the result')
     if hash_problems:
         print('\nHash problems:')
         for h in hash_problems[:40]:
             print(f'  {h}')
     if verbose and not unsupported:
         print(f'\n{checked} figures checked against {len(values)} stored values.')
-    return 0 if not unsupported and not hash_problems else 1
+    return 0 if not unsupported and not hash_problems and not stale else 1
 
 
 if __name__ == '__main__':
