@@ -449,6 +449,46 @@ $\val{bb}{paired}{fusion_minus_bitbrain_vendor_covered_hi}$], can no longer be t
 The test people had been looked at before, so all this shows is that the two model families make
 different mistakes on the headband.
 
+\subsection{The derivation, registered properly}
+\label{sec:derivation}
+
+The derivation row of Table~\ref{tab:decomp} was the largest number in it and the weakest: the
+comparison was chosen after a montage mismatch forced a channel change. So it was registered as its
+own test and run once, on five derivations the two DOD cohorts share --- F3-F4, F3-M2, C3-M2, F3-O1
+and F4-O2 --- with the nights, the labels and the model held fixed, 10,000 person-level resamples
+and Holm correction within each cohort.
+
+Three things came out of it. First, the derivation is a real factor and a smaller one than the
+exploratory contrast suggested. Across all five, the spread between the best and the worst is
+\val{der}{dodh_v2}{spread} [\val{der}{dodh_v2}{spread_lo}, \val{der}{dodh_v2}{spread_hi}] for v2 on
+DOD-H and \val{der}{dodo_v2}{spread} [\val{der}{dodo_v2}{spread_lo},
+\val{der}{dodo_v2}{spread_hi}] on DOD-O. Both clear the population effect, so the registered
+prediction holds for v2; for the CNN it does not, its DOD-H spread of
+\val{der}{dodh_cnn}{spread} [\val{der}{dodh_cnn}{spread_lo}, \val{der}{dodh_cnn}{spread_hi}] failing
+to clear its own population effect of \val{pop}{cnn}{change}. The FP pair is not among these five,
+so this arm cannot reproduce the exploratory contrast; what it can say is that within the
+derivations it can compare, the factor is of ordinary size.
+
+Second, the prediction about electrode spacing was contradicted with its sign reversed. A longer
+inter-electrode distance sees more cortex, so the headband models should have done better on the
+front-to-back pairs. They do worse: the rank correlation with distance on DOD-H is
+\val{der}{d3_dodh_v2}{rho} for v2 and \val{der}{d3_dodh_cnn}{rho} for the CNN. The best derivation
+for every headband model in both cohorts is \val{der}{dodh_v2}{best}, a frontal electrode against
+the mastoid, which is the one closest to what they were trained on. An explanation invented after a
+result is worth little, but the pattern is at least consistent with models that have learned a
+montage rather than a physiology.
+
+Third, the frozen CNN ranks the five derivations identically in the healthy cohort and the patient
+cohort (Spearman \val{der}{d2_cnn}{rho}), while no other model's ordering transfers. And the ceiling
+holds for every headband model --- the best is the CNN's \val{der}{d5_dodh_cnn}{mean}
+[\val{der}{d5_dodh_cnn}{lo}, \val{der}{d5_dodh_cnn}{hi}] --- but not for YASA, which on
+\val{der}{d5_dodh_yasa}{best} reaches \val{der}{d5_dodh_yasa}{mean} [\val{der}{d5_dodh_yasa}{lo},
+\val{der}{d5_dodh_yasa}{hi}], above the weakest of the five technologists.
+
+None of this is advice about electrode placement. F3-O1 and F4-O2 run from the forehead to the back
+of the head and no forehead headband can record them. The arm measures what part of the external gap
+is made of the derivation, not what a device should do.
+
 \section{Discussion}
 
 The practical lesson is about selection. If a model is going to a new device, choose it on validation

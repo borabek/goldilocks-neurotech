@@ -50,11 +50,19 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
   0.098], the frozen CNN +0.117 [0.061,
   0.171], YASA +0.051 [-0.054,
   0.140]. Patients are not the hard part.
-- The largest single factor found so far is the one nobody would predict. Re-scoring the same 25
-  DOD-H nights on a different pair of frontal electrodes, with the same labels and the same window,
-  moves v2 by +0.106 [0.045, 0.175] -- more than changing the recorder and more than changing the
-  population. The CNN is the other way round: the derivation does not move it, the population does.
-  (Exploratory, not pre-registered.)
+- The derivation matters, and the first estimate of it was too large. Re-scoring the same
+  25 DOD-H nights on a different pair of frontal electrodes moved v2 by
+  +0.106 [0.045, 0.175], but that
+  comparison was chosen after a montage mismatch forced a channel change, so it was registered as
+  its own test and re-run on five derivations in both cohorts. Across all five the whole spread is
+  0.056 [0.036, 0.096] for v2 on DOD-H and
+  0.049 [0.024, 0.095] on DOD-O: a factor
+  of ordinary size, not a uniquely large one.
+- The reason given for it was wrong, and backwards. A longer inter-electrode distance sees more
+  cortex, so the front-to-back derivations should have been the best; they are the worst. The best
+  for every headband model in both cohorts is F3-M2, the one closest to what they
+  were trained on (rank correlation with distance -0.63 for v2 on DOD-H). Nothing
+  here is advice about where to put electrodes: no forehead band can record F3-O1 or F4-O2.
 - The reference is not the explanation either. Five technologists scored every DOD-H epoch; on the
   epochs where all five agree on the stage, v2 is still wrong 46% of the time and the frozen CNN
   34%. The pre-registered prediction that model errors would concentrate where humans disagree

@@ -49,11 +49,19 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
   {{pop@v2@change_hi}}], the frozen CNN +{{pop@cnn@change}} [{{pop@cnn@change_lo}},
   {{pop@cnn@change_hi}}], YASA +{{pop@yasa@change}} [{{pop@yasa@change_lo}},
   {{pop@yasa@change_hi}}]. Patients are not the hard part.
-- The largest single factor found so far is the one nobody would predict. Re-scoring the same {{pop@all@healthy}}
-  DOD-H nights on a different pair of frontal electrodes, with the same labels and the same window,
-  moves v2 by +{{pop@deriv_v2@change}} [{{pop@deriv_v2@change_lo}}, {{pop@deriv_v2@change_hi}}] -- more than changing the recorder and more than changing the
-  population. The CNN is the other way round: the derivation does not move it, the population does.
-  (Exploratory, not pre-registered.)
+- The derivation matters, and the first estimate of it was too large. Re-scoring the same
+  {{pop@all@healthy}} DOD-H nights on a different pair of frontal electrodes moved v2 by
+  +{{pop@deriv_v2@change}} [{{pop@deriv_v2@change_lo}}, {{pop@deriv_v2@change_hi}}], but that
+  comparison was chosen after a montage mismatch forced a channel change, so it was registered as
+  its own test and re-run on five derivations in both cohorts. Across all five the whole spread is
+  {{der@dodh_v2@spread}} [{{der@dodh_v2@spread_lo}}, {{der@dodh_v2@spread_hi}}] for v2 on DOD-H and
+  {{der@dodo_v2@spread}} [{{der@dodo_v2@spread_lo}}, {{der@dodo_v2@spread_hi}}] on DOD-O: a factor
+  of ordinary size, not a uniquely large one.
+- The reason given for it was wrong, and backwards. A longer inter-electrode distance sees more
+  cortex, so the front-to-back derivations should have been the best; they are the worst. The best
+  for every headband model in both cohorts is {{der@dodh_v2@best}}, the one closest to what they
+  were trained on (rank correlation with distance {{der@d3_dodh_v2@rho}} for v2 on DOD-H). Nothing
+  here is advice about where to put electrodes: no forehead band can record F3-O1 or F4-O2.
 - The reference is not the explanation either. Five technologists scored every DOD-H epoch; on the
   epochs where all five agree on the stage, v2 is still wrong {{sc@v2@easy_pct}}% of the time and the frozen CNN
   {{sc@cnn@easy_pct}}%. The pre-registered prediction that model errors would concentrate where humans disagree

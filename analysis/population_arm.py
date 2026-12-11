@@ -78,7 +78,6 @@ def predict(scorers_dir, boas_cache):
     from pipeline import epoch_features
     from ablation_shift import percentile_log_sd, scale_features, v2_predict
     from cnn_challenger import night_probabilities, rebuild_free, robust_scale, CLIP
-    from cnn_posthoc import fit_trans_prior
     from external_eval import yasa_stages
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -88,7 +87,16 @@ def predict(scorers_dir, boas_cache):
     ref_q75 = float(np.median([percentile_log_sd(z, 75) for z in fit]))
     freeze = json.loads((ROOT / 'results/cnn/cnn_freeze_record.json').read_text())
     params = rebuild_free(ROOT / 'results/cnn/cnn_weights.json')
-    trans, prior = fit_trans_prior(boas_cache)
+    # The smoother's label statistics: recomputed from the BOAS cache when it is on the machine,
+    # otherwise the committed copy, which the same function wrote. Recorded in the output.
+    if boas_cache and any(Path(boas_cache).glob('*.npz')):
+        from cnn_posthoc import fit_trans_prior
+        trans, prior = fit_trans_prior(boas_cache)
+        prior_source = 'recomputed from the BOAS cache'
+    else:
+        from live_inference import load_trans_prior
+        trans, prior = load_trans_prior()
+        prior_source = 'results/live/transition_prior.json'
     cc.TWOCHANNEL = False
 
     only = sys.argv[4] if len(sys.argv) > 4 else None
@@ -153,7 +161,8 @@ def predict(scorers_dir, boas_cache):
                                             str(ya['channel']), len(z['good'])).tolist()
                 (part / f'{rec}.json').write_text(json.dumps(
                     {'predictions': preds, 'reference': np.load(cache / f'{rec}.npz')['y'].tolist(),
-                     'good': z['good'].astype(int).tolist(), 'gain_q75': gain, 'channels': channels}))
+                     'good': z['good'].astype(int).tolist(), 'gain_q75': gain, 'channels': channels,
+                     'transition_prior': prior_source}))
                 print(json.dumps({'scored': rec, 'group': f'{cohort}_{placement}'}), flush=True)
             print(json.dumps({'group_done': f'{cohort}_{placement}', 'records': len(records)}), flush=True)
 
