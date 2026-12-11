@@ -1,6 +1,6 @@
 # Goldilocks: forehead-EEG sleep staging, and what actually breaks it
 
-[![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml)
+[![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386)
 
 Bora Bayrakci, University of Essex.
 

@@ -9,6 +9,14 @@ authors:
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/borabek/goldilocks-neurotech"
+doi: "10.5281/zenodo.25105386"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25105386"
+    description: "Concept DOI, resolves to the latest version"
+  - type: doi
+    value: "10.5281/zenodo.25105387"
+    description: "DOI of version v1.0.0"
 keywords:
   - sleep staging
   - EEG
