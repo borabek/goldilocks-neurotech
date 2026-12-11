@@ -563,3 +563,71 @@ The recordings are old, from one Italian centre, and the control group is small.
 between records, so the derivation used for each record is logged and the arm is reported on the
 subset that carries a frontal bipolar derivation, with the excluded records counted. Single scorer
 per record, so no human ceiling is available here and the Arm B reading does not transfer.
+
+## Arm D — the derivation axis, confirmatory, 11 December 2026
+
+Registered before any signal is scored on these channels. The DOD-H and DOD-O signals were deleted
+from the working machine after Arm A finished and are being downloaded again from Zenodo as this is
+written; nothing from them has been opened since. The Arm A predictions that already exist are on
+F3_F4 and F3_M2 only, and no number below has been computed on any other derivation in DOD-O.
+
+### Why this arm exists
+
+Arm A produced the largest single factor this project has measured: re-scoring the same DOD-H
+nights on F3_F4 and F3_M2 instead of the FP pair moved v2 by +0.106 [0.045, 0.175]. That comparison
+was **exploratory**. It was decided after the montage mismatch between the two datasets forced a
+channel change, which is exactly the situation in which a number should not be trusted: the
+comparison was chosen once the data had already been handled.
+
+So the largest term in the decomposition table is the one with the weakest standing. This arm fixes
+that, by testing the question properly and in both cohorts before looking.
+
+### What is scored
+
+The five derivations the two datasets share — **F3_F4, F3_M2, C3_M2, F3_O1, F4_O2** — plus, in
+DOD-H only, the **FP1_F3 and FP2_F4** pair the headband result used. Every derivation is scored on
+the same nights, against the same consensus labels, on the same epoch grid, through the same code
+path, with the four frozen models. Nothing differs between conditions but which pair of wires the
+voltage was measured across.
+
+The derivations are ordered once, now, by inter-electrode distance, because that is the physical
+quantity a prediction can be made about: **FP1_F3 and FP2_F4 (shortest, adjacent frontal) < F3_F4 <
+F3_M2 and C3_M2 < F3_O1 and F4_O2 (longest, front to back).** A longer distance sees more cortex and
+a larger signal for the same noise, so if the headband models are limited by what a short frontal
+derivation can see, the score should rise along this ordering.
+
+### Predictions
+
+- **D1, the one that matters.** The derivation is a larger factor than the population. Measured, per
+  model and per cohort, as the spread across the five shared derivations (highest minus lowest mean
+  per-person kappa) against the population effect Arm A measured for the same model. Supported if
+  the spread's bootstrap interval lies wholly above that effect.
+- **D2.** It is a property of the derivation, not of the cohort. Measured as the Spearman correlation
+  between the five derivations' mean kappas in DOD-H and in DOD-O, per model. Supported if the
+  interval excludes zero and the point estimate is above 0.5.
+- **D3.** Score rises with inter-electrode distance, for v2. Spearman between the distance ordering
+  above and mean per-person kappa. Supported if the interval excludes zero in that direction.
+- **D4.** The two model families do not agree on which derivation is best. Measured as the Spearman
+  between v2's and the CNN's derivation rankings, within a cohort. Supported if the interval
+  includes zero or is negative. This is the prediction that would be most awkward if it fails,
+  because the whole paper argues these families fail differently.
+- **D5.** Even the best derivation stays below the human ceiling measured on DOD-H (each scorer
+  against the consensus of the other four, 0.690 to 0.789). Supported if the best mean per-person
+  kappa's interval lies wholly below 0.690.
+- **D6.** Descriptive, no threshold: the label-free shift guard's verdict per derivation, and the
+  q75 gain correction's estimate per derivation.
+
+All within-cohort contrasts are paired on the record, because the same nights are scored under every
+condition, with 10,000 person-level resamples and Holm correction across the five derivations.
+
+### What this arm cannot say, stated before the result
+
+**It is not a design recommendation.** F3_O1 and F4_O2 run from the forehead to the back of the
+head. No forehead headband can record them, and nothing in this arm suggests a band should try. If
+the longest derivations win, the finding is about what the external gap is made of — part of it is
+simply that a forehead band sees less — and not about a product. If a reader takes a sentence from
+this arm as advice to move the electrodes, the write-up has failed, and the write-up says so.
+
+It is also still within-dataset. Both cohorts come from one group and one device, so "derivation"
+here means a choice of channels inside one recording, not the derivation differences between a
+headband and a clinical montage, which no dataset in this project separates.
