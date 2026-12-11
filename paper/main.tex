@@ -311,12 +311,26 @@ does flatter every model: scored against individual scorers instead, YASA falls 
 \val{sc}{yasa}{consensus} to \val{sc}{yasa}{individual} and the CNN from \val{sc}{cnn}{consensus} to
 \val{sc}{cnn}{individual}.
 
-Table~\ref{tab:decomp} puts the factors together. They do not add up to the gap. Each isolated
+Figure~\ref{fig:decomp} and Table~\ref{tab:decomp} put the factors together. They do not add up to the gap. Each isolated
 factor is worth at most about a tenth of a kappa, in different directions for the two model
 families, while meeting a new dataset costs about half of one. Whatever carries the rest --- the
 scoring rules, the recording setup, the interactions between all of them --- this study has not
 isolated it, and the one explanation that would have been convenient, a noisy reference, is ruled
 out.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_decomposition.pdf}
+\caption{Each factor isolated, against the whole gap. Change in mean per-person Cohen's kappa;
+positive means the first condition of each pair scores higher. Bars are 95\% person-level bootstrap
+intervals over 10,000 resamples. The first four rows are paired or two-sample comparisons with
+everything but the named factor held fixed, measured on the people counted beside each row. The
+last row is the BOAS headband result minus the DOD-H result for the same model, which is not a
+paired comparison and carries no interval: it is the distance the four rows above are trying to
+account for, and do not. The derivation row is exploratory, decided after the montage mismatch
+between DOD-H and DOD-O forced a channel change.}
+\label{fig:decomp}
+\end{figure}
 
 \begin{table}[t]
 \caption{What each factor costs, with everything else held fixed. Change in mean per-person kappa;

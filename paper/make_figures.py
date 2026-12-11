@@ -181,11 +181,72 @@ def fig_risk_coverage():
     plt.close(fig)
 
 
+def fig_decomposition():
+    """What each isolated factor costs, against what meeting a new dataset costs."""
+    psg = load('results/boas_psg/boas_psg_result.json')
+    pop = load('results/population_arm/population_arm.json')
+    b = load('results/paper/benchmark.json')['table']
+
+    gap = {m: b['boas'][m]['kappa']['mean'] - b['dodh'][m]['kappa']['mean']
+           for m in ('v2', 'cnn_context_sqrtbalanced')}
+    rows = [
+        ('Recorder', 'headband vs PSG, same nights', 25,
+         {m: (d['mean'], d['ci95']) for m, d in psg['primary_paired_kappa_change'].items()}),
+        ('Derivation', 'FP pair vs F3 pair, same nights', 25,
+         {m: (d['common_minus_fp'], d['ci95'])
+          for m, d in pop['exploratory_derivation_paired_dodh'].items()}),
+        ('Position', 'frontal vs central', 25,
+         {m: (d['difference'], d['ci95']) for m, d in pop['placement_frontal_minus_central']['dodh'].items()}),
+        ('Population', 'healthy vs apnoea', 80,
+         {m: (d['difference'], d['ci95']) for m, d in pop['primary_healthy_minus_patients_frontal'].items()}),
+        ('All at once', 'headband to DOD-H', '25 vs 25',
+         {'v2': (gap['v2'], None), 'cnn': (gap['cnn_context_sqrtbalanced'], None)}),
+    ]
+
+    fig, ax = plt.subplots(figsize=(3.45, 2.75))
+    series = [('v2', V2, 'o', 'v2'), ('cnn', CNN, 's', 'CNN')]
+    for i, (name, _, n, vals) in enumerate(rows):
+        y0 = len(rows) - 1 - i
+        for k, (key, col, marker, _label) in enumerate(series):
+            if key not in vals:
+                continue
+            y = y0 + (0.17 if k == 0 else -0.17)
+            mean, ci = vals[key]
+            if ci is not None:
+                ax.plot(ci, [y, y], color=col, lw=1.3, solid_capstyle='butt', zorder=3)
+            ax.plot([mean], [y], marker=marker, ms=4.6, color=col, mec='white', mew=0.7, zorder=4,
+                    clip_on=False)
+        ax.text(-0.175, y0, f'{name}\n', ha='right', va='center', color=INK, fontsize=8)
+        note = f'{n} people' if isinstance(n, int) else f'{n}, unpaired'
+        ax.text(-0.175, y0, f'\n{note}', ha='right', va='center', color=MUTED, fontsize=6.5)
+
+    ax.axvline(0, color=MUTED, lw=0.8, zorder=1)
+    ax.axhspan(0.5, len(rows) - 0.45, color='#f3f3f3', zorder=0)   # the four isolated factors
+    ax.set_xlim(-0.18, 0.62)
+    ax.set_ylim(-0.5, len(rows) - 0.1)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlabel("Change in mean per-person Cohen's kappa")
+    ax.set_title('No isolated factor explains the external gap', loc='left')
+    grid(ax, axis='x')
+    # Direct labels, so identity never rests on colour alone.
+    ax.plot([0.355], [4.17], marker='o', ms=4.6, color=V2, mec='white', mew=0.7, clip_on=False)
+    ax.text(0.375, 4.17, 'v2 (features)', va='center', color=INK, fontsize=7)
+    ax.plot([0.355], [3.7], marker='s', ms=4.6, color=CNN, mec='white', mew=0.7, clip_on=False)
+    ax.text(0.375, 3.7, 'best CNN', va='center', color=INK, fontsize=7)
+    ax.text(0.62, 4.62, 'bars: 95% person-level bootstrap', ha='right', va='center',
+            color=MUTED, fontsize=6.5)
+    fig.tight_layout()
+    fig.savefig(OUT / 'fig5_decomposition.pdf')
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fig_ranking()
     fig_mechanism()
     fig_failure()
+    fig_decomposition()
     if (ROOT / 'results/paper/risk_coverage_curves.json').exists():
         fig_risk_coverage()
     print('figures written to', OUT)
