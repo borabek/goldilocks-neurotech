@@ -479,3 +479,87 @@ and F4_O2. All five are saved for both datasets, and the comparison is run twice
 together, do not share a montage is itself an illustration of the paper's argument: a new dataset
 changes several things at once, and someone comparing the two published numbers without opening the
 files would not know it.
+
+## Arm C — REM sleep behaviour disorder on the CAP Sleep Database, 11 December 2026
+
+Registered before any CAP file has been downloaded. At the time of writing the dataset is not
+reachable from the machine this analysis runs on, so nothing about it has been opened: the record
+names, counts and channel inventories below are taken from the database's published description and
+are confirmed against the dataset itself at download time, with any difference logged here as a
+deviation before scoring.
+
+RBD is among the strongest early markers of Parkinson's disease, and the CAP Sleep Database
+(PhysioNet, open access) holds polysomnograms of RBD patients and of healthy sleepers, scored to
+Rechtschaffen and Kales rules, with frontal bipolar derivations in many records. That makes it the
+nearest open approximation to the question "does this measurement survive in a population defined by
+a disorder of REM sleep".
+
+The reason to expect it will not is already measured in this project: **REM is the stage these
+models lose first.** v2's REM recall falls from 0.694 on BOAS to 0.137 on DOD-H. A model that cannot
+hold REM on an unseen dataset cannot say anything about an REM parasomnia. This arm is therefore
+registered as a test of the measurement with an expected negative result, and the gate below is
+written so that a negative result ends the arm rather than being worked around.
+
+### What changes, and what that costs
+
+Against BOAS this dataset changes the recorder, the population, the scorers, the scoring rules, the
+derivation, the era and the country at once. Nothing here isolates a factor the way Arms A and B
+did, and no number from this arm is a decomposition term. Two comparisons are meaningful:
+
+- **Within CAP, RBD against the healthy sleepers**, which holds the centre, the montage family, the
+  scoring rules and the era roughly fixed and varies the population. This is the arm's real question.
+- **CAP as a whole against DOD-H and BOAS**, which is a fourth external dataset for the existing
+  claim that in-domain ranking does not predict external performance, and nothing more.
+
+### Stage mapping, fixed now
+
+R&K to AASM: W to W, S1 to N1, S2 to N2, **S3 and S4 both to N3**, R to REM, MT and any unscored or
+unparsed epoch to unscored and excluded. The mapping is implemented in `src/rk_mapping.py` and
+tested in `tests/test_rk_mapping.py` before any record is read. Collapsing S3 and S4 is the standard
+correspondence and is not a judgement call, but it is a rule change and it is named as one: AASM N3
+is not defined by the same amplitude criterion, and part of any N3 result belongs to that.
+
+### The gate
+
+**No statement about RBD, Parkinson's disease or any clinical use is made from this arm unless the
+measurement first holds in the healthy CAP sleepers.** Holding is defined before the data as: mean
+per-person REM recall at or above 0.60 and mean per-person kappa at or above 0.50, for at least one
+of the frozen headband models, in the control group. If no model clears that, the arm's result is
+"the measurement does not transfer to these recordings", the RBD-against-control comparison is still
+computed and reported for completeness, and it is reported as uninterpretable for the condition.
+
+### Predictions
+
+- **C1.** Both frozen headband models score worse on CAP than on DOD-H. Measured as mean per-person
+  kappa on the CAP controls against the DOD-H frontal result from Arm A. Supported if the two-sample
+  person-level bootstrap interval on the difference excludes zero in that direction.
+- **C2.** REM is where it fails. Mean per-person REM recall below 0.40 on CAP for both v2 and the
+  CNN, in both groups. Supported if the person-level bootstrap interval lies wholly below 0.40.
+- **C3.** Staging is worse in the RBD group than in the controls. Measured as the difference in mean
+  per-person kappa, RBD minus control, with a two-sample person-level bootstrap. Supported if the
+  interval excludes zero in that direction. **Read only through the gate above and the age note
+  below.**
+- **C4.** The label-free shift guard fires on CAP more often than on DOD-H. Reported as the share of
+  records flagged by each rule, per group. Supported if the amplitude rule fires on more than half
+  the CAP records.
+- **C5.** YASA, which was not trained on any of this, loses less than the headband models do, as it
+  did on DOD-H and DOD-O. Supported if YASA's drop from DOD-H to the CAP controls is smaller than
+  both headband models' drops, on the same records.
+- **C6.** Descriptive, no threshold: the confusion matrix per group, and the share of REM epochs
+  called N2 or wake, which is where an RBD-relevant error would show.
+
+### Age, and why C3 may be unreadable
+
+The CAP healthy sleepers are not recruited as age-matched controls for the RBD patients, and RBD
+presents late in life. If the two groups differ in mean age by more than ten years, C3 confounds the
+disorder with age, and it is reported as an age-and-disorder difference with the gap stated, never
+as an RBD effect. Age and sex per group are read from the dataset's own record files and reported
+whatever they show. If the dataset does not carry them, that is reported too and C3 is descriptive
+only.
+
+### Other limits, named before the result
+
+The recordings are old, from one Italian centre, and the control group is small. Montages vary
+between records, so the derivation used for each record is logged and the arm is reported on the
+subset that carries a frontal bipolar derivation, with the excluded records counted. Single scorer
+per record, so no human ceiling is available here and the Arm B reading does not transfer.
