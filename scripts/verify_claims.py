@@ -125,6 +125,12 @@ def shown_numbers(html_path):
     text = re.sub(r'https?://\S*', ' ', text)
     text = re.sub(r'\bet al\.\s*(19|20)\d\d', ' ', text)
     text = re.sub(r'\b[0-9a-f]{16,}\b', ' ', text)      # content hashes
+    # Calendar dates and the year in a heading are not measurements either. Both rules are
+    # deliberately narrow: a year is only dropped when a month name sits beside it, or when it
+    # is in a markdown heading, where a venue's name carries one ("World Sleep 2027").
+    months = ('January|February|March|April|May|June|July|August|September|October|November|December')
+    text = re.sub(rf'\b(?:\d{{1,2}}\s+)?(?:{months})\s+(?:19|20)\d\d\b', ' ', text)
+    text = re.sub(r'(?m)^(#{1,6} .*)$', lambda m: re.sub(r'\b(?:19|20)\d\d\b', ' ', m.group(1)), text)
     text = re.sub(r'(\d),(\d{3})\b', r'\1\2', text)       # 294,208 is one number, not two
     out = []
     for m in re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)(?![\w])', text):
@@ -187,6 +193,7 @@ def main():
                          ROOT / 'hackathon/slides/goldilocks_support_slides.html',
                          ROOT / 'README.md') if p.exists()]
     pages += sorted((ROOT / 'docs/model_cards').glob('*.md'))   # hand-written, so worth checking too
+    pages += sorted((ROOT / 'paper/abstracts').glob('*.md'))    # submission drafts quote figures too
     if not pages:
         print(json.dumps({'error': 'no generated presentation found; run hackathon/tools/make_presentation.py'}))
         return 1

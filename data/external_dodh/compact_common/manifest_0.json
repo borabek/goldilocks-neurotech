@@ -1,0 +1,64 @@
+[
+  {
+    "member": "dodh/095d6e40-5f19-55b6-a0ec-6e0ad3793da0.h5",
+    "record": "095d6e40-5f19-55b6-a0ec-6e0ad3793da0",
+    "h5_bytes": 1101199434,
+    "h5_sha256": "a5eb768eacb44aa07cbd0857623dc2d65ca9b9672d778fa15e0c1517a18bb27a",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_M1",
+      "F4_O2",
+      "FP1_F3",
+      "FP1_M2",
+      "FP1_O1",
+      "FP2_F4",
+      "FP2_M1",
+      "FP2_O2"
+    ],
+    "fs": 250.0,
+    "epochs": 1192,
+    "source": "https://zenodo.org/records/15900394/files/dodh.zip?download=1",
+    "fetched_unix": 1797024239.7128382
+  },
+  {
+    "member": "dodh/14c012bd-65b0-56f5-bc74-2dffcea69837.h5",
+    "record": "14c012bd-65b0-56f5-bc74-2dffcea69837",
+    "h5_bytes": 895594306,
+    "h5_sha256": "2be4200b7aebdaa7b02137a11d5a10b1458e3c202525962099631127c008bc94",
+    "channels_kept": [
+      "F3_F4",
+      "F3_M2",
+      "C3_M2",
+      "F3_O1",
+      "F4_O2"
+    ],
+    "eeg_channels_available": [
+      "C3_M2",
+      "F3_F4",
+      "F3_M2",
+      "F3_O1",
+      "F4_M1",
+      "F4_O2",
+      "FP1_F3",
+      "FP1_M2",
+      "FP1_O1",
+      "FP2_F4",
+      "FP2_M1",
+      "FP2_O2"
+    ],
+    "fs": 250.0,
+    "epochs": 969,
+    "source": "https://zenodo.org/records/15900394/files/dodh.zip?download=1",
+    "fetched_unix": 1797024568.038172
+  }
+]

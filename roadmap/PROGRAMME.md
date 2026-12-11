@@ -17,8 +17,8 @@ The preprint established two things, both by pre-registered test:
 1. Choosing a model by its score on held-out people from the same headband does not choose the model
    that travels. Rank correlation between headband kappa and external kappa: -0.43, -0.14, 0.07.
 2. The recorder is not the cause. Scoring the same BOAS nights from the simultaneously recorded PSG
-   (same people, same labels, same epoch grid) moved v2 by -0.010 [-0.080, 0.047] and the CNN by
-   +0.012 [-0.021, 0.043]. Three of four pre-registered predictions were contradicted.
+   (same people, same labels, same epoch grid) moved v2 by -0.010 [-0.081, 0.048] and the CNN by
+   +0.012 [-0.022, 0.043]. Three of four pre-registered predictions were contradicted.
 
 So the external collapse belongs to what else changes with a dataset: the population, the scorers,
 the scoring rules, the derivation and the recording length. The programme starts by measuring those,
