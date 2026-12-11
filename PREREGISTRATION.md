@@ -641,3 +641,20 @@ Every condition in Arm D is therefore a **single derivation**, scored as that on
 channel slots, which is the per-channel-and-average path the models already use. The FP comparison
 stays where it is: Arm A's exploratory result, labelled as such. D3's distance ordering drops its
 first rung and runs F3_F4 < F3_M2 and C3_M2 < F3_O1 and F4_O2. Recorded before any signal was read.
+
+### Arm D disclosure, 11 December 2026: a one-record smoke test was run and its numbers were seen
+
+Before the full run, `analysis/derivation_arm.py` was executed on a single DOD-H record on the
+F3_O1 derivation, into a scratch directory that was then deleted, to check that the code path works
+end to end on the re-downloaded files. The four kappas it printed were seen. They are not reported
+as a result and the scratch output was discarded, but seeing them is a look at the data before the
+analysis, and the rule in this repository is that such a look is written down rather than left out.
+
+What was seen: on that one record the CNN and YASA scored higher than their DOD-H frontal means and
+v2 scored lower. One record says nothing, and no prediction, threshold or analysis choice was
+changed after seeing it; D1 to D6 stand exactly as registered above. The disclosure exists so that a
+reader can judge that for themselves rather than take it on trust.
+
+Running the full arm on a subset would have been the worse error, because the label-free gain
+correction is calibrated as a median across the records in a group, so a partial run would produce
+a different correction than the complete one. The arm is run once, on every record.
