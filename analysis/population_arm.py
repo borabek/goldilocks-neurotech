@@ -15,6 +15,7 @@ Usage:
     python analysis/population_arm.py report
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -27,8 +28,10 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'analysis'))
 
-OUT = ROOT / 'results/population_arm'
-CACHE = Path('/tmp/goldilocks_population')
+# OUTDIR lets the arm be re-run against a different reference source without touching the
+# published results, so the two can be compared rather than one quietly replacing the other.
+OUT = ROOT / os.environ.get('OUTDIR', 'results/population_arm')
+CACHE = Path(os.environ.get('POPCACHE', '/tmp/goldilocks_population'))
 COMPACT = {'dodh': ROOT / 'data/external_dodh/compact_common',
            'dodo': ROOT / 'data/external_dodo/compact'}
 PAIR = ['F3_F4', 'F3_M2']          # the frontal derivations common to both cohorts
