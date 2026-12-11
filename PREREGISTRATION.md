@@ -631,3 +631,13 @@ this arm as advice to move the electrodes, the write-up has failed, and the writ
 It is also still within-dataset. Both cohorts come from one group and one device, so "derivation"
 here means a choice of channels inside one recording, not the derivation differences between a
 headband and a clinical montage, which no dataset in this project separates.
+
+### Arm D amendment, 11 December 2026, before any signal was scored
+
+The FP pair cannot be included on the same footing. The compact files being re-downloaded keep only
+the five derivations the two datasets share, and the DOD-H FP files are not being fetched again, so
+including FP would also mean comparing a two-channel condition against five one-channel conditions.
+Every condition in Arm D is therefore a **single derivation**, scored as that one channel in both
+channel slots, which is the per-channel-and-average path the models already use. The FP comparison
+stays where it is: Arm A's exploratory result, labelled as such. D3's distance ordering drops its
+first rung and runs F3_F4 < F3_M2 and C3_M2 < F3_O1 and F4_O2. Recorded before any signal was read.
