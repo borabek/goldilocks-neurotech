@@ -2,6 +2,12 @@
 
 [![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386)
 
+
+> **Correction, 12 December 2026.** Two of the 25 DOD-H recordings were scored against labels half
+> an hour out of step with the signal, so the DOD-H numbers below and in release v1.0.0 are affected.
+> What changes, by how much, and what it does not change:
+> [`docs/CORRECTION_2026-12-12.md`](docs/CORRECTION_2026-12-12.md). DOD-O is unaffected.
+
 Bora Bayrakci, University of Essex.
 
 This started as a project at the Oxford NeuroTech Hackathon (7-8 November 2026) and is now an
