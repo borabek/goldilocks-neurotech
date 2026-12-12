@@ -10,10 +10,12 @@ Two of the 25 DOD-H recordings, `5bf0f969-304c-581e-949c-50c108f62846` and
 step with the signal**. The models' outputs for those nights were compared with the wrong part of
 the night.
 
-Both records have a lights-off offset of 60 epochs. The signal distributed with them already starts
-at that point, so applying the offset again to the labels shifted them forward by half an hour. This
-is the same failure that was caught in DOD-O before that cohort was scored, and the check that
-caught it there was not applied to DOD-H.
+Both records carry a lights-off offset of exactly 60 epochs, and that is the size of the shift, so
+the offset was almost certainly applied on one side of the comparison and not the other. The exact
+path cannot be reconstructed: the compact signal files and the scorers directory that run used were
+not kept in this repository, and this note does not claim a mechanism it cannot show. What it shows
+is the outcome, measured below. The same class of failure was caught in DOD-O before that cohort was
+scored; the check that caught it there was never applied to DOD-H.
 
 ## The evidence
 
@@ -62,10 +64,13 @@ replacing it, so the two can be compared.
   on an unseen dataset, does not depend on these two records: the DOD-H kappas move by thousandths
   for the feature model and by 0.015 for the CNN, and YASA was already far above every headband
   model.
-- **Suspected but not yet confirmed:** the main benchmark table's DOD-H column was produced by the
-  same reference code path, on the FP derivations, so it probably carries the same error. Confirming
-  it means re-fetching the FP-channel data and re-running that benchmark. Until that is done, the
-  DOD-H column of the main table should be read as carrying an error of roughly this size.
+- **The main benchmark table is a separate question, and the code suggests it is sound.** That
+  column goes through `epochs_dodh`, which takes its epoch count from the hypnogram stored inside
+  each record rather than from the scorer files, and then asserts that the reference window is the
+  same length. Under the pinned scorers those two numbers agree for both records, so the assertion
+  that would have caught the shift is present on that path. This is being confirmed by re-fetching
+  the FP-derivation data and re-scoring, and the answer will be written here. Until then the main
+  table is neither cleared nor condemned.
 
 ## What has been done
 
