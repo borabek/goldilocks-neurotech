@@ -101,6 +101,33 @@ def quality(ep):
     return np.isfinite(ep).all(axis=(1, 2)) & (np.std(ep, axis=-1).min(axis=1) > 1e-6)
 
 
+def alignment_check(predicted, embedded, record, min_kappa=0.25):
+    """Fail loudly when a scoring run's labels and its signal are out of step.
+
+    Two DOD-H records were once scored against labels half an hour out of the signal's step, and
+    nothing in the pipeline objected: the only sign was a kappa below zero for a model that should
+    have scored around 0.7, and a number that low was taken as a result rather than a symptom.
+    Each DOD record carries its own consensus hypnogram beside its signal, aligned by construction,
+    so a reference built from the scorer files can be held against it. Agreement far below what two
+    readings of the same night should give means the windows do not match. See
+    docs/CORRECTION_2026-12-12.md.
+    """
+    from sklearn.metrics import cohen_kappa_score
+    a, b = np.asarray(predicted), np.asarray(embedded)
+    n = min(len(a), len(b))
+    if n == 0:
+        raise AssertionError(f'{record}: nothing to compare')
+    keep = (a[:n] >= 0) & (b[:n] >= 0)
+    if keep.sum() < 100:
+        return float('nan')                       # too little scored signal to judge; left to the caller
+    k = float(cohen_kappa_score(b[:n][keep], a[:n][keep], labels=range(5)))
+    assert k >= min_kappa, (
+        f'{record}: the reference built from the scorer files agrees with the hypnogram stored in '
+        f'the record at only kappa {k:.3f}. They are two readings of the same night, so this means '
+        f'the windows are out of step, not that the scorers disagree. Lengths {len(a)} and {len(b)}.')
+    return k
+
+
 def epochs_dodh(path):
     z = np.load(path)
     sig, fs = z['signals'].astype('float64'), float(z['fs'])
@@ -168,6 +195,7 @@ def predict(dataset, compact_dir, scorers_dir=None):
         if dataset == 'dodh':
             y, ceiling = dod_reference(scorers_dir, rec)
             assert len(y) == len(e['onset']), rec
+            alignment_check(y, np.load(f)['hypnogram'], rec)
             extra[rec] = {'ceiling': {s: {k: v.tolist() for k, v in d.items()} for s, d in ceiling.items()}}
         else:
             y = np.load(f)['y'].astype('int8')
