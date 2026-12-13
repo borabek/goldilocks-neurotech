@@ -79,18 +79,35 @@ replacing it, so the two can be compared.
   match and their references agree with the recording, so these are hard nights, not misaligned
   ones.
 
+## What the correction changed in the conclusions
+
+One reading flips. Before the correction YASA's population effect was +0.051 with an interval
+spanning zero, which read as the polysomnography-trained model being robust to the change from
+healthy volunteers to apnoea patients. Corrected, it is +0.109 [0.052, 0.166], an interval that
+excludes zero and an effect about the size of the CNN's. The paper said "only the CNN's interval
+excludes zero"; that sentence was wrong and has been replaced.
+
+The rest moves without changing meaning: the feature model's population effect goes from +0.017 to
++0.022 and stays indistinguishable from zero, the CNN's from +0.117 to +0.132, the position effect
+by a thousandth, the exploratory derivation contrast from +0.106 to +0.111.
+
 ## What has been done
 
-1. The reference source is now pinned and fetched by `scripts/fetch_scorers.sh`, so it is
-   reproducible from this repository rather than depending on a directory that was never kept.
-2. `analysis/derivation_arm.py` and `analysis/rbd_arm.py`, both written after this, assert that the
-   label window matches the signal and record which reference and which transition prior they used.
-3. The corrected population numbers exist in `results/population_arm_pinned/`.
+1. The reference source is pinned and fetched by `scripts/fetch_scorers.sh`, so it is reproducible
+   from this repository rather than depending on a directory that was never kept.
+2. `src/external_eval.py` now holds every DOD reference against the hypnogram stored inside the
+   recording before anything is scored, and stops the run when they are out of step; five tests
+   cover it, including this shift. `analysis/derivation_arm.py` and `analysis/rbd_arm.py` assert
+   that the label window matches the signal and record which reference and transition prior they
+   used.
+3. **The corrected run has replaced the published one.** `results/population_arm/` is now the
+   corrected run; the superseded one is kept, unchanged, in `results/population_arm_superseded/`,
+   so every comparison on this page can be checked rather than taken on trust.
+4. The paper, the README, the stage-0 write-up and the viewer are rebuilt on the corrected numbers,
+   each carrying a note of what changed.
 
 ## What has not been done
 
-The published numbers have not been replaced, the paper has not been rebuilt on the corrected run,
-and release v1.0.0 has not been superseded. That is a decision about a public, DOI-bearing artefact
-and it belongs to the author, along with whether to re-run the main benchmark to find out whether
-its DOD-H column carries the same error. This note exists so that nobody reads the published numbers
-without knowing.
+Release v1.0.0 is left as it was published. Superseding it is a separate act: the next release
+carries the corrected numbers and says in its notes what moved, and v1.0.0 stays in the record as
+what was published on 11 December 2026, with this note attached to it.

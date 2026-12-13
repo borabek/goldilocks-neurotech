@@ -52,13 +52,13 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
 - Nor is the population, except for the CNN. DOD-O is DOD-H's sibling: 55 apnoea patients, same
   group, same device, same five-scorer protocol, against 25 healthy volunteers. The two do not share
   a montage, so both were scored on the two frontal derivations they do share. Healthy minus
-  patients in mean per-person kappa: v2 +0.017 [-0.059,
-  0.098], the frozen CNN +0.117 [0.061,
-  0.171], YASA +0.051 [-0.054,
-  0.140]. Patients are not the hard part.
+  patients in mean per-person kappa: v2 +0.022 [-0.053,
+  0.102], the frozen CNN +0.132 [0.083,
+  0.181], YASA +0.109 [0.052,
+  0.166]. Patients are not the hard part.
 - The derivation matters, and the first estimate of it was too large. Re-scoring the same
   25 DOD-H nights on a different pair of frontal electrodes moved v2 by
-  +0.106 [0.045, 0.175], but that
+  +0.111 [0.051, 0.179], but that
   comparison was chosen after a montage mismatch forced a channel change, so it was registered as
   its own test and re-run on five derivations in both cohorts. Across all five the whole spread is
   0.056 [0.036, 0.096] for v2 on DOD-H and

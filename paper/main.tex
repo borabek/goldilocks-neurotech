@@ -291,8 +291,12 @@ above did not use. Holding the recorder, the laboratory and the scoring protocol
 minus patients in mean per-person kappa is \val{pop}{v2}{change} [$\val{pop}{v2}{change_lo}$,
 \val{pop}{v2}{change_hi}] for v2, \val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo},
 \val{pop}{cnn}{change_hi}] for the frozen CNN and \val{pop}{yasa}{change}
-[$\val{pop}{yasa}{change_lo}$, \val{pop}{yasa}{change_hi}] for YASA. Only the CNN's interval
-excludes zero. Patients are not the hard part.
+[\val{pop}{yasa}{change_lo}, \val{pop}{yasa}{change_hi}] for YASA. The CNN's interval excludes zero
+and so does YASA's; v2's does not. So apnoea costs the two models that were not trained on a
+headband, and costs the feature model nothing measurable --- but it is not nothing in general, and
+an earlier version of this paper, scored against labels that were half an hour out of step on two
+DOD-H recordings, reported YASA's effect as indistinguishable from zero. See the correction note in
+the repository.
 
 \textbf{The derivation.} Re-scoring DOD-H on the common pair also gives the cleanest comparison in
 this paper: the same 25 recordings, the same labels, the same window, two different pairs of

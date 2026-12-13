@@ -129,14 +129,22 @@ Mean per-person kappa, two-sample person-level bootstrap, 10,000 resamples:
 
 | Model | DOD-H (healthy) | DOD-O (patients) | Healthy minus patients |
 | --- | --- | --- | --- |
-| v2 | 0.217 | 0.200 | +0.017 [-0.059, 0.098], p 0.68 |
-| v2 + q75 gain | 0.389 | 0.354 | +0.034 [-0.054, 0.120], p 0.46 |
-| frozen CNN | 0.250 | 0.134 | **+0.117 [0.061, 0.171], p < 0.001** |
-| YASA | 0.654 | 0.603 | +0.051 [-0.054, 0.140], p 0.31 |
+| v2 | 0.222 | 0.200 | +0.022 [-0.053, 0.102], p 0.57 |
+| v2 + q75 gain | 0.423 | 0.354 | +0.069 [-0.008, 0.145], p 0.08 |
+| frozen CNN | 0.266 | 0.134 | **+0.132 [0.083, 0.181], p < 0.001** |
+| YASA | 0.712 | 0.603 | **+0.109 [0.052, 0.166], p < 0.001** |
+
+> Corrected 13 December 2026. Two DOD-H recordings were scored against labels half an hour out of
+> step with the signal; this table is from the corrected run. The numbers first published here were
+> v2 +0.017, gain +0.034, CNN +0.117 and YASA +0.051 with p 0.31. The verdicts below changed with
+> them, A3 most of all. See `docs/CORRECTION_2026-12-12.md`.
 
 - **A1, both headband models drop: half supported.** The CNN drops; v2 does not move.
-- **A2, the drop is at least 0.10: half supported.** The CNN at 0.117, v2 nowhere near.
-- **A3, YASA drops least: not supported.** YASA loses more than v2 and less than the CNN.
+- **A2, the drop is at least 0.10: half supported.** The CNN at 0.132, v2 nowhere near.
+- **A3, YASA drops least: not supported, and now clearly so.** YASA loses 0.109 with an interval
+  that excludes zero, about as much as the CNN and far more than v2. Before the correction YASA's
+  effect looked indistinguishable from zero, which would have been read as the PSG-trained model
+  being robust to the population. It is not.
 - **A4, the guard fires more on patients: supported.** The amplitude check fires on 43 of 55 DOD-O
   recordings and 13 of 25 DOD-H recordings.
 
