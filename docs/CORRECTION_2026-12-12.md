@@ -64,13 +64,20 @@ replacing it, so the two can be compared.
   on an unseen dataset, does not depend on these two records: the DOD-H kappas move by thousandths
   for the feature model and by 0.015 for the CNN, and YASA was already far above every headband
   model.
-- **The main benchmark table is a separate question, and the code suggests it is sound.** That
-  column goes through `epochs_dodh`, which takes its epoch count from the hypnogram stored inside
-  each record rather than from the scorer files, and then asserts that the reference window is the
-  same length. Under the pinned scorers those two numbers agree for both records, so the assertion
-  that would have caught the shift is present on that path. This is being confirmed by re-fetching
-  the FP-derivation data and re-scoring, and the answer will be written here. Until then the main
-  table is neither cleared nor condemned.
+- **The main benchmark table is sound. This was checked, not assumed.** That column goes through
+  `epochs_dodh`, which takes its epoch count from the hypnogram stored inside each record rather
+  than from the scorer files. Two tests settle it, both on the published outputs in
+  `results/external_dodh/predictions/`. First, for all 25 records the reference is exactly as long
+  as the record's own hypnogram and agrees with it on 0.90 to 0.99 of scored epochs; the two records
+  broken in the population arm are 947 and 918 epochs here, matching their recordings, with YASA at
+  0.749 and 0.725 rather than below zero. Second, rebuilding the reference from the pinned scorer
+  source gives output identical to the published reference for all 25 records, epoch by epoch. So
+  the ranking result, the human ceiling and everything else that rests on that table are unaffected,
+  and that part of the work is reproducible from the pinned source.
+
+  Two records, `14c012bd` and `f2a69bdc`, do carry low YASA kappas (0.269 and 0.234). Their windows
+  match and their references agree with the recording, so these are hard nights, not misaligned
+  ones.
 
 ## What has been done
 
