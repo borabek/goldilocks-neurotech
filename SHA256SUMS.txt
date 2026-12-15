@@ -1,6 +1,6 @@
 455d750db9e4cbaaab433685b9778d1a12b5e902034a0bffba60d8fc5bd1fcfe  ./.github/workflows/checks.yml
 616dc746e3b4c15649dae37a5ceeee52487dedba49defc1ad31e39f8e133a86e  ./.gitignore
-64248084283165967186a83b77379429b58eb229bc3d8fda191b5947735c4752  ./CITATION.cff
+f611c7a95e9a75694322f3629cadf35e9c5e29f9377ebbf246101e48be3f97ad  ./CITATION.cff
 cbc226b56305819172b6a7d034bb4b6c1684a405c5d10f2f0507c8dbf4dc77e7  ./CONTRIBUTIONS.md
 ec6f961a9afc74adc9eb5069850f1dd491969264ff570fc912f7099778c7a0e0  ./LICENSE
 04a5cfe9470460fbb60f142c70fc9a3abbe312f579d69e1d4332f4a0e5171eed  ./PREREGISTRATION.md
@@ -420,8 +420,8 @@ ab2b2a3820f9a2e21abcde3c36f690e0b619e89e6dc2502268604a9eb0688cbd  ./paper/figure
 aca4dc34d4fc3e6a290159baa9ac5a179a64a638bd1a1e973e1bbaee8f40af1d  ./paper/figures/fig3_failure_case.pdf
 40b3b7e2d04e65c98aedb5bf7ab3f561ec548dbf65dde553bb9b4221d5c4e6aa  ./paper/figures/fig4_risk_coverage.pdf
 1c4f4d1deabd5e2fc13142b163213be9755cc9a78b8b6309306dad460a2a6165  ./paper/figures/fig5_decomposition.pdf
-d10e2cbca7dac486ef7859199e6f75d9a77ca4bca8b3b06789afdafb741f95aa  ./paper/main.pdf
-a88b85f39e7e0ff9811f61cab2bc7560a8583112315051854991f0760ba61d8a  ./paper/main.tex
+ffd1f3fa4d81fe7af6d6cb4aa78dc98a685511f22150d58b3f257c7974966525  ./paper/main.pdf
+77a97de10c132ed1141251bb64f3adbe94ac21cbc4de9445604372d91aa4bdf5  ./paper/main.tex
 1f4b314d66302a9025449af7b353c956e8b61dea8a02c79c5c0985fed4a515e8  ./paper/make_figures.py
 852c55bef1e6ca878e460b946685c8cbd8c4d6222bc0a23cc91f58d81fe67c54  ./paper/make_numbers.py
 cf479002721b08ae0094b5af1fb5c0f96d1de532d5089a945fa8cfef287d988b  ./paper/numbers.tex

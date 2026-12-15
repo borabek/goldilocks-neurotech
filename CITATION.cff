@@ -6,7 +6,8 @@ authors:
     given-names: Bora
     affiliation: University of Essex
     email: ilbanbora@gmail.com
-version: 1.0.0
+version: "1.1.0"
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/borabek/goldilocks-neurotech"
 doi: "10.5281/zenodo.25105386"
@@ -14,6 +15,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25105386"
     description: "Concept DOI, resolves to the latest version"
+  - type: doi
+    value: "10.5281/zenodo.25140621"
+    description: "DOI of version v1.1.0"
   - type: doi
     value: "10.5281/zenodo.25105387"
     description: "DOI of version v1.0.0"
