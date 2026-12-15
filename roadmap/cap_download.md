@@ -1,20 +1,12 @@
 # Getting the CAP Sleep Database onto the analysis machine
 
-Arm C is pre-registered and its code is written and tested. The only thing missing is the data, and
-the only thing in the way is that physionet.org is not on this session's network allowlist, so every
-request from the analysis machine is refused before it reaches PhysioNet.
+Arm C is pre-registered and its code is written and tested. The only thing missing is the data. On
+a machine whose network reaches PhysioNet the arm runs on its own; where outbound requests to
+physionet.org are blocked, the files have to be brought in by hand.
 
 Nothing here is a research decision. Either route gives the same files.
 
-## Route 1, one setting change (preferred)
-
-On claude.ai, Settings, Capabilities, add to the allowed domains:
-
-    physionet.org
-    www.medrxiv.org
-
-The second is for posting the preprint later and costs nothing to add now. Then the whole arm runs
-unattended:
+## Route 1, on a machine that can reach PhysioNet
 
     python scripts/fetch_cap.py list      # confirm the record names and counts first
     python scripts/fetch_cap.py fetch     # download and compact, about 4 GB
