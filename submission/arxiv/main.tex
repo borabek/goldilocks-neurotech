@@ -1,0 +1,670 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=18mm,columnsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+\input{numbers}
+
+\title{\Large\bfseries The recorder is not what breaks it:\\a pre-registered test of forehead-EEG sleep staging on unseen datasets}
+\author{Bora Bayrakci\\[1pt]\small University of Essex\\\small\texttt{ilbanbora@gmail.com}}
+\date{\small Preprint, November 2026. Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sleep stagers for wearable EEG are usually picked by how well they do on held-out people wearing
+the same device. I wanted to know whether that score tells you anything about a different device.
+I trained two kinds of model on a two-channel forehead headband (BOAS), froze them, and tested them
+on Sleep-EDF and, under an analysis plan committed before any label was opened, on DOD-H and 25
+recordings from HMC. The in-domain ranking was not a reliable guide to the external one: across the
+eight frozen headband models Kendall's $\tau$ was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$
+and $\val{rank}{hmc}{tau}$, and adding retrained models and extra seeds did not change the picture.
+YASA, trained on clinical recordings, came last on the headband and beat every headband model on all
+three clinical-style datasets: what a model was trained on mattered more than how it ranked at home.
+A label-free gain correction helped where the amplitude mismatch was large (DOD-H) and hurt where it
+was small (HMC). A second pre-registered test then separated the recorder from everything else, by
+scoring the same nights from the full PSG that BOAS recorded beside the headband: with the people,
+the nights and the expert labels held fixed, changing the amplifier and the electrodes moved v2 by
+$\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by
+\val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}]. Three of that test's
+four predictions were contradicted: the recorder is not what breaks these models. Two further
+pre-registered tests took the rest apart. Swapping healthy volunteers for \val{pop}{all}{patients}
+apnoea patients recorded by the same group under the same protocol cost the CNN
+\val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo}, \val{pop}{cnn}{change_hi}] and v2 nothing
+measurable, while changing which pair of frontal electrodes is read off the same head on the same
+night moved v2 by \val{pop}{deriv_v2}{change} [\val{pop}{deriv_v2}{change_lo},
+\val{pop}{deriv_v2}{change_hi}]. The reference is not the explanation either: on the epochs where
+all five DOD-H technologists agree on the stage, v2 is still wrong \val{sc}{v2}{easy} of the time.
+No isolated factor is worth more than about a tenth of a kappa, in different directions for the two
+model families, against the half a kappa that meeting a new dataset costs. The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
+power to recognise it, but a retraining meant to break that habit did not survive replication. The
+reason is the main warning of the paper: with data and recipe fixed, the training seed alone moved
+Sleep-EDF wake recall between \val{seeds}{sleep_edf_wake_recall}{min} and
+\val{seeds}{sleep_edf_wake_recall}{max} while headband kappa stayed between
+\val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}.
+\end{abstract}
+
+\section{Introduction}
+
+Headbands that record EEG at home are cheap enough now to use for many nights in a row, and
+automatic sleep staging is what turns those nights into something a person or a clinician can read
+\cite{phan2022}. A stager for such a device is usually built like any supervised model. You train on
+some people, choose settings on others and report a score on people you held back. Those held-back
+people wore the same headband, with the same electrodes and amplifier, came from the same population
+and were scored by the same team. Their score tells you how the model will do on the next person
+who puts that headband on. It does not tell you how it will do on a different recorder, and that is
+the question that comes up as soon as the model leaves the lab: a new device, a new clinic, the next
+version of the hardware.
+
+Cross-dataset work in sleep staging has shown that scores fall on unseen databases
+\cite{alvarez2021,robustsleepnet,sleepdg,usleep}. Outside sleep, in-domain and out-of-domain accuracy
+are often strongly correlated across models \cite{miller2021}, which would make the usual way of
+choosing a model a reasonable bet. Whether that holds between a dry forehead headband and clinical
+polysomnography (PSG), which differ in electrodes, placement, amplitude and how long they record, is
+something you have to measure. I measured it, and wrote down the analysis before looking at the two
+datasets that decide it.
+
+The paper makes three contributions. The first is a ranking test: models trained on the same headband
+data, scored on held-out headband people and on three external datasets. The second is a
+pre-registered external test, on two datasets opened only after the hypotheses, thresholds, models
+and scoring code had been committed and hashed (tag \texttt{prereg-v1}). The third is a study of why
+the convolutional models fail on wake, which ended with a replicate-seed check that undid a result
+I had been pleased with. Every number in the paper is written into the text by a script that reads
+the result files, and a second script checks the text against them.
+
+\section{Related work}
+
+\textbf{Cross-dataset sleep staging.} Alvarez-Estevez and Rijsman tested one architecture on six
+public databases and found that performance on external data fell below local performance; an
+ensemble of local models narrowed the gap \cite{alvarez2021}. RobustSleepNet was trained
+leave-one-dataset-out on eight datasets so that it could take any montage, and kept most of the F1 of a
+dataset-specific model on data it had not seen \cite{robustsleepnet}. U-Sleep took the same route with
+many clinical cohorts \cite{usleep}, and SleepDG treated it as domain generalisation with feature
+alignment \cite{sleepdg}. All of these get robustness by training on many PSG sources. The setting
+here is the common opposite case: one wearable device, one training dataset, and a model chosen on
+that device's held-out people.
+
+\textbf{In-domain scores as a guide.} Miller et al.\ found that out-of-distribution accuracy is often
+a linear function of in-distribution accuracy across many models \cite{miller2021}. Gulrajani and
+Lopez-Paz showed that the way a model is selected decides much of what domain generalisation methods
+seem to achieve \cite{gulrajani2021}. D'Amour et al.\ called a training pipeline underspecified when
+it can return many models that look equally good on held-out data from the training domain but behave
+differently once deployed \cite{damour2022}. The seed results below are a small, concrete case of that.
+
+\textbf{Selective prediction.} Withholding a prediction when the model is unsure trades coverage for
+error \cite{geifman2017}. I use risk--coverage curves to ask whether the models' own confidence could
+protect a sleep-time figure on a new device.
+
+\textbf{Reference points.} YASA is an open-source stager trained on several thousand clinical
+recordings, used here as the off-the-shelf baseline \cite{yasa}. DOD-H comes with five independent
+scorings of every night, which gives a human ceiling \cite{dod}.
+
+\section{Data and models}
+
+\textbf{Training data.} BOAS has 128 nights recorded with a forehead headband and PSG at the same
+time, staged by expert consensus \cite{boas}. The models use the two headband channels. People were
+split into fitting, selection, calibration and test groups before any modelling, and every BOAS
+number below comes from the 20 test people.
+
+\textbf{External data.} Sleep-EDF \cite{kemp2000}: the first night of subjects 00--19, channel
+Fpz-Cz, scored with Rechtschaffen and Kales rules (stages 3 and 4 merged into N3). These recordings
+run for about 23 hours and most of that is daytime wake. I looked at them during development, so they
+are not a fresh test. DOD-H \cite{dod}: 25 healthy adults, frontal channels FP1-F3 and FP2-F4, with
+the reference built from the five scorers using the dataset's own consensus rules. HMC \cite{hmc}: 25
+of the 151 recordings, drawn with a fixed seed from the file listing, channel F4-M1, scored to AASM
+rules by the clinic's technologists; these are patients, not volunteers. DOD-H and HMC were downloaded,
+and their labels opened, only after the pre-registration was tagged.
+
+\textbf{Models.} Every model was frozen before external testing.
+\begin{itemize}
+\item \emph{v2}: gradient-boosted trees on 14 spectral and amplitude features per 30-second epoch and
+channel, with temporal context and a hidden-Markov smoother. The two channels' probabilities are
+averaged.
+\item \emph{CNN family}: a small one-dimensional convolutional network on the 64\,Hz signal, with
+instance normalisation after every convolution \cite{ulyanov2016}, which makes it nearly blind to
+amplitude. Seven variants differ in class weighting, augmentation, or an added temporal head; the
+plain CNN is the reference.
+\item \emph{YASA} 0.7.0 \cite{yasa}, run on the same channel and never trained on BOAS.
+\end{itemize}
+
+\section{Evaluation protocol}
+
+\textbf{Scoring.} The primary window is the whole recording, using every epoch that has a reference
+label and usable signal. Each metric is computed per person and then averaged: Cohen's kappa,
+macro-F1, wake F1 and recall, and the absolute error in total sleep time. Intervals come from a
+paired bootstrap over people with 10,000 resamples.
+
+\textbf{Pre-registration.} Before DOD-H and HMC were opened I committed the hypotheses, decision
+thresholds, models, two alternative headlines and the scoring code, and stored their hashes. Two
+hypotheses were tested on each dataset.
+\begin{itemize}
+\item \emph{H1 (amplitude).} A label-free gain, estimated once per dataset from the 75th percentile of
+epoch log standard deviation and matched to BOAS, raises v2's macro-F1 by at least 0.03 with a 95\%
+interval above zero. H1b, a dated amendment made before any external data were opened, tests
+sleep-time error and kappa.
+\item \emph{H2 (wake).} The plain CNN's wake recall is below 0.50 while v2's is at least 0.60
+(supported); 0.70 or more contradicts it; anything in between is mixed.
+\end{itemize}
+Holm correction covers the six confirmatory tests. Anything added later is labelled exploratory, and
+every change to the plan is logged, with its date, in the deviations section of the pre-registration.
+
+\section{Results}
+
+\subsection{In-domain ranking does not predict external ranking}
+
+Figure~\ref{fig:ranking} and Table~\ref{tab:bench} give the main result. On BOAS the CNN variants come
+first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa}, ahead of v2
+(\val{boas}{v2}{kappa}) and YASA (\val{boas}{yasa}{kappa}). On every external dataset the order changes.
+Across the eight frozen headband models, Kendall's $\tau$ between BOAS kappa and external kappa was
+$\val{rank}{sleep_edf}{tau}$ on Sleep-EDF, $\val{rank}{dodh}{tau}$ on DOD-H and $\val{rank}{hmc}{tau}$
+on HMC, none of them positive enough to choose by. Eight is a small sample, so I widened the test to
+all \val{rankx}{all}{models} headband-trained models with predictions everywhere, adding the retrained
+CNNs and the extra seeds (planned and logged before it ran). The correlations became
+$\val{rankx}{sleep_edf}{tau}$, $\val{rankx}{dodh}{tau}$ and $\val{rankx}{hmc}{tau}$ ($p$ =
+\val{rankx}{sleep_edf}{p}, \val{rankx}{dodh}{p} and \val{rankx}{hmc}{p}). This wider test needs two
+caveats. Five of the models are seeds of one recipe whose BOAS kappas differ by less than 0.01, so
+their order on BOAS is close to arbitrary, which pulls $\tau$ towards zero; and the intervals from
+resampling people ([$\val{rankx}{sleep_edf}{tau_lo}$, $\val{rankx}{sleep_edf}{tau_hi}$],
+[$\val{rankx}{dodh}{tau_lo}$, $\val{rankx}{dodh}{tau_hi}$], [$\val{rankx}{hmc}{tau_lo}$,
+$\val{rankx}{hmc}{tau_hi}$]) are shrunk towards zero by the same noise. I read it as support for the
+eight-model result, not as a separate test. Either way, the model with the best BOAS kappa came
+\val{rankx}{sleep_edf}{bestrank}th, \val{rankx}{dodh}{bestrank}th and \val{rankx}{hmc}{bestrank}rd of
+\val{rankx}{all}{models}. The
+class-balanced CNN, the weakest of the frozen models on BOAS (\val{boas}{cnn_balanced}{kappa}), was the
+best headband model on DOD-H (\val{dodh}{cnn_balanced}{kappa}) and HMC (\val{hmc}{cnn_balanced}{kappa}).
+
+YASA never saw the headband and came last on it, yet it was the best model on all three external
+datasets. Against the best headband model on each, chosen after the fact and so flattered by the
+comparison, its kappa was higher by \val{rankx}{sleep_edf}{yasadiff}
+[\val{rankx}{sleep_edf}{yasadiff_lo}, \val{rankx}{sleep_edf}{yasadiff_hi}] on Sleep-EDF,
+\val{rankx}{dodh}{yasadiff} [\val{rankx}{dodh}{yasadiff_lo}, \val{rankx}{dodh}{yasadiff_hi}] on DOD-H
+and \val{rankx}{hmc}{yasadiff} [\val{rankx}{hmc}{yasadiff_lo}, \val{rankx}{hmc}{yasadiff_hi}] on HMC.
+On DOD-H its kappa of \val{dodh}{yasa}{kappa} sits just under the range of the individual human
+scorers, each compared with the consensus of the other four (0.690 to 0.789); YASA is compared with
+the consensus of all five, so the two are close but not identical references.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_ranking.pdf}
+\caption{Kappa on held-out BOAS people and on three external datasets. Each line is one frozen model.
+Shaded bands are 95\% person-level bootstrap intervals, drawn for the four named models; the thin
+lines are the remaining CNN variants, without bands, to keep the panel readable. The order on the
+headband does not carry over, and the bands show that the reordering is larger than the uncertainty
+in each model's own score.}
+\label{fig:ranking}
+\end{figure}
+
+\begin{table*}[t]
+\centering\small
+\caption{Main benchmark, whole-recording window. Mean over people, with 95\% bootstrap intervals.
+BOAS: 20 people; Sleep-EDF: 20; DOD-H: 25; HMC: 25.}
+\label{tab:bench}
+\input{table1}
+\end{table*}
+
+\subsection{The pre-registered external test}
+
+\textbf{H1, amplitude.} DOD-H's signals are about four times smaller than the headband's (estimated
+gain \val{gain}{dodh}{q75}). Uncalibrated v2 fell apart there (kappa \val{dodh}{v2}{kappa}), and the
+correction won back a large part of it: macro-F1 $+0.161$ [0.119, 0.202], kappa $+0.207$ [0.145, 0.273],
+sleep-time error $-11.3$ minutes [$-19.1$, $-2.3$]. H1 and H1b were supported, and they are the only
+two tests that survive Holm correction. On HMC the estimated gain was a modest \val{gain}{hmc}{q75},
+and applying it made v2 worse: macro-F1 $-0.088$ [$-0.127$, $-0.049$], sleep-time error $+81.7$ minutes
+[49.8, 117.5]. Both were contradicted. A look at the errors afterwards shows what happened. Scaling the
+signal up pushed REM, whose EEG is the closest to wake, over the line: the share of reference REM
+labelled wake went from 11\% to 43\%. The gain statistic responds to montage, population and the
+amount of wake as well as to amplitude, so it overshoots when the real mismatch is small.
+
+\textbf{H2, wake.} The plain CNN's wake recall was 0.503 [0.420, 0.586] on DOD-H and 0.638
+[0.561, 0.710] on HMC. Both fall between the pre-registered thresholds, so H2 is mixed on both. On
+Sleep-EDF the same model found 0.13 of wake. The near-total loss of wake there does not repeat on
+night recordings, though the CNN still misses between a third and a half of it.
+
+\textbf{Headline.} The pre-registration held two headlines written in advance. The data picked the
+second: choosing by in-domain score did not find the models that travel, and amplitude correction
+explained part of the drop on only one of the two new datasets.
+
+\subsection{Changing only the recorder costs nothing}
+\label{sec:psg}
+
+Every comparison above changes the recorder together with the people, the laboratory, the scorers and
+the scoring rules, so none of them can say how much of the drop the recorder itself causes. BOAS can,
+because it recorded a full PSG at the same time as the headband and publishes both. Running the frozen
+models on the PSG channels of the same \val{psg}{all}{people} test people holds the people, the nights,
+the epoch grid and the expert labels fixed and changes only the amplifier, the electrodes and their
+placement. The design, the predictions and the thresholds were fixed before any PSG signal was read;
+the labels, however, are the same expert scoring used everywhere else in this paper, so this is a blind
+test of the models and not of the labels.
+
+The headband models do not notice. On the frontal PSG channels (F3 and F4 against M1, the closest
+equivalent of the headband's position) v2 moves by $\val{psg}{v2}{change}$
+[$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by \val{psg}{cnn}{change}
+[$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}]; neither interval excludes zero, and after
+Holm correction both p-values are \val{psg}{v2}{p_holm}. This is a real change of device: a different
+manufacturer's amplifier, gel cup electrodes instead of dry ones, and an estimated gain of
+\val{psg}{all}{gain}. The headband's quality check keeps fewer epochs than the PSG's on some nights,
+so the comparison was repeated on the \val{psg}{matched}{epochs} epochs that both inputs score, with
+the same answer (v2 $\val{psg}{matched_v2}{change}$, CNN \val{psg}{matched_cnn}{change}).
+
+Two things do move. YASA, which was trained on clinical PSG, gains \val{psg}{yasa}{change}
+[\val{psg}{yasa}{change_lo}, \val{psg}{yasa}{change_hi}] when it finally sees a PSG amplifier, which
+is what one would expect and a check that the PSG input is being read correctly. And moving the
+electrodes from frontal to central (C3 and C4) costs the CNN $\val{psg}{place_cnn}{change}$
+[$\val{psg}{place_cnn}{change_lo}$, $\val{psg}{place_cnn}{change_hi}$] and v2
+$\val{psg}{place_v2}{change}$ [$\val{psg}{place_v2}{change_lo}$,
+$\val{psg}{place_v2}{change_hi}$]: where the electrode sits matters more than what records it, though
+even that is far smaller than the external gaps in Table~\ref{tab:bench}.
+
+A label-free guard built afterwards from the training nights, which withholds v2's sleep-time figure
+when a recording's amplitude falls outside the range seen in training, fires on
+\val{psg}{guard}{amplitude} of the \val{psg}{all}{people} frontal PSG recordings, against 24 of 25 on
+DOD-H. Whatever it detects there, it is not ``a different recorder''.
+
+Three of the four pre-registered predictions were therefore contradicted, and the conclusion of this
+paper has to be stated more carefully than its external results alone would suggest. Swapping the
+recorder under otherwise identical conditions is harmless. The collapse on DOD-H and HMC comes from
+what the headband test never varied: different people (healthy volunteers, then patients), different
+scorers and scoring rules, a different derivation and electrode position, different recording lengths
+and each laboratory's own filtering. The practical rule survives --- a score on held-out people does
+not transfer to a new dataset --- but the reason is not the hardware.
+
+\subsection{Taking the rest of the gap apart}
+\label{sec:decomp}
+
+If the recorder is not the cause, the obvious next question is what is, and two more factors can be
+isolated in public data. Both tests were pre-registered before their data was opened.
+
+\textbf{The population.} DOD-O is DOD-H's sibling: \val{pop}{all}{patients} patients with
+obstructive sleep apnoea, recorded by the same group on the same device and scored by five
+technologists under the same protocol, against DOD-H's \val{pop}{all}{healthy} healthy volunteers.
+The two do not share a montage --- DOD-O carries no Fp derivations --- so both cohorts were scored
+on the two frontal derivations they do share, which meant re-scoring DOD-H on channels its result
+above did not use. Holding the recorder, the laboratory and the scoring protocol fixed, healthy
+minus patients in mean per-person kappa is \val{pop}{v2}{change} [$\val{pop}{v2}{change_lo}$,
+\val{pop}{v2}{change_hi}] for v2, \val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo},
+\val{pop}{cnn}{change_hi}] for the frozen CNN and \val{pop}{yasa}{change}
+[\val{pop}{yasa}{change_lo}, \val{pop}{yasa}{change_hi}] for YASA. The CNN's interval excludes zero
+and so does YASA's; v2's does not. So apnoea costs the two models that were not trained on a
+headband, and costs the feature model nothing measurable --- but it is not nothing in general, and
+an earlier version of this paper, scored against labels that were half an hour out of step on two
+DOD-H recordings, reported YASA's effect as indistinguishable from zero. See the correction note in
+the repository.
+
+\textbf{The derivation.} Re-scoring DOD-H on the common pair also gives the cleanest comparison in
+this paper: the same 25 recordings, the same labels, the same window, two different pairs of
+frontal electrodes. The paired change is \val{pop}{deriv_v2}{change}
+[\val{pop}{deriv_v2}{change_lo}, \val{pop}{deriv_v2}{change_hi}] for v2 and
+$\val{pop}{deriv_cnn}{change}$ [$\val{pop}{deriv_cnn}{change_lo}$,
+\val{pop}{deriv_cnn}{change_hi}] for the CNN. For v2, which pair of electrodes is read off the same
+head on the same night matters more than the recorder and more than the population. This comparison
+was not pre-registered and is exploratory.
+
+\textbf{The reference.} Five technologists scored every DOD-H epoch, so the reference has a
+measurable error bar of its own. On the epochs where all five agree on the stage, v2 is still wrong
+\val{sc}{v2}{easy} of the time and the CNN \val{sc}{cnn}{easy}, against \val{sc}{v2}{hard} and
+\val{sc}{cnn}{hard} where three or fewer agree. The pre-registered prediction was that model errors
+would concentrate where the humans disagree; the ratio is only \val{sc}{v2}{ratio} for v2 and
+\val{sc}{cnn}{ratio} for the CNN, against \val{sc}{yasa}{ratio} for YASA, whose errors do behave
+that way. So label noise does not explain the gap, though measuring against a five-scorer consensus
+does flatter every model: scored against individual scorers instead, YASA falls from
+\val{sc}{yasa}{consensus} to \val{sc}{yasa}{individual} and the CNN from \val{sc}{cnn}{consensus} to
+\val{sc}{cnn}{individual}.
+
+Figure~\ref{fig:decomp} and Table~\ref{tab:decomp} put the factors together. They do not add up to the gap. Each isolated
+factor is worth at most about a tenth of a kappa, in different directions for the two model
+families, while meeting a new dataset costs about half of one. Whatever carries the rest --- the
+scoring rules, the recording setup, the interactions between all of them --- this study has not
+isolated it, and the one explanation that would have been convenient, a noisy reference, is ruled
+out.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_decomposition.pdf}
+\caption{Each factor isolated, against the whole gap. Change in mean per-person Cohen's kappa;
+positive means the first condition of each pair scores higher. Bars are 95\% person-level bootstrap
+intervals over 10,000 resamples. The first four rows are paired or two-sample comparisons with
+everything but the named factor held fixed, measured on the people counted beside each row. The
+last row is the BOAS headband result minus the DOD-H result for the same model, which is not a
+paired comparison and carries no interval: it is the distance the four rows above are trying to
+account for, and do not. The derivation row is exploratory, decided after the montage mismatch
+between DOD-H and DOD-O forced a channel change.}
+\label{fig:decomp}
+\end{figure}
+
+\begin{table}[t]
+\caption{What each factor costs, with everything else held fixed. Change in mean per-person kappa;
+positive means the first condition scores higher. The two derivation rows answer the same question
+differently: the first is the exploratory FP-against-F3 contrast, the second the widest gap among
+the five derivations Arm D registered and compared, which is the figure to trust. The last row is
+the headband result against DOD-H as published, on the FP derivations, and so is not on the same
+footing as the rows above it.}
+\label{tab:decomp}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Factor & v2 & CNN & Measured on \\
+\midrule
+Recorder & $\val{psg}{v2}{change}$ & \val{psg}{cnn}{change} & BOAS, same nights \\
+Derivation, FP vs F3 pair & \val{pop}{deriv_v2}{change} & $\val{pop}{deriv_cnn}{change}$ & DOD-H, exploratory \\
+Derivation, widest of five & \val{der}{dodh_v2}{spread} & \val{der}{dodh_cnn}{spread} & DOD-H, registered \\
+Position & \val{pop}{place_dodh_v2}{change} & \val{pop}{place_dodh_cnn}{change} & DOD-H \\
+Population & \val{pop}{v2}{change} & \val{pop}{cnn}{change} & DOD-H vs DOD-O \\
+\midrule
+All at once & 0.550 & 0.431 & headband to DOD-H \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the CNNs lose wake}
+
+Several explanations fell away on Sleep-EDF. Changing the normalisation window or rescaling the input
+moved the CNN's macro-F1 by no more than 0.001, as the instance-normalisation argument predicted.
+Cropping to a label-free night window hardly helped; only an oracle window built from the labels
+removed the sleep-time error. Feeding it Pz-Oz instead of Fpz-Cz raised wake recall from 0.13 to 0.37,
+still far below the 0.87 it reaches on the headband. Rebuilding the input files from the original
+recordings reproduced them bit for bit, which rules out a stale or corrupted cache, though not a flaw in
+the preprocessing itself.
+
+The wake spectrum points somewhere else. Headband wake carries about twice the 16--30\,Hz share of
+Sleep-EDF wake (0.071 against 0.038). Forehead muscle activity would produce that, but I did not
+measure it. Taking 16--30\,Hz
+out of the frozen CNN's input (Figure~\ref{fig:mech}b) lowers the wake probability of wake epochs on
+every dataset, by two to four times more than it lowers that of sleep epochs. That makes it a genuine
+wake cue, and one the network uses on every device, not only on the headband. Taking out 0.5--4\,Hz has
+a bigger effect, but it raises the wake probability of sleep epochs just as much, so that band is the
+network's general sign of sleep rather than anything specific to wake.
+
+I then tested, under a pre-registered addendum, whether removing that reliance helps. A CNN trained
+with 16--30\,Hz dropped at random raised wake recall on all three external datasets on the original
+seed, and the effect survived Holm correction. A replicate-seed check, added after that result and
+logged as a departure from the plan, took it apart (Figure~\ref{fig:mech}a). The retrained models had
+used 10 training passes while the frozen CNN had used 25, a mismatch I found later and logged, so the
+check compares each model with a 10-pass plain CNN of the same seed. Across five seeds that plain CNN's
+headband kappa stayed between \val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}, while its
+wake recall ranged from \val{seeds}{sleep_edf_wake_recall}{min} to \val{seeds}{sleep_edf_wake_recall}{max}
+on Sleep-EDF, \val{seeds}{dodh_wake_recall}{min} to \val{seeds}{dodh_wake_recall}{max} on DOD-H and
+\val{seeds}{hmc_wake_recall}{min} to \val{seeds}{hmc_wake_recall}{max} on HMC. Training length was not
+the cause: at the original seed, 10 and 25 passes gave 0.10 and 0.13 on Sleep-EDF. Four of the nine
+matched-seed comparisons for the dropout model were at or below zero, and pooled over seeds it helped a
+little on Sleep-EDF and DOD-H and hurt on HMC. Any single-seed CNN comparison in this work, the H2
+verdict on HMC included, has to be read against that spread.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_mechanism.pdf}
+\caption{(a) Wake recall of three CNN recipes, one dot per training seed (five for the plain CNN, three
+for the others); bars are means. The spread across seeds is as wide as the gap between recipes.
+(b) Change in the frozen CNN's wake probability on reference-wake epochs when one band is removed at
+test time (symmetric log scale).}
+\label{fig:mech}
+\end{figure*}
+
+\subsection{Recording length and the sleep-time error}
+
+On Sleep-EDF, v2 overestimated sleep by 236 minutes on average, because most of each recording is
+daytime wake and it labels part of that as sleep (Figure~\ref{fig:failure}). A detector that needs no
+labels and keeps the longest smoothed run of sleep, with its two settings chosen on 56 development
+recordings, brought v2's error down to 158 minutes and YASA's from 110 to 41. On night recordings it
+made things slightly worse. Used only on recordings longer than 14.4 hours, a cut-off taken from the
+lengths of training and development recordings, it keeps the gain on Sleep-EDF and leaves every night
+recording untouched. No test recording comes near the cut-off, so the rule is safe here but has not
+really been tested.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_failure_case.pdf}
+\caption{A Sleep-EDF recording whose reference has 473 minutes of sleep in 23 hours. v2 and the CNN
+label most of the day N2. YASA follows the night but also scores scattered sleep in the daytime.}
+\label{fig:failure}
+\end{figure*}
+
+\subsection{Can confidence protect a claim?}
+
+Figure~\ref{fig:rc} shows risk--coverage curves, with epochs ranked by the model's top probability. On
+BOAS the epochs both models are sure of are mostly right. Off the headband this breaks. On Sleep-EDF
+the CNN's most confident epochs are mostly wrong (area under the curve 0.64), and on HMC the epochs v2
+is most sure of are wrong more often than its epochs overall. A gate at the level of the whole
+recording, which withholds the sleep-time figure when the estimated gain is far from one, did better
+where the mismatch was real. It blocked 4 of 12 large errors on Sleep-EDF without withholding a good
+figure, and flagged 24 of 25 DOD-H recordings as out of range. On BOAS it held back four good figures to
+stop one bad one. A useful gate needs more than one amplitude statistic.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_risk_coverage.pdf}
+\caption{Risk--coverage curves: the error rate among the epochs kept, keeping epochs in order of the
+model's own confidence. Lower is better.}
+\label{fig:rc}
+\end{figure*}
+
+\subsection{The gap to the vendor's scorer}
+
+BOAS ships with the device maker's own stager. On the epochs it labels, it reaches kappa
+\val{bb}{vendor_covered}{bitbrain} on the test people, against \val{bb}{vendor_covered}{cnn_ensemble}
+for an ensemble of seven CNNs. In one exploratory attempt I averaged the ensemble's probabilities with
+v2's, with the weight (\val{bb}{w}{v2} for v2) chosen on six selection people only. On the test people
+this reached \val{bb}{vendor_covered}{fusion}, and what is left of the gap to the vendor,
+$\val{bb}{paired}{fusion_minus_bitbrain_vendor_covered}$ [$\val{bb}{paired}{fusion_minus_bitbrain_vendor_covered_lo}$,
+$\val{bb}{paired}{fusion_minus_bitbrain_vendor_covered_hi}$], can no longer be told apart from zero.
+The test people had been looked at before, so all this shows is that the two model families make
+different mistakes on the headband.
+
+\subsection{The derivation, registered properly}
+\label{sec:derivation}
+
+The derivation row of Table~\ref{tab:decomp} was the largest number in it and the weakest: the
+comparison was chosen after a montage mismatch forced a channel change. So it was registered as its
+own test and run once, on five derivations the two DOD cohorts share --- F3-F4, F3-M2, C3-M2, F3-O1
+and F4-O2 --- with the nights, the labels and the model held fixed, 10,000 person-level resamples
+and Holm correction within each cohort.
+
+Three things came out of it. First, the derivation is a real factor and a smaller one than the
+exploratory contrast suggested. Across all five, the spread between the best and the worst is
+\val{der}{dodh_v2}{spread} [\val{der}{dodh_v2}{spread_lo}, \val{der}{dodh_v2}{spread_hi}] for v2 on
+DOD-H and \val{der}{dodo_v2}{spread} [\val{der}{dodo_v2}{spread_lo},
+\val{der}{dodo_v2}{spread_hi}] on DOD-O. Both clear the population effect, so the registered
+prediction holds for v2; for the CNN it does not, its DOD-H spread of
+\val{der}{dodh_cnn}{spread} [\val{der}{dodh_cnn}{spread_lo}, \val{der}{dodh_cnn}{spread_hi}] failing
+to clear its own population effect of \val{pop}{cnn}{change}. The FP pair is not among these five,
+so this arm cannot reproduce the exploratory contrast; what it can say is that within the
+derivations it can compare, the factor is of ordinary size.
+
+Second, the prediction about electrode spacing was contradicted with its sign reversed. A longer
+inter-electrode distance sees more cortex, so the headband models should have done better on the
+front-to-back pairs. They do worse: the rank correlation with distance on DOD-H is
+\val{der}{d3_dodh_v2}{rho} for v2 and \val{der}{d3_dodh_cnn}{rho} for the CNN. The best derivation
+for every headband model in both cohorts is \val{der}{dodh_v2}{best}, a frontal electrode against
+the mastoid, which is the one closest to what they were trained on. An explanation invented after a
+result is worth little, but the pattern is at least consistent with models that have learned a
+montage rather than a physiology.
+
+Third, the frozen CNN ranks the five derivations identically in the healthy cohort and the patient
+cohort (Spearman \val{der}{d2_cnn}{rho}), while no other model's ordering transfers. And the ceiling
+holds for every headband model --- the best is the CNN's \val{der}{d5_dodh_cnn}{mean}
+[\val{der}{d5_dodh_cnn}{lo}, \val{der}{d5_dodh_cnn}{hi}] --- but not for YASA, which on
+\val{der}{d5_dodh_yasa}{best} reaches \val{der}{d5_dodh_yasa}{mean} [\val{der}{d5_dodh_yasa}{lo},
+\val{der}{d5_dodh_yasa}{hi}], above the weakest of the five technologists.
+
+None of this is advice about electrode placement. F3-O1 and F4-O2 run from the forehead to the back
+of the head and no forehead headband can record them. The arm measures what part of the external gap
+is made of the derivation, not what a device should do.
+
+\section{Discussion}
+
+The practical lesson is about selection. If a model is going to a new device, choose it on validation
+data that looks like that device, not only on held-out people from the old one. Here the in-domain
+score was close to useless for that choice. The most useful single fact was one the in-domain score
+could not have shown. YASA was not robust to a change of device either: it was the worst model on the
+headband. It won on the three clinical-style datasets because it had been trained on recordings like
+them. What a model was trained on predicted where it worked far better than how it ranked on held-out
+people from its own device.
+
+The two families broke in different ways. v2 depends on absolute amplitude, so a gross gain mismatch
+wrecks it and a label-free correction repairs much of the damage; a small mismatch is better left
+alone. The CNNs are built to ignore amplitude and fail on wake instead, partly because they learned a
+high-frequency wake cue that clinical frontal channels carry less of. Neither failure showed up on
+held-out headband people.
+
+What the lesson is \emph{not} about is hardware, and I only learned that by testing it
+(Section~\ref{sec:psg}). ``Device shift'' is the natural way to describe the drop, and it is the way I
+described it until the PSG channels of the same nights showed otherwise: swap the amplifier and the
+electrodes under otherwise identical conditions and both headband models score as they did before.
+
+The sequel is less tidy. Having ruled out the recorder, I expected the population to carry the
+weight, and pre-registered that it would: apnoea patients, recorded by the same group under the same
+protocol, should be where these models fall apart. They are not. The CNN loses about a tenth of a
+kappa there and v2 loses nothing measurable, while the factor that moves v2 most is the one nobody
+would write a hypothesis about --- which pair of frontal electrodes is read off the same head on the
+same night. The reference is not the hiding place either: the models are wrong on more than a third
+of the epochs where all five technologists agree. Table~\ref{tab:decomp} is the honest summary, and
+what it shows is that the pieces do not add up to the whole. Four factors, each isolated with the
+others held fixed, account for at most a fifth of a drop of half a kappa, and they push the two
+model families in opposite directions.
+
+I take two things from that. The first is that the useful unit is the dataset, not any of its
+parts: ``validate on data that looks like the deployment setting'' has to mean the whole setting,
+and a model that has been checked against one changed factor at a time has not been checked.  The
+second is methodological and less comfortable. Each of these tests was pre-registered, and each
+contradicted the prediction I wrote for it. A study that had tested only its author's favourite
+explanation would have reported the recorder, stopped, and been wrong in a way nobody could see from
+the outside. What is left --- the scoring rules, the recording setup, and the interactions between
+all of them --- needs recordings made for the purpose: the same nights scored by two laboratories'
+scorers, and one device carried across settings that differ in one way at a time.
+
+The seed result is the one I would most like someone else to check. Five networks that are
+indistinguishable on the headband differ by more than a factor of three in how much wake they find on
+Sleep-EDF.
+That is underspecification in the sense of D'Amour et al.\ \cite{damour2022}, and it means that a
+single-seed comparison of two architectures or augmentations under device shift can say very little,
+however carefully its in-domain score was measured.
+
+\textbf{Future work.} Engineering first: a shift check that withholds the sleep-time figure when a
+recording falls outside the training conditions, and a viewer that shows when it does. On the research
+side: train the sleep-window detector on data with real daytime wake, replace the single gain statistic
+with a detector that uses several features, repeat the ranking test with more model families and more
+seeds, and, most of all, take apart what the PSG test leaves bundled together, by rescoring one
+dataset with another laboratory's scorers and by recording one device in two populations. Further out, the daytime
+half of the original idea, attention during a focus task, needs its own consented recordings and ethics
+approval.
+
+\section{Limitations}
+
+Sleep-EDF was looked at during development, so only DOD-H and HMC are clean tests, with 25 people each.
+All the training data and two of the three external datasets come from healthy adults; HMC is a
+clinical sample, but a small one. Rank correlations over this many models are imprecise, as their
+intervals show. The frozen CNN numbers come from one training seed, and the seed check shows how much
+that matters. DOD-H's signals are band-limited compared with the others, which I noted before scoring
+but which still muddies the H2 reading there. The H2 thresholds I chose turned out to sit either side of
+the values observed, which made a mixed verdict likely.
+
+The PSG comparison has limits of its own. Both recordings were made in the same laboratory, by the
+same company, on the same night, so it isolates the recorder but says nothing about a recorder used
+somewhere else. The reference labels were scored on those PSG signals, which if anything favours the
+PSG input; the headband models still matched their headband scores on it. Twenty people is enough to
+rule out a drop of the size seen on DOD-H, not a small one: the intervals admit changes of a few
+hundredths of a kappa in either direction. And the PSG montage was chosen to resemble the headband's
+position, so ``the recorder'' here means the amplifier and the electrodes, with placement reported
+separately.
+
+The decomposition in Section~\ref{sec:decomp} has limits of its own, and they matter for how far
+Table~\ref{tab:decomp} can be pushed. The population comparison is between healthy volunteers and
+apnoea patients, so it mixes who is recorded with a condition that fragments sleep; it says nothing
+about age, sex or any other population variable, and it is unpaired, 25 people against 55. The
+derivation comparison is paired and clean but exploratory, decided after the montage mismatch
+between the two datasets forced a choice of channels. The factors were measured one at a time in
+three different settings, so they cannot simply be added, and the table does not claim they can:
+the point is that each is small, not that the arithmetic closes. The scorer analysis rests on one
+dataset's five technologists, who were recruited to score it and need not represent scoring practice
+in general. Nothing here supports clinical use.
+
+\section*{Data and code availability}
+The repository linked above holds all code, the frozen models, every saved prediction and metric file,
+the pre-registration with its amendments and deviations, and the scripts that produce every figure and
+number in this paper. Raw recordings are downloaded from their original sources by scripts in the
+repository. Release v1.1.0 is archived on Zenodo at \texttt{10.5281/zenodo.25140621}, v1.0.0 at
+\texttt{10.5281/zenodo.25105387}; the concept DOI \texttt{10.5281/zenodo.25105386} always resolves
+to the latest version. v1.1.0 corrects two DOD-H recordings that v1.0.0 scored against labels half
+an hour out of step with the signal; what moved is set out in the repository's correction note.
+
+\section*{Acknowledgements}
+The project started at the Oxford NeuroTech Hackathon in November 2026. The research reported here was
+done afterwards by the author alone.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\onecolumn
+\appendix
+\section{Appendix}
+
+\subsection{All headband models}
+Full metrics for every model and dataset, including the CNN variants left out of
+Table~\ref{tab:bench}, are in \texttt{results/paper/benchmark.json}. The script that writes it
+recomputes every value from the saved predictions and checks 108 of them against the metric files
+written at evaluation time. The wider ranking test and the five-seed spread are in
+\texttt{results/paper/ranking\_extended.json}.
+
+\subsection{Pre-registration verdicts}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Test & DOD-H (25) & HMC (25) \\
+\midrule
+H1, macro-F1, v2 + gain vs v2 & supported: $+0.161$ [0.119, 0.202] & contradicted: $-0.088$ [$-0.127$, $-0.049$] \\
+H1b, sleep-time error (min) & supported: $-11.3$ [$-19.1$, $-2.3$] & contradicted: $+81.7$ [49.8, 117.5] \\
+H1b, kappa & supported: $+0.207$ [0.145, 0.273] & contradicted: $-0.088$ [$-0.135$, $-0.044$] \\
+H2, CNN wake recall & mixed: 0.503 (v2 0.142) & mixed: 0.638 (v2 0.760) \\
+Family gap, macro-F1 & mixed: $-0.149$ & closes: $-0.034$ [$-0.075$, 0.005] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The PSG channel test of Section~\ref{sec:psg} was pre-registered separately, on 30 November 2026,
+before any PSG signal was read. Its four predictions: (1) both headband models drop ---
+\textbf{contradicted}, neither interval excludes zero; (2) the drop is at least half the size of the
+DOD-H drop, 0.275 for v2 and 0.216 for the CNN --- \textbf{contradicted}; (3) YASA does not drop ---
+\textbf{supported}, it gained \val{psg}{yasa}{change} [\val{psg}{yasa}{change_lo},
+\val{psg}{yasa}{change_hi}]; (4) the amplitude guard fires on at least 15 of the 20 recordings ---
+\textbf{contradicted}, it fired on \val{psg}{guard}{amplitude}. Secondary, with no threshold set:
+applying the q75 gain correction to the PSG input changed v2 by $\val{psg}{gaincal}{change}$
+[$\val{psg}{gaincal}{change_lo}$, \val{psg}{gaincal}{change_hi}], so it neither helped nor clearly
+hurt where the mismatch was mild, which matches the HMC reading.
+
+\subsection{Checks added after the pre-registered result}
+These were logged as addenda before they were run. Holm correction across the six wake tests of the
+retrained CNNs: on the original seed all three dropout results stayed significant (adjusted $p$ =
+0.001, 0.019 and 0.002). Replicate seeds: see the Results. Band occlusion: the prediction that the
+16--30\,Hz bands would matter more on BOAS than on the external datasets failed; the summed drop in
+wake probability was 0.048 on BOAS against 0.059, 0.066 and 0.088 elsewhere. Calibration: the plain
+CNN's expected calibration error was 0.053 on BOAS and 0.419 on Sleep-EDF.
+
+\subsection{Labelling scheme}
+BOAS has little N3: 3.6\% of scored epochs, against 14.0\% on DOD-H and 20.5\% on HMC. Every
+headband-trained model under-calls N3 everywhere, BOAS included, where v2 sends 41\% of reference N3 to
+N2. The shortfall comes from the training labels.
+
+\subsection{The drug-delivery track}
+The hackathon project had a second, separate track: predicting brain exposure from blood exposure and
+formulation, using the supporting data of Yousfan et al.\ \cite{yousfan2024} (402 rows, held out by
+source study). Measured blood exposure carried nearly all the signal. Formulation descriptors did not
+transfer across studies, and adding them made predictions worse. A leakage audit found two measurements
+reported under two study titles each; once those were merged, the best model could no longer be told
+apart from a route-specific brain/blood ratio (difference interval $-0.097$ to $+0.015$ on the log
+scale). For this paper the model and the audit were rerun from the original workbook (same checksum as
+the event run), and every stored value came out the same. The workbook is licensed for non-commercial
+use and is not redistributed; the outputs are in \texttt{neurorelease/exposure\_model/out/}.
+
+\subsection{Author contributions}
+B.B.\ designed the study, wrote the pre-registration, built and evaluated the models, analysed the
+results and wrote the paper.
+
+\end{document}

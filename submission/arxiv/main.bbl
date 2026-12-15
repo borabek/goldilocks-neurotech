@@ -1,0 +1,114 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Phan and Mikkelsen(2022)]{phan2022}
+Huy Phan and Kaare Mikkelsen.
+\newblock Automatic sleep staging of {EEG} signals: recent development,
+  challenges, and future directions.
+\newblock \emph{Physiological Measurement}, 43\penalty0 (4):\penalty0 04TR01,
+  2022.
+
+\bibitem[Alvarez-Estevez and Rijsman(2021)]{alvarez2021}
+Diego Alvarez-Estevez and Roselyne~M. Rijsman.
+\newblock Inter-database validation of a deep learning approach for automatic
+  sleep scoring.
+\newblock \emph{PLoS ONE}, 16\penalty0 (8):\penalty0 e0256111, 2021.
+
+\bibitem[Guillot and Thorey(2021)]{robustsleepnet}
+Antoine Guillot and Valentin Thorey.
+\newblock {RobustSleepNet}: Transfer learning for automated sleep staging at
+  scale.
+\newblock \emph{IEEE Transactions on Neural Systems and Rehabilitation
+  Engineering}, 29:\penalty0 1441--1451, 2021.
+
+\bibitem[Wang et~al.(2024)Wang, Zhao, Jiang, Li, Li, and Pan]{sleepdg}
+Jiquan Wang, Sha Zhao, Haiteng Jiang, Shijian Li, Tao Li, and Gang Pan.
+\newblock Generalizable sleep staging via multi-level domain alignment.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2024.
+
+\bibitem[Perslev et~al.(2021)Perslev, Darkner, Kempfner, Nikolic, Jennum, and
+  Igel]{usleep}
+Mathias Perslev, Sune Darkner, Lykke Kempfner, Miki Nikolic, Poul~J{\o}rgen
+  Jennum, and Christian Igel.
+\newblock {U-Sleep}: resilient high-frequency sleep staging.
+\newblock \emph{npj Digital Medicine}, 4:\penalty0 72, 2021.
+
+\bibitem[Miller et~al.(2021)Miller, Taori, Raghunathan, Sagawa, Koh, Shankar,
+  Liang, Carmon, and Schmidt]{miller2021}
+John Miller, Rohan Taori, Aditi Raghunathan, Shiori Sagawa, Pang~Wei Koh,
+  Vaishaal Shankar, Percy Liang, Yair Carmon, and Ludwig Schmidt.
+\newblock Accuracy on the line: on the strong correlation between
+  out-of-distribution and in-distribution generalization.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, 2021.
+
+\bibitem[Gulrajani and Lopez-Paz(2021)]{gulrajani2021}
+Ishaan Gulrajani and David Lopez-Paz.
+\newblock In search of lost domain generalization.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[D'Amour et~al.(2022)D'Amour, Heller, Moldovan, et~al.]{damour2022}
+Alexander D'Amour, Katherine Heller, Dan Moldovan, et~al.
+\newblock Underspecification presents challenges for credibility in modern
+  machine learning.
+\newblock \emph{Journal of Machine Learning Research}, 23\penalty0
+  (226):\penalty0 1--61, 2022.
+
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem[Vallat and Walker(2021)]{yasa}
+Raphael Vallat and Matthew~P. Walker.
+\newblock An open-source, high-performance tool for automated sleep staging.
+\newblock \emph{eLife}, 10:\penalty0 e70092, 2021.
+
+\bibitem[Guillot et~al.(2020)Guillot, Sauvet, During, and Thorey]{dod}
+Antoine Guillot, Fabien Sauvet, Emmanuel~H. During, and Valentin Thorey.
+\newblock Dreem open datasets: Multi-scored sleep datasets to compare human and
+  automated sleep staging.
+\newblock \emph{IEEE Transactions on Neural Systems and Rehabilitation
+  Engineering}, 28\penalty0 (9):\penalty0 1955--1965, 2020.
+
+\bibitem[L{\'o}pez-Larraz et~al.(2025)L{\'o}pez-Larraz, Sierra-Torralba,
+  Clemente, Fierro, Oriol, Minguez, Montesano, and Klinzing]{boas}
+Eduardo L{\'o}pez-Larraz, Mar{\'i}a Sierra-Torralba, Silvia Clemente, Guillermo
+  Fierro, Diego Oriol, Javier Minguez, Luis Montesano, and Jens~G. Klinzing.
+\newblock The {Bitbrain} open access sleep ({BOAS}) dataset.
+\newblock OpenNeuro ds005555, version 1.1.3, 2025.
+
+\bibitem[Kemp et~al.(2000)Kemp, Zwinderman, Tuk, Kamphuisen, and
+  Obery{\'e}]{kemp2000}
+Bob Kemp, Aeilko~H. Zwinderman, Bert Tuk, Hilbert A.~C. Kamphuisen, and
+  Josefien J.~L. Obery{\'e}.
+\newblock Analysis of a sleep-dependent neuronal feedback loop: the slow-wave
+  microcontinuity of the {EEG}.
+\newblock \emph{IEEE Transactions on Biomedical Engineering}, 47\penalty0
+  (9):\penalty0 1185--1194, 2000.
+
+\bibitem[Alvarez-Estevez and Rijsman(2022)]{hmc}
+Diego Alvarez-Estevez and Roselyne Rijsman.
+\newblock Haaglanden medisch centrum sleep staging database.
+\newblock PhysioNet, version 1.1, 2022.
+
+\bibitem[Ulyanov et~al.(2016)Ulyanov, Vedaldi, and Lempitsky]{ulyanov2016}
+Dmitry Ulyanov, Andrea Vedaldi, and Victor Lempitsky.
+\newblock Instance normalization: the missing ingredient for fast stylization.
+\newblock \emph{arXiv preprint arXiv:1607.08022}, 2016.
+
+\bibitem[Yousfan et~al.(2024)Yousfan, Al~Rahwanji, Hanano, and
+  Al-Obaidi]{yousfan2024}
+Amal Yousfan, Mhd~Jawad Al~Rahwanji, Abdulsamie Hanano, and Hisham Al-Obaidi.
+\newblock A comprehensive study on nanoparticle drug delivery to the brain:
+  application of machine learning techniques.
+\newblock \emph{Molecular Pharmaceutics}, 21\penalty0 (1):\penalty0 333--345,
+  2024.
+\newblock \doi{10.1021/acs.molpharmaceut.3c00880}.
+
+\end{thebibliography}
