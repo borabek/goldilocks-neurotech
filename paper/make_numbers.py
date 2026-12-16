@@ -177,6 +177,17 @@ def main():
     for k in ['dodh', 'dodo']:
         put(f'sc@{k}@pairwise', sc['B5_humans_agree_less_on_patients']['mean_pairwise_kappa'][k]['mean'])
 
+    hc = ROOT / 'results/human_ceiling/human_ceiling.json'
+    if hc.exists():
+        d = json.loads(hc.read_text())
+        for name, c in d['cohorts'].items():
+            put(f'hc@{name}@low', c['lowest_scorer'])
+            put(f'hc@{name}@high', c['highest_scorer'])
+            put(f'hc@{name}@mean', c['mean_over_records']['mean'])
+            put(f'hc@{name}@lo', c['mean_over_records']['lo'])
+            put(f'hc@{name}@hi', c['mean_over_records']['hi'])
+            put(f'hc@{name}@n', c['records'], 0)
+
     arm_d = ROOT / 'results/derivation_arm/derivation_arm.json'
     if arm_d.exists():
         d = json.loads(arm_d.read_text())
