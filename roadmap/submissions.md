@@ -46,6 +46,16 @@ The Zenodo archive already exists and is citable whatever happens here: concept 
 - **CHIL** is the full paper, with the decomposition, the scorer analysis and the pre-registration
   discipline as the methodological contribution.
 
+## What is ready now, as of 16 December 2026
+
+| Piece | State |
+| --- | --- |
+| Preprint source package | `submission/goldilocks-arxiv.tar.gz`, builds standalone, 9 pages; form entries and the endorsement question in `submission/README.md` |
+| World Sleep abstract | `paper/abstracts/world_sleep_2027.md`, figures filled from the results, about 300 words, length limit to confirm on the site |
+| SLEEP late-breaking abstract | `paper/abstracts/sleep_2027_late_breaking.md`, 330 words, to trim to the form's limit |
+| EMBC paper | `paper/embc.tex`, about 2.8 pages of content plus references in a geometry-matched build; compile on Overleaf with the real class, see `paper/README_embc.md` |
+| CHIL paper | `paper/main.tex` is the full paper; it needs CHIL's own style file, which exists only once their call opens |
+
 ## Order of work
 
 1. Post the preprint. Everything else cites it.

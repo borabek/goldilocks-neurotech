@@ -194,6 +194,9 @@ These cannot be brought forward by finding better public data; they need partici
 | Horizon | What |
 | --- | --- |
 | Done, 10 Dec | Stage 0: the recorder, the derivation, the position, the population and the reference |
+| Done, 12 Dec | The derivation registered properly across five derivations in two cohorts |
+| Done, 13 Dec | A 30-minute label misalignment in two DOD-H recordings found, corrected and published |
+| Done, 16 Dec | The human ceiling measured in the patient cohort as well as the healthy one |
 | 1-3 months | Autism arm on the Simons data; RBD arm on CAP; NCH and BDSP access applications submitted |
 | 3-6 months | Day model, if a supervisor is found; ADHD retrospective once NCH access arrives |
 | 6-12 months | Alzheimer arm; paired PSG study; the ADHD prospective study with a clinician |
@@ -203,9 +206,10 @@ These cannot be brought forward by finding better public data; they need partici
 | Item | Status | Data | Blocked on |
 | --- | --- | --- | --- |
 | Device axis | **Done**, negative | BOAS PSG, open | — |
-| Population axis (DOD-O) | **Done**, small and CNN-only | Open | — |
+| Population axis (DOD-O) | **Done**, corrected 13 Dec; costs the CNN and YASA, not v2 | Open | — |
 | Scorer axis, per stage | **Done**, the gap is not label noise | In hand | — |
-| Derivation axis | **Done**, exploratory, the largest single factor for v2 | DOD-H, open | — |
+| Derivation axis | **Done and registered**, a factor of ordinary size, not the largest | DOD-H and DOD-O, open | — |
+| Human ceiling, both cohorts | **Done**, descriptive; the ceiling's fall does not explain the models' | Scorer files, open | — |
 | Autism (Simons Sleep Project) | Application stage | Controlled, SFARI Base | A supervisor to be PI |
 | Parkinson / RBD (CAP) | **Pre-registered**, code written and tested | Open | Network access to physionet.org |
 | ADHD retrospective (NCH) | Ready to apply | NSRR agreement | Submitting the DAUA |
