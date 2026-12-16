@@ -1,0 +1,183 @@
+% EMBC 2027 submission: 4 pages of technical content plus one page of references.
+%
+% On Overleaf this compiles with the real IEEEtran class. On a machine without it the fallback
+% below approximates IEEEtran's conference geometry (US letter, 10pt Times, two columns of about
+% 3.4in with a 0.2in gutter) so the length can be checked locally. The fallback is for measuring
+% only: the file submitted to EMBC must be the one compiled with IEEEtran.
+\IfFileExists{IEEEtran.cls}{%
+  \documentclass[conference]{IEEEtran}%
+  \newcommand{\embcfallback}{0}%
+}{%
+  \documentclass[10pt,twocolumn,letterpaper]{article}%
+  \usepackage[letterpaper,total={7.0in,9.25in},top=0.75in,left=0.75in]{geometry}%
+  \setlength{\columnsep}{0.2in}%
+  \newcommand{\embcfallback}{1}%
+}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+
+\title{The recorder is not what breaks it: a pre-registered test of\\forehead-EEG sleep staging on
+unseen datasets}
+\author{Bora Bayrakci\thanks{School of Computer Science and Electronic Engineering, University of
+Essex, Colchester, UK.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sleep stagers for wearable EEG are chosen by their score on held-out people wearing the same device.
+We test whether that score predicts performance on recordings the model has never seen. Two model
+families were trained on a forehead headband, frozen, and evaluated under an analysis plan committed
+before any external label was opened. Rank correlation between held-out and external performance was
+$\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and $\val{rank}{hmc}{tau}$ across three
+datasets. Scoring the same nights from the polysomnograph recorded beside the headband, with people,
+nights and labels fixed, moved the feature model by $\val{psg}{v2}{change}$
+[$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the convolutional model by
+\val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], contradicting three
+of four pre-registered predictions: the recording device is not the cause of the external drop.
+Isolating the population, the electrode position and the derivation accounted for at most a fifth of
+a drop of half a kappa, and on epochs where all five technologists agreed the feature model was still
+wrong on \val{sc}{v2}{easy_pct}\% of them, so reference noise is not the cause either.
+
+\textit{Clinical Relevance}--- Validation on held-out wearers of the same device does not predict how
+a sleep stager will perform in a clinic, and the device itself is not what accounts for the
+difference. An external, pre-registered evaluation should precede any clinical claim for a wearable
+stager.
+\end{abstract}
+
+\section{Introduction}
+
+A stager for a home EEG headband is built like any supervised model: train on some people, select on
+others, report a score on people held back. Those people wore the same headband and were scored by
+the same team, so their score says how the model will do on the next wearer, not in a new clinic.
+Cross-dataset sleep staging is known to lose accuracy on unseen databases
+\cite{alvarez2021,robustsleepnet,sleepdg,usleep}, and outside sleep, in-domain and out-of-domain
+accuracy are often strongly correlated across models \cite{miller2021}, which would make in-domain
+selection a reasonable bet. Model selection decides much of what domain generalisation methods appear
+to achieve \cite{gulrajani2021}, and pipelines can return models that look equal in-domain but differ
+when deployed \cite{damour2022}. We test this for the common case of one wearable device and one
+training dataset, and then ask what the difference is made of.
+
+\section{Methods}
+
+\textbf{Data.} BOAS holds 128 nights recorded with a forehead headband and polysomnography at the
+same time, staged by expert consensus \cite{boas}; models use the two headband channels and every
+BOAS figure comes from 20 held-out test people. Sleep-EDF \cite{kemp2000}: first night of subjects
+00--19, Fpz-Cz. DOD-H \cite{dod}: 25 healthy adults, consensus of five scorers. DOD-O: 55 apnoea
+patients recorded by the same group under the same protocol. HMC \cite{hmc}: 25 patient recordings
+drawn with a fixed seed. External labels were opened only after the pre-registration was tagged.
+
+\textbf{Models}, all frozen before external testing. \emph{v2}: gradient-boosted trees on 14 spectral
+and amplitude features per 30-second epoch with temporal context and an HMM smoother. \emph{CNN}: a
+small 1D network on the 64\,Hz signal with instance normalisation \cite{ulyanov2016}. \emph{YASA}
+0.7.0 \cite{yasa}, trained on clinical recordings and never on the headband.
+
+\textbf{Protocol.} Metrics are computed per person over the whole recording and averaged, with
+person-level bootstrap intervals (10,000 resamples) and Holm correction within each pre-registered
+arm. Hypotheses, thresholds and scoring code were committed and hashed before each dataset was
+opened; deviations are logged with their dates. Every figure in this paper is written into the text
+by a script that reads the saved result files.
+
+\section{Results}
+
+\subsection{Held-out people do not predict a new dataset}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_ranking.pdf}
+\caption{Kappa on held-out headband people and on three unseen datasets; each line is one frozen
+model, bands are 95\% person-level bootstrap intervals for the named models. The order on the
+headband does not carry over, and the reordering is larger than the uncertainty in each model's own
+score.}
+\label{fig:embc_rank}
+\end{figure}
+
+Across eight frozen headband models, Kendall's $\tau$ between held-out headband kappa and external
+kappa was $\val{rank}{sleep_edf}{tau}$ on Sleep-EDF, $\val{rank}{dodh}{tau}$ on DOD-H and
+\val{rank}{hmc}{tau} on HMC. YASA, last on the headband, beat every headband model on all three
+external datasets: what a model was trained on mattered more than how it ranked at home. On DOD-H
+YASA's kappa of \val{dodh}{yasa}{kappa} sits just under the range of the individual human scorers,
+each against the consensus of the other four (\val{hc}{dodh}{low} to \val{hc}{dodh}{high}).
+
+\subsection{The recorder is not the cause}
+
+BOAS records the headband and a full polysomnograph simultaneously, so the same nights can be scored
+from either with the people, the labels and the epoch grid unchanged. Changing only the recorder
+moved v2 by $\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the
+CNN by \val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], while YASA
+gained \val{psg}{yasa}{change} [\val{psg}{yasa}{change_lo}, \val{psg}{yasa}{change_hi}]. Three of the
+four pre-registered predictions were contradicted. The pre-registration had named the device as the
+likely cause; it is not.
+
+\subsection{What the gap is made of}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_decomposition.pdf}
+\caption{Each factor isolated against the whole drop, in the same units. Bars are 95\% person-level
+bootstrap intervals; the last row is the headband result minus the DOD-H result for the same model
+and carries none, being unpaired. The four isolated factors do not account for the distance they sit
+beside.}
+\label{fig:embc_decomp}
+\end{figure}
+
+\begin{table}[t]
+\caption{Each factor isolated, with everything else held fixed. Change in mean per-person kappa.}
+\label{tab:embc}
+\centering\small
+\begin{tabular}{lrrl}
+\toprule
+Factor & v2 & CNN & Measured on \\
+\midrule
+Recorder & $\val{psg}{v2}{change}$ & \val{psg}{cnn}{change} & same nights \\
+Derivation & \val{der}{dodh_v2}{spread} & \val{der}{dodh_cnn}{spread} & five derivations \\
+Position & \val{pop}{place_dodh_v2}{change} & \val{pop}{place_dodh_cnn}{change} & frontal vs central \\
+Population & \val{pop}{v2}{change} & \val{pop}{cnn}{change} & healthy vs apnoea \\
+\midrule
+All at once & \val{gap}{v2}{value} & \val{gap}{cnn}{value} & headband to DOD-H \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:embc_decomp} and Table~\ref{tab:embc} isolate four factors. Swapping healthy volunteers for apnoea patients recorded
+by the same group under the same protocol cost the CNN \val{pop}{cnn}{change}
+[\val{pop}{cnn}{change_lo}, \val{pop}{cnn}{change_hi}] and v2 nothing measurable. Reading a different
+pair of electrodes off the same head on the same night moves the score by up to
+\val{der}{dodh_v2}{spread} for v2, and the best derivation for every headband model in both cohorts
+is the one closest to its training montage, not the one that spans the most cortex. Electrode
+position contributes least. No isolated factor is worth more than about a fifth of the whole drop,
+and the two model families are moved in different directions by different factors.
+
+\subsection{The reference is not the explanation}
+
+On DOD-H epochs where all five technologists agreed on the stage, v2 was still wrong on
+\val{sc}{v2}{easy_pct}\% and the CNN on \val{sc}{cnn}{easy_pct}\%. The human ceiling itself is
+\val{hc}{dodh}{mean} [\val{hc}{dodh}{lo}, \val{hc}{dodh}{hi}] in the healthy cohort and
+\val{hc}{dodo}{mean} [\val{hc}{dodo}{lo}, \val{hc}{dodo}{hi}] in the patient cohort, a fall far
+smaller than the models'.
+
+\section{Discussion}
+
+Validation on held-out wearers of the same device did not predict transfer, and the obvious
+explanation, the consumer recorder, was pre-registered and refuted on nights where the two devices
+recorded the same sleep. Four isolated factors do not add up to the drop, which means the remainder
+lies in the recording setting, the scoring rules and their interactions, none of which the available
+datasets separate.
+
+\textbf{Limitations.} One headband and one training dataset; DOD-H and DOD-O come from one group, so
+``population'' there is apnoea against healthy within one protocol; the derivation comparison is
+inside a clinical montage, not between a headband and a clinic. Two DOD-H recordings in an earlier
+version of this work were scored against labels half an hour out of step with the signal; that was
+found, corrected and published with the evidence, and the figures here are from the corrected run.
+
+\IfFileExists{IEEEtran.bst}{\bibliographystyle{IEEEtran}}{\bibliographystyle{unsrtnat}}
+\bibliography{refs}
+\end{document}

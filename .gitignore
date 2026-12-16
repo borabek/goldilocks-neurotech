@@ -28,4 +28,9 @@ data/external_sleepedf/*.edf
 data/external_sleepedf_dev/compact/*.npz
 data/external_sleepedf_dev/raw/
 data/external_yousfan/
+paper/embc.aux
+paper/embc.bbl
+paper/embc.blg
+paper/embc.log
+paper/embc.out
 results/population_arm/dod*/

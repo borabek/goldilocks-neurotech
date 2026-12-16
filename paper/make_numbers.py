@@ -177,6 +177,14 @@ def main():
     for k in ['dodh', 'dodo']:
         put(f'sc@{k}@pairwise', sc['B5_humans_agree_less_on_patients']['mean_pairwise_kappa'][k]['mean'])
 
+    # The whole external drop, so the decomposition's last row is tied to a result like the rest.
+    gap_table = json.loads((ROOT / 'results/paper/benchmark.json').read_text())['table']
+    for name, key in (('v2', 'v2'), ('cnn', 'cnn_context_sqrtbalanced')):
+        put(f'gap@{name}@value',
+            gap_table['boas'][key]['kappa']['mean'] - gap_table['dodh'][key]['kappa']['mean'])
+        put(f'gap@{name}@boas', gap_table['boas'][key]['kappa']['mean'])
+        put(f'gap@{name}@dodh', gap_table['dodh'][key]['kappa']['mean'])
+
     hc = ROOT / 'results/human_ceiling/human_ceiling.json'
     if hc.exists():
         d = json.loads(hc.read_text())
