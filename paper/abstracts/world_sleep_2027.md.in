@@ -31,7 +31,8 @@ epoch grid, moved the feature model by {{psg@v2@change}} (95% CI {{psg@v2@change
 {{psg@cnn@change_hi}}), while YASA gained {{psg@yasa@change}} ({{psg@yasa@change_lo}} to
 {{psg@yasa@change_hi}}). Three of four pre-registered predictions were contradicted. Isolating the
 population ({{pop@all@healthy}} healthy volunteers against {{pop@all@patients}} apnoea patients),
-electrode position and derivation accounted for at most a fifth of the total drop. On epochs where
+electrode position and derivation accounted for {{add@v2@share_pct}}% of the feature model's total
+drop but {{add@cnn@share_pct}}% of the convolutional model's. On epochs where
 all five technologists agreed, the feature model was still wrong on {{sc@v2@easy_pct}}% of them and the
 convolutional model on {{sc@cnn@easy_pct}}%, so reference noise does not explain the gap.
 

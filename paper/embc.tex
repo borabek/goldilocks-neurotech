@@ -43,8 +43,9 @@ nights and labels fixed, moved the feature model by $\val{psg}{v2}{change}$
 [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the convolutional model by
 \val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], contradicting three
 of four pre-registered predictions: the recording device is not the cause of the external drop.
-Isolating the population, the electrode position and the derivation accounted for at most a fifth of
-a drop of half a kappa, and on epochs where all five technologists agreed the feature model was still
+Isolating the population, the electrode position and the derivation accounted for
+\val{add}{v2}{share_pct}\% of the feature model's drop of half a kappa but
+\val{add}{cnn}{share_pct}\% of the convolutional model's, and on epochs where all five technologists agreed the feature model was still
 wrong on \val{sc}{v2}{easy_pct}\% of them, so reference noise is not the cause either.
 
 \textit{Clinical Relevance}--- Validation on held-out wearers of the same device does not predict how
@@ -153,8 +154,9 @@ by the same group under the same protocol cost the CNN \val{pop}{cnn}{change}
 pair of electrodes off the same head on the same night moves the score by up to
 \val{der}{dodh_v2}{spread} for v2, and the best derivation for every headband model in both cohorts
 is the one closest to its training montage, not the one that spans the most cortex. Electrode
-position contributes least. No isolated factor is worth more than about a fifth of the whole drop,
-and the two model families are moved in different directions by different factors.
+position contributes least. No isolated factor is worth more than about a tenth of a kappa; summed,
+the four account for \val{add}{v2}{share_pct}\% of v2's drop against \val{add}{cnn}{share_pct}\% of
+the CNN's, and the two families are moved in different directions by different factors.
 
 \subsection{The reference is not the explanation}
 
@@ -168,9 +170,10 @@ smaller than the models'.
 
 Validation on held-out wearers of the same device did not predict transfer, and the obvious
 explanation, the consumer recorder, was pre-registered and refuted on nights where the two devices
-recorded the same sleep. Four isolated factors do not add up to the drop, which means the remainder
-lies in the recording setting, the scoring rules and their interactions, none of which the available
-datasets separate.
+recorded the same sleep. Four isolated factors do not add up to the feature model's drop
+(\val{add}{v2}{share_pct}\% of it), though for the convolutional model they nearly do
+(\val{add}{cnn}{share_pct}\%); the remainder lies in the recording setting, the scoring rules and
+their interactions, none of which the available datasets separate.
 
 \textbf{Limitations.} One headband and one training dataset; DOD-H and DOD-O come from one group, so
 ``population'' there is apnoea against healthy within one protocol; the derivation comparison is

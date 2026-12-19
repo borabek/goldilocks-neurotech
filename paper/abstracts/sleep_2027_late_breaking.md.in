@@ -38,7 +38,8 @@ human ceiling falls only from {{hc@dodh@mean}} to {{hc@dodo@mean}} between the t
 epochs where all five technologists agreed the feature model was still wrong on
 {{sc@v2@easy_pct}}% of them.
 
-**Conclusion.** No isolated factor accounts for more than about a fifth of the loss, and the factors
-move the two model families in different directions. The device, the usual explanation, is the
+**Conclusion.** No isolated factor accounts for more than about a tenth of a kappa, and summed they
+account for {{add@v2@share_pct}}% of the feature model's loss against {{add@cnn@share_pct}}% of the
+convolutional model's; the factors move the two model families in different directions. The device, the usual explanation, is the
 smallest of them. What remains lies in the recording setting and the scoring rules, which no
 currently available dataset separates.
