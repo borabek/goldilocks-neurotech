@@ -1,0 +1,122 @@
+{
+ "seed": 20261219,
+ "resamples": 10000,
+ "pre_registered": false,
+ "models": {
+  "v2": {
+   "factors": {
+    "recorder": {
+     "size": 0.010107503791376315,
+     "se": 0.03273320379323482
+    },
+    "derivation": {
+     "size": 0.056070819203601574,
+     "se": 0.01526225201072455
+    },
+    "position": {
+     "size": 0.011975309521924049,
+     "se": 0.04572797020524284
+    },
+    "population": {
+     "size": 0.02212969513954849,
+     "se": 0.03956591825542346
+    }
+   },
+   "sum_of_sizes": 0.10028332765645043,
+   "sum_se": 0.07043371432414122,
+   "sum_lo": -0.03776675241886637,
+   "sum_hi": 0.23833340773176723,
+   "whole_drop": 0.5501247890265074,
+   "unexplained": 0.449841461370057,
+   "share_explained": 0.18229196294518976,
+   "largest_factor": "derivation"
+  },
+  "cnn": {
+   "factors": {
+    "recorder": {
+     "size": 0.01220896553621797,
+     "se": 0.016498343643171473
+    },
+    "derivation": {
+     "size": 0.09890801449749784,
+     "se": 0.013866960270861112
+    },
+    "position": {
+     "size": 0.08022939248291666,
+     "se": 0.025883256195687227
+    },
+    "population": {
+     "size": 0.1320205294421857,
+     "se": 0.02502043665585395
+    }
+   },
+   "sum_of_sizes": 0.3233669019588182,
+   "sum_se": 0.04195775413273449,
+   "sum_lo": 0.24112970385865856,
+   "sum_hi": 0.4056041000589778,
+   "whole_drop": 0.43717846979096553,
+   "unexplained": 0.11381156783214735,
+   "share_explained": 0.7396679486833702,
+   "largest_factor": "population"
+  }
+ },
+ "derivation_by_cohort": {
+  "v2": {
+   "healthy_mean_spread": 0.16934852794118183,
+   "patient_mean_spread": 0.19937342759588492,
+   "n_healthy": 25,
+   "n_patients": 55,
+   "difference": -0.03002489965470309,
+   "lo": -0.07648465175559296,
+   "hi": 0.01471978503545101,
+   "p_two_sided": 0.1926
+  },
+  "v2_gain_q75": {
+   "healthy_mean_spread": 0.20568520894970355,
+   "patient_mean_spread": 0.23539862816960902,
+   "n_healthy": 25,
+   "n_patients": 55,
+   "difference": -0.029713419219905474,
+   "lo": -0.08141664911588072,
+   "hi": 0.019971201444007887,
+   "p_two_sided": 0.2476
+  },
+  "cnn": {
+   "healthy_mean_spread": 0.18938725877836443,
+   "patient_mean_spread": 0.11335389233813119,
+   "n_healthy": 25,
+   "n_patients": 55,
+   "difference": 0.07603336644023324,
+   "lo": 0.04204097474836088,
+   "hi": 0.1136577630685151,
+   "p_two_sided": 0.0
+  },
+  "yasa": {
+   "healthy_mean_spread": 0.140962759790181,
+   "patient_mean_spread": 0.1448098517806,
+   "n_healthy": 25,
+   "n_patients": 55,
+   "difference": -0.0038470919904189937,
+   "lo": -0.040001416498102224,
+   "hi": 0.03134786861145703,
+   "p_two_sided": 0.8418
+  }
+ },
+ "record_lengths": {
+  "dodh": {
+   "records": 25,
+   "mean_scored_epochs": 986.52,
+   "median": 986.0,
+   "min": 620,
+   "max": 1192
+  },
+  "dodo": {
+   "records": 55,
+   "mean_scored_epochs": 966.3636363636364,
+   "median": 965.0,
+   "min": 699,
+   "max": 1213
+  }
+ },
+ "spread_bias_note": "Per-record spread is max minus min over five derivations and is biased upward by noise. The two cohorts average 987 and 966 scored epochs, so the bias is comparable and the between-cohort difference is the only quantity read from it."
+}

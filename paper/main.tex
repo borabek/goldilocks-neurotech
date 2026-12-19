@@ -328,12 +328,36 @@ does flatter every model: scored against individual scorers instead, YASA falls 
 \val{sc}{yasa}{consensus} to \val{sc}{yasa}{individual} and the CNN from \val{sc}{cnn}{consensus} to
 \val{sc}{cnn}{individual}.
 
-Figure~\ref{fig:decomp} and Table~\ref{tab:decomp} put the factors together. They do not add up to the gap. Each isolated
-factor is worth at most about a tenth of a kappa, in different directions for the two model
-families, while meeting a new dataset costs about half of one. Whatever carries the rest --- the
-scoring rules, the recording setup, the interactions between all of them --- this study has not
-isolated it, and the one explanation that would have been convenient, a noisy reference, is ruled
-out.
+Figure~\ref{fig:decomp} and Table~\ref{tab:decomp} put the factors together. Each isolated factor is
+worth at most about a tenth of a kappa, in different directions for the two model families, while
+meeting a new dataset costs about half of one.
+
+How far they go together depends on the model, and the difference is large enough to matter.
+Summing the four sizes, with their intervals combined as though independent, gives
+\val{add}{v2}{sum} [\val{add}{v2}{sum_lo}, \val{add}{v2}{sum_hi}] against a drop of
+\val{add}{v2}{gap} for the feature model: \val{add}{v2}{share_pct}\% of it. For the CNN the same sum
+is \val{add}{cnn}{sum} [\val{add}{cnn}{sum_lo}, \val{add}{cnn}{sum_hi}] against
+\val{add}{cnn}{gap}, which is \val{add}{cnn}{share_pct}\%. So the claim that the pieces do not add
+up to the whole is a claim about the feature model. For the CNN they very nearly do, and what is
+missing there is closer to a quarter than to four fifths. Treating independent errors as additive
+is generous, and the four factors come from overlapping recordings and the same frozen models, so
+the real interval is wider than the one printed.
+
+There is also direct evidence that the factors are not independent of each other. The derivation is
+the only factor measured in both cohorts, and the CNN's sensitivity to it is not the same in each:
+a record's own spread across the five derivations averages \val{add}{cnn}{spread_healthy} in the
+healthy cohort and \val{add}{cnn}{spread_patients} in the patient cohort, a difference of
+\val{add}{cnn}{spread_diff} [\val{add}{cnn}{spread_lo}, \val{add}{cnn}{spread_hi}],
+$p<0.001$. Neither v2 nor YASA shows it. A per-record spread is the largest of five noisy numbers
+minus the smallest, so it is biased upward, and only the difference between cohorts is read here;
+the two cohorts' records are about the same length, so that bias is comparable. Whichever factor is
+changed, the cost of changing another one is not fixed, which is one reason a decomposition of this
+kind does not close.
+
+Whatever carries the rest --- the scoring rules, the recording setup, the interactions between all
+of them --- this study has not isolated it, and the one explanation that would have been
+convenient, a noisy reference, is ruled out. The additivity arithmetic above was done after the
+individual results were known and is reported as a re-analysis, not as a registered test.
 
 \begin{figure}[t]
 \centering
@@ -534,10 +558,11 @@ protocol, should be where these models fall apart. They are not. The CNN loses a
 kappa there and v2 loses nothing measurable, while the factor that moves v2 most is the one nobody
 would write a hypothesis about --- which pair of frontal electrodes is read off the same head on the
 same night. The reference is not the hiding place either: the models are wrong on more than a third
-of the epochs where all five technologists agree. Table~\ref{tab:decomp} is the honest summary, and
-what it shows is that the pieces do not add up to the whole. Four factors, each isolated with the
-others held fixed, account for at most a fifth of a drop of half a kappa, and they push the two
-model families in opposite directions.
+of the epochs where all five technologists agree. Table~\ref{tab:decomp} is the honest summary, and what it
+shows is that four factors, each isolated with the others held fixed, account for
+\val{add}{v2}{share_pct}\% of the feature model's drop and \val{add}{cnn}{share_pct}\% of the CNN's,
+pushing the two families in opposite directions, and that the factors interact: the CNN's
+sensitivity to the derivation is twice as large in healthy sleepers as in patients.
 
 I take two things from that. The first is that the useful unit is the dataset, not any of its
 parts: ``validate on data that looks like the deployment setting'' has to mean the whole setting,

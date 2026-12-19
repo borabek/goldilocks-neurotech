@@ -75,11 +75,15 @@ off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
   failed for both headband models (ratios 1.3 and 1.7, threshold 2) and
   held only for YASA (3.2),
   whose errors behave like a human's.
-- **The pieces do not add up to the whole.** Each isolated factor is worth at most about a tenth of
-  a kappa, in different directions for the two model families, while meeting a new dataset costs
-  about half of one. What carries the rest -- the scoring rules, the recording setup, the
-  interactions -- this project has not isolated, and the convenient explanation, a noisy reference,
-  is ruled out.
+- **How far the pieces go depends on the model.** Summing the four isolated factors gives
+  0.100 against v2's whole drop of 0.550, which is 18% of it, and
+  0.323 against the CNN's 0.437, which is 74%. "The pieces do
+  not add up" is a statement about the feature model; for the CNN they nearly do.
+- **And the pieces interact.** The CNN's sensitivity to which derivation is read is
+  0.189 per record in healthy sleepers against 0.113 in
+  patients, a difference of 0.076 [0.042,
+  0.114]. v2 and YASA show nothing of the kind. The cost of changing one factor
+  depends on the others, which is one reason a decomposition like this does not close.
 - A label-free sleep-window detector, used only on recordings longer than 14.4 hours, cuts YASA's
   sleep-time error on Sleep-EDF from 110 to 41 min and v2's from 236 to 158 min, and leaves night
   recordings alone.

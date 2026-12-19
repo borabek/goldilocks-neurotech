@@ -178,6 +178,23 @@ def main():
         put(f'sc@{k}@pairwise', sc['B5_humans_agree_less_on_patients']['mean_pairwise_kappa'][k]['mean'])
 
     # The whole external drop, so the decomposition's last row is tied to a result like the rest.
+    add_file = ROOT / 'results/additivity/additivity.json'
+    if add_file.exists():
+        d = json.loads(add_file.read_text())
+        for name, v in d['models'].items():
+            put(f'add@{name}@sum', v['sum_of_sizes'])
+            put(f'add@{name}@sum_lo', v['sum_lo'])
+            put(f'add@{name}@sum_hi', v['sum_hi'])
+            put(f'add@{name}@gap', v['whole_drop'])
+            put(f'add@{name}@unexplained', v['unexplained'])
+            put(f'add@{name}@share_pct', round(100 * v['share_explained']), 0)
+        for m, v in d['derivation_by_cohort'].items():
+            put(f'add@{m}@spread_healthy', v['healthy_mean_spread'])
+            put(f'add@{m}@spread_patients', v['patient_mean_spread'])
+            put(f'add@{m}@spread_diff', v['difference'])
+            put(f'add@{m}@spread_lo', v['lo'])
+            put(f'add@{m}@spread_hi', v['hi'])
+
     gap_table = json.loads((ROOT / 'results/paper/benchmark.json').read_text())['table']
     for name, key in (('v2', 'v2'), ('cnn', 'cnn_context_sqrtbalanced')):
         put(f'gap@{name}@value',
