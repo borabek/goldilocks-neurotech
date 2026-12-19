@@ -4,7 +4,7 @@ Everything needed is in this folder. The package builds on its own, with no `.bi
 committed `main.bbl`, which is how it wants bibliographies.
 
 - `goldilocks-arxiv.tar.gz` — upload this. It holds `main.tex`, `numbers.tex`, `table1.tex`,
-  `main.bbl` and the five figures. Last tested build: 9 pages, no errors, no undefined references.
+  `main.bbl` and the five figures. Last tested build: 10 pages, no errors, no undefined references.
 - `abstract.txt` — the abstract as plain text, macros expanded, for the submission form.
 
 ## What to put in the form
@@ -22,7 +22,7 @@ Signal processing is the better primary: the paper is about what a measurement d
 recording setup changes, and eess.SP reviewers see that kind of work most often.
 
 **Comments field**
-`9 pages, 5 figures. Pre-registrations, code, frozen models and a script that checks every figure
+`10 pages, 5 figures. Pre-registrations, code, frozen models and a script that checks every figure
 in the paper against the saved results: https://github.com/borabek/goldilocks-neurotech. Archived
 at doi:10.5281/zenodo.25140621`
 
