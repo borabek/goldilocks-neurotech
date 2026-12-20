@@ -248,6 +248,9 @@ RETIRED = [
      'same: true of the feature model, nearly false of the CNN'),
     ('parts do not add up to the whole',
      'same'),
+    ('trying to account for, and do not',
+     'same, in the Figure 5 caption: the phrase the first three entries catch was written three '
+     'different ways, so a retired claim needs its wordings listed, not just its gist'),
     ('only the CNN\'s interval excludes zero',
      'results/population_arm after the 2026-12-12 correction: YASA\'s interval excludes zero too'),
     ('human ceiling falls',
