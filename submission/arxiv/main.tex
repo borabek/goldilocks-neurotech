@@ -558,11 +558,25 @@ data as mean per-person REM recall at or above \val{rbd}{gate}{rem_recall} and k
 \val{rbd}{control_v2}{rem_recall} [\val{rbd}{control_v2}{rem_recall_lo},
 \val{rbd}{control_v2}{rem_recall_hi}]; the CNN reaches \val{rbd}{control_cnn}{kappa}
 [\val{rbd}{control_cnn}{kappa_lo}, \val{rbd}{control_cnn}{kappa_hi}].
-\val{rbd}{gate}{passing} models cleared it. The arm therefore reports that the measurement does not
+\val{rbd}{gate}{passing} models cleared it (Figure~\ref{fig:rbd}). The arm therefore reports that the measurement does not
 transfer to these recordings, and makes no claim about the disorder. The RBD-against-control
 difference was still computed, as registered, and is reported in the appendix as uninterpretable:
 no record in the database carries an age, so it could not have been read as a disorder effect even
 had the gate opened.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_rbd_gate.pdf}
+\caption{The gate Arm C was registered behind, and what happened to it. Mean per-person Cohen's
+kappa (left) and REM recall (right) on the \val{rbd}{control}{n} CAP healthy sleepers that carry a
+frontal bipolar derivation, with 95\% person-level bootstrap intervals over 10,000 resamples.
+Dashed lines are the two thresholds fixed on 11 December, before any CAP file was downloaded; the
+shaded band is the region that fails a threshold. Clearing the gate required one frozen headband
+model to pass both. None passes either. YASA is drawn in grey because it is an off-the-shelf
+clinical baseline rather than one of the gated headband models; that it clears both is what shows
+the recordings are scoreable and the failure belongs to the models.}
+\label{fig:rbd}
+\end{figure*}
 
 Two things in it are worth keeping. The first is that YASA stages these recordings perfectly well,
 at kappa \val{rbd}{control_yasa}{kappa} [\val{rbd}{control_yasa}{kappa_lo},
