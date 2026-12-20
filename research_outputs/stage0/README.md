@@ -184,7 +184,8 @@ Everything below is a change in mean per-person kappa, measured with the other f
 
 The gap between the last row and the rest is the finding. The headband models lose about half a
 kappa when they meet a new dataset, and the four factors this project has been able to isolate
-account for at most a fifth of that, in different directions for the two model families. What is
+account for 18% of that for the feature model but 74% for the CNN (see
+`research_outputs/additivity/`), in different directions for the two families. What is
 left is the scoring rules, the recording setup and the interactions between all of them — and arm B
 has already ruled out the reference itself, since the models are wrong on 34 to 46% of the epochs
 where all five technologists agree.

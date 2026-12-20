@@ -26,9 +26,11 @@ compared pairwise agreement directly, also found no significant difference (0.70
 p 0.31). What the ceiling gives is the right comparator: in the patient cohort the best model, YASA,
 sits 0.105 below it, and the headband models about half a kappa below.
 
-**It does not explain the population result.** Between the two cohorts the ceiling falls by about
-five hundredths while the CNN falls by 0.132 and YASA by 0.109. If patients were simply harder to
-score, humans and models would lose together. They do not, by a factor of two or more.
+**It does not explain the population result.** Between the two cohorts the ceiling differs by
+about five hundredths, on intervals that overlap, while the CNN falls by 0.132 and YASA by 0.109.
+If patients were simply harder to score, humans and models would lose together. They do not: the
+models move by a factor of two or more than the ceiling does, and the ceiling is not shown to move
+at all.
 
 **Where the scorers themselves sit is worth noticing.** In the healthy cohort one scorer is at 0.690
 while another is at 0.789, a spread of a tenth of a kappa between two trained technologists reading

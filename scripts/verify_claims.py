@@ -253,30 +253,37 @@ RETIRED = [
      'different ways, so a retired claim needs its wordings listed, not just its gist'),
     ('only the CNN\'s interval excludes zero',
      'results/population_arm after the 2026-12-12 correction: YASA\'s interval excludes zero too'),
-    ('human ceiling falls',
+    ('ceiling falls',
      'results/human_ceiling: the two cohorts\' intervals overlap, so no fall is shown'),
 ]
 
-# Files under these paths are prose that the retired-claims check reads.
-OUTWARD = ('paper/main.tex', 'paper/workshop.tex', 'paper/embc.tex', 'README.md', 'README.md.in')
+# Every .tex and .md in the repository is read, except the records whose job is to quote the
+# retracted wording: the correction notes, the release notes, and this file. Listing the outward
+# documents by hand was the earlier approach and it missed three, all under research_outputs/,
+# where arm write-ups restate the project's overall findings and go stale with them.
+HISTORICAL = ('docs/CORRECTION_', 'RELEASE_NOTES_', 'scripts/verify_claims.py',
+              'research_outputs/additivity/README.md')
+
+
+def prose_files():
+    for pattern in ('**/*.tex', '**/*.md', '**/*.md.in'):
+        for p in sorted(ROOT.glob(pattern)):
+            rel = str(p.relative_to(ROOT))
+            if rel.startswith('.') or '/.' in rel:
+                continue
+            if any(rel.startswith(h) or rel == h for h in HISTORICAL):
+                continue
+            yield rel, p
 
 
 def check_retired():
     """Forms of words a later result overturned, which the figure check cannot see."""
     bad = []
-    for rel in OUTWARD:
-        p = ROOT / rel
-        if not p.exists():
-            continue
-        text = ' '.join(p.read_text().split()).lower()
+    for rel, p in prose_files():
+        text = ' '.join(p.read_text(errors='replace').split()).lower()
         for phrase, why in RETIRED:
             if phrase.lower() in text:
                 bad.append({'file': rel, 'phrase': phrase, 'retired_by': why})
-    for p in sorted((ROOT / 'paper/abstracts').glob('*.md*')):
-        text = ' '.join(p.read_text().split()).lower()
-        for phrase, why in RETIRED:
-            if phrase.lower() in text:
-                bad.append({'file': str(p.relative_to(ROOT)), 'phrase': phrase, 'retired_by': why})
     return bad
 
 
