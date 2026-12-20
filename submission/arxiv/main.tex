@@ -753,6 +753,17 @@ retrained CNNs: on the original seed all three dropout results stayed significan
 wake probability was 0.048 on BOAS against 0.059, 0.066 and 0.088 elsewhere. Calibration: the plain
 CNN's expected calibration error was 0.053 on BOAS and 0.419 on Sleep-EDF.
 
+\textbf{The frozen model against a newer library.} \texttt{frozen\_model.joblib} was pickled under
+scikit-learn 0.24.2 and every arm of this project has loaded it under 1.9.1, which prints a warning
+that unpickling across versions may give invalid results. The warning was never tested, so it was
+tested: v2 was run again from the committed BOAS features under the newer library and compared with
+the committed predictions, epoch by epoch rather than metric by metric.
+\val{skl}{check}{differing} of \val{skl}{check}{epochs} epochs across
+\val{skl}{check}{people} people differ, so the stored predictions are reproducible under the
+library actually in use (\texttt{results/v2/sklearn\_version\_check.json}). The check covers the
+model and the inference path, which is what the warning concerns; it does not re-derive the
+features, which are committed.
+
 \subsection{Labelling scheme}
 BOAS has little N3: 3.6\% of scored epochs, against 14.0\% on DOD-H and 20.5\% on HMC. Every
 headband-trained model under-calls N3 everywhere, BOAS included, where v2 sends 41\% of reference N3 to

@@ -1,0 +1,184 @@
+{
+ "question": "Does v2 reproduce its committed predictions under the scikit-learn version in use, given the frozen model was pickled under 0.24.2?",
+ "sklearn_in_use": "1.9.1",
+ "sklearn_that_pickled_the_model": "0.24.2",
+ "people": 20,
+ "epochs_compared_rows": 18612,
+ "epochs_differing_rows": 0,
+ "identical": true,
+ "overall_agreement_share": 1.0,
+ "per_person": [
+  {
+   "subject": "sub-1",
+   "epochs": 915,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-2",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-6",
+   "epochs": 998,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-7",
+   "epochs": 935,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-9",
+   "epochs": 1055,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-19",
+   "epochs": 1012,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-20",
+   "epochs": 1048,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-21",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-30",
+   "epochs": 834,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-34",
+   "epochs": 939,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-37",
+   "epochs": 857,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-40",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-49",
+   "epochs": 902,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-50",
+   "epochs": 895,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-52",
+   "epochs": 923,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-53",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-54",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-63",
+   "epochs": 888,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-65",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-70",
+   "epochs": 889,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-87",
+   "epochs": 957,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-88",
+   "epochs": 897,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-101",
+   "epochs": 935,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-102",
+   "epochs": 963,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-118",
+   "epochs": 894,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  },
+  {
+   "subject": "sub-119",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-120",
+   "skipped": "not in committed predictions"
+  },
+  {
+   "subject": "sub-122",
+   "epochs": 876,
+   "lengths_match": true,
+   "epochs_differing_rows": 0,
+   "agreement_share": 1.0
+  }
+ ]
+}

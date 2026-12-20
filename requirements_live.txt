@@ -10,5 +10,9 @@ opt_einsum==3.4.0
 # demo fails before it starts.
 optax==0.2.8
 absl-py==2.5.1
+# YASA is the off-the-shelf baseline every external arm scores against. It was never pinned here,
+# and the arms before Arm C recorded no version, so what they ran on is not known from the
+# repository. 0.7.0 is what Arm C ran on; see results/rbd_arm/environment.json.
+yasa==0.7.0
 # Optional, only for --lsl (streaming from a real device). Not needed for --replay or --evaluate.
 # pylsl==1.16.2

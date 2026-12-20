@@ -215,6 +215,13 @@ def main():
             put(f'rbd@{name.lower()}@change', v['difference'])
             put(f'rbd@{name.lower()}@change_lo', v['lo'])
             put(f'rbd@{name.lower()}@change_hi', v['hi'])
+    skl_file = ROOT / 'results/v2/sklearn_version_check.json'
+    if skl_file.exists():
+        d = json.loads(skl_file.read_text())
+        put('skl@check@people', d['people'], 0)
+        put('skl@check@epochs', d['epochs_compared_rows'], 0)
+        put('skl@check@differing', d['epochs_differing_rows'], 0)
+
     dup_file = ROOT / 'results/rbd_arm/duplicate_check.json'
     if dup_file.exists():
         d = json.loads(dup_file.read_text())

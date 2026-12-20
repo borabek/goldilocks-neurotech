@@ -1,0 +1,29 @@
+{
+ "question": "Does the environment the arms ran in match the pinned requirements?",
+ "checked_rows": 15,
+ "mismatched_rows": 3,
+ "mismatches": [
+  {
+   "package": "numpy",
+   "pinned_in": "requirements.txt",
+   "pinned": "2.3.5",
+   "installed": "2.5.3",
+   "match": false
+  },
+  {
+   "package": "pandas",
+   "pinned_in": "requirements.txt",
+   "pinned": "2.2.3",
+   "installed": "3.0.5",
+   "match": false
+  },
+  {
+   "package": "pytest",
+   "pinned_in": "requirements.txt",
+   "pinned": "9.2.0",
+   "installed": "9.1.1",
+   "match": false
+  }
+ ],
+ "note": "A mismatch does not by itself mean a number is wrong. v2 reproduces its committed predictions exactly under this environment (results/v2/sklearn_version_check.json). It means the requirements files do not describe the environment the results were produced in, which requirements.lock now records."
+}
