@@ -20,38 +20,39 @@
 \maketitle
 
 \begin{abstract}
-Sleep stagers for wearable EEG are usually picked by how well they do on held-out people wearing
-the same device. I wanted to know whether that score tells you anything about a different device.
-I trained two kinds of model on a two-channel forehead headband (BOAS), froze them, and tested them
-on Sleep-EDF and, under an analysis plan committed before any label was opened, on DOD-H and 25
-recordings from HMC. The in-domain ranking was not a reliable guide to the external one: across the
-eight frozen headband models Kendall's $\tau$ was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$
-and $\val{rank}{hmc}{tau}$, and adding retrained models and extra seeds did not change the picture.
-YASA, trained on clinical recordings, came last on the headband and beat every headband model on all
-three clinical-style datasets: what a model was trained on mattered more than how it ranked at home.
-A label-free gain correction helped where the amplitude mismatch was large (DOD-H) and hurt where it
-was small (HMC). A second pre-registered test then separated the recorder from everything else, by
-scoring the same nights from the full PSG that BOAS recorded beside the headband: with the people,
-the nights and the expert labels held fixed, changing the amplifier and the electrodes moved v2 by
-$\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by
-\val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}]. Three of that test's
-four predictions were contradicted: the recorder is not what breaks these models. Two further
-pre-registered tests took the rest apart. Swapping healthy volunteers for \val{pop}{all}{patients}
-apnoea patients recorded by the same group under the same protocol cost the CNN
-\val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo}, \val{pop}{cnn}{change_hi}] and v2 nothing
-measurable, while changing which pair of frontal electrodes is read off the same head on the same
-night moved v2 by \val{pop}{deriv_v2}{change} [\val{pop}{deriv_v2}{change_lo},
-\val{pop}{deriv_v2}{change_hi}]. The reference is not the explanation either: on the epochs where
-all five DOD-H technologists agree on the stage, v2 is still wrong \val{sc}{v2}{easy} of the time.
-No isolated factor is worth more than about a tenth of a kappa, in different directions for the two
-model families, against the half a kappa that meeting a new dataset costs; summed, the four account
-for \val{add}{v2}{share_pct}\% of the feature model's drop but \val{add}{cnn}{share_pct}\% of the
-CNN's, so the pieces failing to add up is a claim about the feature model alone. The convolutional models lost wake on clinical recordings and lean on 16--30\,Hz
-power to recognise it, but a retraining meant to break that habit did not survive replication. The
-reason is the main warning of the paper: with data and recipe fixed, the training seed alone moved
+Sleep stagers for wearable EEG are usually chosen by how well they do on held-out people wearing the
+same device. I asked whether that score predicts anything about a different device. Two kinds of
+model were trained on a two-channel forehead headband (BOAS), frozen, and tested on Sleep-EDF and,
+under an analysis plan committed before any label was opened, on DOD-H, 25 recordings from HMC,
+DOD-O and the CAP Sleep Database.
+
+It does not. Across the eight frozen headband models Kendall's $\tau$ between headband kappa and
+external kappa was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and $\val{rank}{hmc}{tau}$,
+and retrained models and extra seeds did not change the picture. YASA, trained on clinical
+recordings, came last on the headband and beat every headband model on all three clinical-style
+datasets: what a model was trained on mattered more than how it ranked at home.
+
+Four pre-registered tests then tried to say what the gap is made of, each changing one thing at a
+time. Changing only the recorder --- the same nights, the same people, the same expert labels,
+scored from the full PSG recorded beside the headband --- moved v2 by $\val{psg}{v2}{change}$
+[$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by \val{psg}{cnn}{change}
+[$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], and three of that test's four predictions
+were contradicted: the recorder is not what breaks these models. No isolated factor is worth more
+than about a tenth of a kappa against the half a kappa that meeting a new dataset costs, and summed
+the four account for \val{add}{v2}{share_pct}\% of the feature model's drop but
+\val{add}{cnn}{share_pct}\% of the CNN's, so even the failure to decompose is a claim about one
+model family. A noisy reference does not explain the remainder: on the epochs where all five DOD-H
+technologists agree, v2 is still wrong \val{sc}{v2}{easy} of the time. The last arm, on people with
+REM sleep behaviour disorder, was registered behind a gate requiring the models to stage healthy
+sleepers first; the gate closed, and the arm makes no claim about the disorder.
+
+The convolutional models lose wake on clinical recordings and lean on 16--30\,Hz power to recognise
+it, and a retraining meant to break that habit did not survive a replicate-seed check. That failure
+is the paper's main warning in miniature: with data and recipe fixed, the training seed alone moved
 Sleep-EDF wake recall between \val{seeds}{sleep_edf_wake_recall}{min} and
 \val{seeds}{sleep_edf_wake_recall}{max} while headband kappa stayed between
-\val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}.
+\val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}. A single-run comparison between
+architectures measures the seed as much as it measures the architecture.
 \end{abstract}
 
 \section{Introduction}
@@ -624,6 +625,19 @@ That is underspecification in the sense of D'Amour et al.\ \cite{damour2022}, an
 single-seed comparison of two architectures or augmentations under device shift can say very little,
 however carefully its in-domain score was measured.
 
+\textbf{What follows for someone building one of these.} The paper is a diagnosis and it would be
+evasive to stop there, so here is what the evidence licenses, and no more. Validate on the whole
+deployment setting rather than one changed factor at a time: this study changed four factors
+separately and they account for \val{add}{v2}{share_pct}\% of one model's drop, so a model checked
+against one difference has not been checked. Treat the training source as a property of the model
+worth reporting beside its architecture, because here it predicted external behaviour better than
+any in-domain score did. Do not compare two architectures, or an augmentation against its absence,
+on one seed each: the seed moved external wake recall further than most of the design choices tested
+here. And where a wearable reports a figure a person will act on, gate it on whether the recording
+resembles what the model was trained on, rather than on the model's own confidence, which held up
+poorly off the headband. None of this makes a stager travel; it makes the failure visible before
+somebody reads a number that is wrong.
+
 \textbf{Future work.} Engineering first: a shift check that withholds the sleep-time figure when a
 recording falls outside the training conditions, and a viewer that shows when it does. On the research
 side: train the sleep-window detector on data with real daytime wake, replace the single gain statistic
@@ -658,10 +672,23 @@ apnoea patients, so it mixes who is recorded with a condition that fragments sle
 about age, sex or any other population variable, and it is unpaired, 25 people against 55. The
 derivation comparison is paired and clean but exploratory, decided after the montage mismatch
 between the two datasets forced a choice of channels. The factors were measured one at a time in
-three different settings, so they cannot simply be added, and the table does not claim they can:
-the point is that each is small, not that the arithmetic closes. The scorer analysis rests on one
+three different settings, so adding them assumes an independence they do not have; the sum in
+Section~\ref{sec:decomp} is reported with that caveat and with intervals combined as though
+independent, which is generous. The scorer analysis rests on one
 dataset's five technologists, who were recruited to score it and need not represent scoring practice
-in general. Nothing here supports clinical use.
+in general.
+
+Arm C is the weakest of the four and is reported as such. Seven of the sixteen CAP healthy sleepers
+carry no frontal bipolar derivation and are excluded by a rule fixed before the data was opened, so
+the gate that decides the whole arm rests on nine people, and the exclusion falls entirely on the
+control group rather than across both. The database also publishes one recording twice, which was
+found and dropped before scoring but says something about how much the source has been checked. No
+record carries an age or a sex, so the RBD-against-control difference cannot be separated from age
+and is not interpreted. The recordings come from one Italian centre, were scored by one technologist
+under Rechtschaffen and Kales rules, and some are decades old; CAP changes so much at once that it
+can show whether a measurement transfers, which is what the gate asked, and nothing finer. Nothing
+here supports clinical use, and the closed gate is the reason the arm makes no clinical statement at
+all.
 
 \section*{Data and code availability}
 The repository linked above holds all code, the frozen models, every saved prediction and metric file,
