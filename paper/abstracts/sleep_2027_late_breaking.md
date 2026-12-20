@@ -35,7 +35,8 @@ training montage rather than the one spanning the most cortex. The population co
 model 0.132 (0.083 to 0.181) and the feature model
 nothing measurable. Against these, the whole drop from headband to clinical recordings was
 0.550 and 0.437. Inter-scorer agreement cannot absorb the remainder: the
-human ceiling falls only from 0.757 to 0.708 between the two cohorts, and on
+human ceiling is 0.757 and 0.708 in the two cohorts, on overlapping
+intervals, a difference far smaller than the models'; and on
 epochs where all five technologists agreed the feature model was still wrong on
 46% of them.
 

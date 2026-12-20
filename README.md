@@ -25,23 +25,42 @@ They are then tested on Sleep-EDF and, in a test written down before any label w
 (`PREREGISTRATION.md`, tag `prereg-v1`), on DOD-H and a 25-recording subset of HMC. YASA is the
 off-the-shelf baseline. DOD-H's five human scorers give a ceiling.
 
+**How this was run.** The hypotheses, thresholds and scoring code for the external tests were
+committed and tagged before the labels were downloaded, so the predictions below could fail, and
+most of them did: three of the four predictions of the recorder test were contradicted, and the
+derivation hypothesis came out with its sign reversed. One result that had survived its
+pre-registered test did not survive a replicate-seed check added afterwards, and is reported as
+withdrawn rather than removed. One scoring error found after release is corrected in the open, at
+the top of this page. Every number in the paper is written in by
+[`paper/make_numbers.py`](paper/make_numbers.py) from the result files, and
+[`scripts/verify_claims.py`](scripts/verify_claims.py) checks the text back against them. CI runs
+both on every push, re-scores the pre-registered external test to confirm it comes out unchanged,
+and checks the frozen files against their hashes;
+[`scripts/clean_clone_check.sh`](scripts/clean_clone_check.sh) reproduces the results from a fresh
+clone and is run by hand before a release. More detail in
+[How the evidence is kept honest](#how-the-evidence-is-kept-honest).
+
 ## What came out
 
 - Picking a model by its headband score doesn't pick the one that travels. Across the eight frozen
-  headband models, the rank correlation between headband kappa and kappa on a new dataset was -0.43,
-  -0.14 and 0.07; widening the test to 19 models, including retrained ones and extra seeds, did not
+  headband models, the rank correlation between headband kappa and kappa on a new dataset was
+  -0.43, -0.14 and 0.07; widening the test to
+  19 models, including retrained ones and extra seeds, did not
   change that. The weakest frozen CNN on the headband was the best headband model on DOD-H and HMC.
 - What a model was trained on mattered more than its rank at home. YASA, trained on clinical PSG, was
-  the worst model on the headband and the best on all three clinical-style datasets (kappa 0.655 on
-  DOD-H and 0.614 on HMC; the human scorers on DOD-H range from 0.690 to 0.789).
+  the worst model on the headband and the best on all three clinical-style datasets (kappa 0.655
+  on DOD-H and 0.614 on HMC; the human scorers on DOD-H range from
+  0.690 to 0.789).
 - A label-free gain correction, fixed in advance, helps v2 where the amplitude mismatch is large
-  (DOD-H, estimated gain 4.06) and hurts it where the mismatch is small (HMC, 1.38), where it
+  (DOD-H, estimated gain 4.06) and hurts it where the mismatch is small
+  (HMC, 1.38), where it
   pushes REM over into wake.
 - The CNNs lose wake on PSG recordings (0.87 wake recall on the headband, 0.13 on Sleep-EDF for the
   frozen model) and use 16-30 Hz power as a wake cue on every dataset.
 - Retraining without that cue looked like a fix on one seed and wasn't one. Five seeds of the same
-  plain CNN agree on the headband (kappa 0.719 to 0.727) and disagree off it: Sleep-EDF wake recall
-  runs from 0.10 to 0.37. Single-seed comparisons of a few points between CNN variants mean little.
+  plain CNN agree on the headband (kappa 0.719 to 0.727) and
+  disagree off it: Sleep-EDF wake recall runs from 0.10 to
+  0.37. Single-seed comparisons of a few points between CNN variants mean little.
 - Changing only the recorder costs nothing. Scoring the same BOAS nights from the PSG recorded
   beside the headband -- same people, same labels, same epoch grid, different amplifier and
   electrodes -- moved v2 by -0.010 [-0.081, 0.048] and the CNN by

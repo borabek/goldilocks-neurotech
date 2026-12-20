@@ -34,7 +34,8 @@ training montage rather than the one spanning the most cortex. The population co
 model {{pop@cnn@change}} ({{pop@cnn@change_lo}} to {{pop@cnn@change_hi}}) and the feature model
 nothing measurable. Against these, the whole drop from headband to clinical recordings was
 {{gap@v2@value}} and {{gap@cnn@value}}. Inter-scorer agreement cannot absorb the remainder: the
-human ceiling falls only from {{hc@dodh@mean}} to {{hc@dodo@mean}} between the two cohorts, and on
+human ceiling is {{hc@dodh@mean}} and {{hc@dodo@mean}} in the two cohorts, on overlapping
+intervals, a difference far smaller than the models'; and on
 epochs where all five technologists agreed the feature model was still wrong on
 {{sc@v2@easy_pct}}% of them.
 
