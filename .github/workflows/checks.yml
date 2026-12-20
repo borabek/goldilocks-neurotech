@@ -5,6 +5,21 @@ on:
   pull_request:
 
 jobs:
+  # The strongest check in the repository and, until now, the only one run by hand: clone the
+  # pushed commit from GitHub into an empty directory, install only requirements.txt, and
+  # reproduce the results from what is committed. It is what catches a file the repository needs
+  # and does not ship. It runs after a push to main, because it reads what GitHub actually holds.
+  clean-clone:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Reproduce from a fresh clone
+        run: sh scripts/clean_clone_check.sh
+
   checks:
     runs-on: ubuntu-latest
     steps:

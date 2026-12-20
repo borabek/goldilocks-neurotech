@@ -234,6 +234,69 @@ def check_hashes():
     return bad
 
 
+# Claims a later result retired. Each is a phrase that must not appear in any outward text again,
+# with the result that retired it. This list exists because the claim that four isolated factors
+# account for "at most a fifth" of the drop survived in five documents for a week after the
+# additivity result showed it is true of the feature model and false of the CNN. Every figure in
+# those documents was correct; the sentence around them was not, and a checker that reads numbers
+# cannot see that. Add a line here whenever a result overturns a form of words, not only a value.
+RETIRED = [
+    ('at most a fifth of',
+     'results/additivity: 18% for the feature model but 74% for the CNN, so the share is a '
+     'per-model claim and no single fraction states it'),
+    ('do not add up to the drop',
+     'same: true of the feature model, nearly false of the CNN'),
+    ('parts do not add up to the whole',
+     'same'),
+    ('only the CNN\'s interval excludes zero',
+     'results/population_arm after the 2026-12-12 correction: YASA\'s interval excludes zero too'),
+    ('human ceiling falls',
+     'results/human_ceiling: the two cohorts\' intervals overlap, so no fall is shown'),
+]
+
+# Files under these paths are prose that the retired-claims check reads.
+OUTWARD = ('paper/main.tex', 'paper/workshop.tex', 'paper/embc.tex', 'README.md', 'README.md.in')
+
+
+def check_retired():
+    """Forms of words a later result overturned, which the figure check cannot see."""
+    bad = []
+    for rel in OUTWARD:
+        p = ROOT / rel
+        if not p.exists():
+            continue
+        text = ' '.join(p.read_text().split()).lower()
+        for phrase, why in RETIRED:
+            if phrase.lower() in text:
+                bad.append({'file': rel, 'phrase': phrase, 'retired_by': why})
+    for p in sorted((ROOT / 'paper/abstracts').glob('*.md*')):
+        text = ' '.join(p.read_text().split()).lower()
+        for phrase, why in RETIRED:
+            if phrase.lower() in text:
+                bad.append({'file': str(p.relative_to(ROOT)), 'phrase': phrase, 'retired_by': why})
+    return bad
+
+
+def check_manifest_covers_everything():
+    """A file the manifest does not list is a file nobody is checking.
+
+    check_hashes() verifies the files SHA256SUMS.txt names. Until this check existed, a new file
+    was simply absent from it and nothing said so, which is the quieter half of the same failure.
+    """
+    import subprocess
+    r = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, cwd=ROOT)
+    if r.returncode != 0:
+        return []
+    tracked = {f for f in r.stdout.split() if f and f != 'SHA256SUMS.txt'}
+    manifest = ROOT / 'SHA256SUMS.txt'
+    if not manifest.exists():
+        return ['SHA256SUMS.txt is missing']
+    # removeprefix, not lstrip: lstrip('./') would eat the leading dot of .gitignore too.
+    listed = {line.partition('  ')[2].removeprefix('./')
+              for line in manifest.read_text().splitlines() if line.strip()}
+    return sorted(f'tracked but not in the manifest: {f}' for f in tracked - listed)
+
+
 def main():
     verbose = '--verbose' in sys.argv
     values = result_values()
@@ -266,7 +329,8 @@ def main():
             unsupported.append({'page': name, 'number': num, 'context': ' '.join(context.split())})
 
     stale = check_templates()
-    hash_problems = check_hashes()
+    hash_problems = check_hashes() + check_manifest_covers_everything()
+    retired = check_retired()
     report = {
         'figures_checked': checked,
         'unsupported_figures': len(unsupported),
@@ -274,16 +338,22 @@ def main():
         'coincidence_rate': coincidence_rate(values),
         'stale_rendered_pages': len(stale),
         'hash_problems': len(hash_problems),
+        'retired_claims_found': len(retired),
         'verdict': ('every figure tied to a result field is correct by construction, every other '
                     'figure matches some saved value, the rendered pages are current and the hashes '
                     'match -- but see coincidence_rate: a loose match proves little on its own'
-                    if not unsupported and not hash_problems and not stale else 'see the lists below'),
+                    if not unsupported and not hash_problems and not stale and not retired
+                    else 'see the lists below'),
     }
     print(json.dumps(report, indent=2))
     if unsupported:
         print('\nFigures with no matching result value:')
         for u in unsupported[:40]:
             print(f"  {u['page']}  {u['number']}   ...{u['context']}...")
+    if retired:
+        print('\nClaims a later result retired, still in the text:')
+        for r in retired:
+            print(f"  {r['file']}: \"{r['phrase']}\"\n      retired by {r['retired_by']}")
     if stale:
         print('\nRendered pages that no longer match their template:')
         for t in stale:

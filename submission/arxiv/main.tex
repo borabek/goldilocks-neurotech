@@ -80,7 +80,12 @@ pre-registered external test, on two datasets opened only after the hypotheses, 
 and scoring code had been committed and hashed (tag \texttt{prereg-v1}). The third is a study of why
 the convolutional models fail on wake, which ended with a replicate-seed check that undid a result
 I had been pleased with. Every number in the paper is written into the text by a script that reads
-the result files, and a second script checks the text against them.
+the result files, and a second script checks the text against them. That second script is weaker
+than it sounds and says so in its own output: with tens of thousands of saved values to match
+against, almost any three-decimal figure matches something, so it catches a number typed wrong far
+more reliably than a number that is merely the wrong number. It also reads figures and not
+sentences, which is how a claim these results had retracted survived in five documents for a week;
+the phrases a later result overturned are now checked for by name.
 
 \section{Related work}
 
