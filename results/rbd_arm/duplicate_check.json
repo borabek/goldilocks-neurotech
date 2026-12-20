@@ -1,0 +1,12 @@
+{
+ "why": "rbd10 and rbd11 appear as separate records in the CAP RECORDS file. Their signals are identical, so they are one recording published twice. rbd11 was dropped before any scoring; the choice between them was made by name order.",
+ "kept": "rbd10",
+ "dropped": "rbd11",
+ "samples": 6435000,
+ "signals_identical": true,
+ "signal_sha256": "76ee638b5469294f49113e2061283c82cea4d22794a4e4a02ef05412a71356a0",
+ "dropped_signal_sha256": "76ee638b5469294f49113e2061283c82cea4d22794a4e4a02ef05412a71356a0",
+ "epochs_compared": 858,
+ "hypnogram_agreement_share": 0.9825174825174825,
+ "hypnogram_epochs_differing_rows": 15
+}

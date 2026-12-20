@@ -1,0 +1,18 @@
+{
+ "arm": "C",
+ "run_on": "2026-12-20",
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "mne": "1.13.2",
+  "jax": "0.12.0.1",
+  "jaxlib": "0.12.0.1",
+  "optax": "0.2.8",
+  "yasa": "0.7.0",
+  "joblib": "1.6.0",
+  "pandas": "3.0.5"
+ },
+ "note": "The earlier arms recorded no package versions, so this is the first arm whose environment is written into the results. The frozen v2 model was pickled with scikit-learn 0.24.2 and is unpickled here with the version above; scikit-learn warns that this can change behaviour. That warning applies to every arm of this project equally, not to Arm C alone, and is recorded here because it was noticed here."
+}

@@ -195,6 +195,48 @@ def main():
             put(f'add@{m}@spread_lo', v['lo'])
             put(f'add@{m}@spread_hi', v['hi'])
 
+    # Arm C, the RBD arm on CAP. The gate failed, so every number here is read through that.
+    rbd_file = ROOT / 'results/rbd_arm/summary.json'
+    if rbd_file.exists():
+        d = json.loads(rbd_file.read_text())
+        put('rbd@gate@rem_recall', d['gate']['rem_recall'], 2)
+        put('rbd@gate@kappa', d['gate']['kappa'], 2)
+        put('rbd@gate@passing', len(d['gate_result']['models_passing']), 0)
+        for g, v in d['by_group'].items():
+            put(f'rbd@{g}@n', v['n'], 0)
+            put(f'rbd@{g}@amplitude_fired', v['guard']['amplitude'], 0)
+            for m in ('v2', 'v2_gain_q75', 'cnn', 'yasa'):
+                for k in ('kappa', 'rem_recall', 'macro_f1'):
+                    lo, hi = v[m][k][1], v[m][k][2]
+                    put(f'rbd@{g}_{m}@{k}', v[m][k][0])
+                    put(f'rbd@{g}_{m}@{k}_lo', lo)
+                    put(f'rbd@{g}_{m}@{k}_hi', hi)
+        for name, v in d['tests'].items():
+            put(f'rbd@{name.lower()}@change', v['difference'])
+            put(f'rbd@{name.lower()}@change_lo', v['lo'])
+            put(f'rbd@{name.lower()}@change_hi', v['hi'])
+    dup_file = ROOT / 'results/rbd_arm/duplicate_check.json'
+    if dup_file.exists():
+        d = json.loads(dup_file.read_text())
+        put('rbd@dup@agreement', d['hypnogram_agreement_share'])
+        put('rbd@dup@epochs', d['epochs_compared'], 0)
+        put('rbd@dup@differing', d['hypnogram_epochs_differing_rows'], 0)
+        put('rbd@dup@samples', d['samples'], 0)
+
+    rem_file = ROOT / 'results/rbd_arm/remaining_predictions.json'
+    if rem_file.exists():
+        for name, v in json.loads(rem_file.read_text())['tests'].items():
+            if name.startswith('C1_'):
+                put(f'rbd@{name.lower()}@change', v['cap_minus_dodh'])
+                put(f'rbd@{name.lower()}@change_lo', v['lo'])
+                put(f'rbd@{name.lower()}@change_hi', v['hi'])
+            if name == 'C4_amplitude':
+                put('rbd@c4@cap_share_pct', round(100 * v['cap_share']), 0)
+                put('rbd@c4@dodh_share_pct', round(100 * v['dodh_share']), 0)
+            if name == 'C5':
+                for m, c in v['changes'].items():
+                    put(f'rbd@c5_{m}@change', c['change'])
+
     gap_table = json.loads((ROOT / 'results/paper/benchmark.json').read_text())['table']
     for name, key in (('v2', 'v2'), ('cnn', 'cnn_context_sqrtbalanced')):
         put(f'gap@{name}@value',

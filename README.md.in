@@ -93,6 +93,16 @@ clone and is run by hand before a release. More detail in
   failed for both headband models (ratios {{sc@v2@ratio}} and {{sc@cnn@ratio}}, threshold 2) and
   held only for YASA ({{sc@yasa@ratio}}),
   whose errors behave like a human's.
+- **A pre-registered arm closed its own gate.** The last arm asked whether any of this survives in
+  people with REM sleep behaviour disorder (CAP Sleep Database). It was registered with a gate: no
+  statement about the disorder unless the models first stage the healthy sleepers at REM recall
+  {{rbd@gate@rem_recall}} and kappa {{rbd@gate@kappa}}. On the {{rbd@control@n}} controls v2
+  reaches kappa {{rbd@control_v2@kappa}} and the CNN {{rbd@control_cnn@kappa}}. The gate closed, so
+  the arm reports that the measurement does not transfer and makes no claim about the disorder.
+  YASA stages the same recordings at {{rbd@control_yasa@kappa}}, so the data is not the problem.
+  v2 scores {{rbd@c1_v2@change}} [{{rbd@c1_v2@change_lo}}, {{rbd@c1_v2@change_hi}}] *higher* here
+  than on DOD-H, against the arm's own first prediction: age and tidiness do not order these
+  datasets by difficulty. Detail in [`research_outputs/arm_c/`](research_outputs/arm_c/).
 - **How far the pieces go depends on the model.** Summing the four isolated factors gives
   {{add@v2@sum}} against v2's whole drop of {{add@v2@gap}}, which is {{add@v2@share_pct}}% of it, and
   {{add@cnn@sum}} against the CNN's {{add@cnn@gap}}, which is {{add@cnn@share_pct}}%. "The pieces do

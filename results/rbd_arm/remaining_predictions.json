@@ -1,0 +1,110 @@
+{
+ "seed": 20261211,
+ "resamples": 10000,
+ "computed_after_the_arm_ran": true,
+ "tests": {
+  "C1_v2": {
+   "cap_control_mean": 0.30355260314129917,
+   "dodh_mean": 0.11114896126670881,
+   "cap_minus_dodh": 0.19240364187459036,
+   "lo": 0.07833820567354216,
+   "hi": 0.3107944304816462,
+   "p_two_sided": 0.0008,
+   "verdict": "contradicted, CAP scores higher"
+  },
+  "C1_cnn": {
+   "cap_control_mean": 0.1084792176540515,
+   "dodh_mean": 0.29676640868923126,
+   "cap_minus_dodh": -0.18828719103517977,
+   "lo": -0.259785861005918,
+   "hi": -0.11231145742580705,
+   "p_two_sided": 0.0,
+   "verdict": "supported"
+  },
+  "C1_v2_gain_q75": {
+   "cap_control_mean": 0.34668474895517415,
+   "dodh_mean": 0.3178325112675283,
+   "cap_minus_dodh": 0.028852237687645832,
+   "lo": -0.0633014102009122,
+   "hi": 0.12419638665367871,
+   "p_two_sided": 0.5504,
+   "verdict": "inconclusive"
+  },
+  "C1_yasa": {
+   "cap_control_mean": 0.7036123214855321,
+   "dodh_mean": 0.6550339676511832,
+   "cap_minus_dodh": 0.04857835383434894,
+   "lo": -0.04194311199834228,
+   "hi": 0.14598798414730343,
+   "p_two_sided": 0.3008,
+   "verdict": "inconclusive"
+  },
+  "C2_v2_control": {
+   "rem_recall": 0.5497818968977549,
+   "lo": 0.32122556144435,
+   "hi": 0.7682760723693142,
+   "threshold": 0.4,
+   "verdict": "not supported"
+  },
+  "C2_cnn_control": {
+   "rem_recall": 0.11722633890530328,
+   "lo": 0.04961141935565112,
+   "hi": 0.2240063475421974,
+   "threshold": 0.4,
+   "verdict": "supported"
+  },
+  "C2_v2_rbd": {
+   "rem_recall": 0.33270534653623846,
+   "lo": 0.21089121482777604,
+   "hi": 0.45602750519763885,
+   "threshold": 0.4,
+   "verdict": "not supported"
+  },
+  "C2_cnn_rbd": {
+   "rem_recall": 0.08879860758585492,
+   "lo": 0.05916400418779072,
+   "hi": 0.12147827915633101,
+   "threshold": 0.4,
+   "verdict": "supported"
+  },
+  "C4_amplitude": {
+   "cap_fired": 27,
+   "cap_records": 30,
+   "cap_share": 0.9,
+   "dodh_share": 0.96,
+   "per_group": {
+    "control": {
+     "fired": 8,
+     "n": 9
+    },
+    "rbd": {
+     "fired": 19,
+     "n": 21
+    }
+   },
+   "verdict_over_half": "supported",
+   "verdict_more_than_dodh": "not supported"
+  },
+  "C5": {
+   "changes": {
+    "v2": {
+     "dodh": 0.11114896126670881,
+     "cap_control": 0.30355260314129917,
+     "change": 0.19240364187459036
+    },
+    "cnn": {
+     "dodh": 0.29676640868923126,
+     "cap_control": 0.1084792176540515,
+     "change": -0.18828719103517977
+    },
+    "yasa": {
+     "dodh": 0.6550339676511832,
+     "cap_control": 0.7036123214855321,
+     "change": 0.04857835383434894
+    }
+   },
+   "verdict": "not supported",
+   "note": "A negative drop is a gain. The prediction assumes every model loses ground from DOD-H to CAP; read the changes before the verdict."
+  }
+ }
+}

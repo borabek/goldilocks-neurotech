@@ -94,6 +94,16 @@ clone and is run by hand before a release. More detail in
   failed for both headband models (ratios 1.3 and 1.7, threshold 2) and
   held only for YASA (3.2),
   whose errors behave like a human's.
+- **A pre-registered arm closed its own gate.** The last arm asked whether any of this survives in
+  people with REM sleep behaviour disorder (CAP Sleep Database). It was registered with a gate: no
+  statement about the disorder unless the models first stage the healthy sleepers at REM recall
+  0.60 and kappa 0.50. On the 9 controls v2
+  reaches kappa 0.304 and the CNN 0.108. The gate closed, so
+  the arm reports that the measurement does not transfer and makes no claim about the disorder.
+  YASA stages the same recordings at 0.704, so the data is not the problem.
+  v2 scores 0.192 [0.078, 0.311] *higher* here
+  than on DOD-H, against the arm's own first prediction: age and tidiness do not order these
+  datasets by difficulty. Detail in [`research_outputs/arm_c/`](research_outputs/arm_c/).
 - **How far the pieces go depends on the model.** Summing the four isolated factors gives
   0.100 against v2's whole drop of 0.550, which is 18% of it, and
   0.323 against the CNN's 0.437, which is 74%. "The pieces do

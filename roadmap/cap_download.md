@@ -1,5 +1,13 @@
 # Getting the CAP Sleep Database onto the analysis machine
 
+> **Done, 20 December 2026.** The arm has run; see `research_outputs/arm_c/`. The notes below are
+> kept because they are what the download actually needed, and because the same routes apply to
+> anyone reproducing it. One addition from doing it: PhysioNet redirects every file to
+> `physionet-open.s3.amazonaws.com`, so a network allowlist needs both hosts, not just
+> `physionet.org`. The 38 recordings are about 13.6 GB of EDF; `scripts/fetch_cap.py fetch`
+> downloads them all before compacting, so on a machine with less than ~15 GB free, fetch and
+> compact one record at a time and delete each raw file as you go.
+
 Arm C is pre-registered and its code is written and tested. The only thing missing is the data. On
 a machine whose network reaches PhysioNet the arm runs on its own; where outbound requests to
 physionet.org are blocked, the files have to be brought in by hand.

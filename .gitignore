@@ -16,6 +16,10 @@ data/boas/sub-*/
 data/eeg_digital/
 data/external_*/**/*.h5
 data/external_*/**/manifest_[0-9].json
+data/external_cap/compact/*.npz
+data/external_cap/excluded/*.npz
+data/external_cap/raw/
+data/external_cap/raw_stream/
 data/external_dodh/compact/*.npz
 data/external_dodh/compact/_tmp/
 data/external_dodh/compact_common/*.npz

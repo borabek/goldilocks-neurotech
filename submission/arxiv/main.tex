@@ -533,6 +533,42 @@ None of this is advice about electrode placement. F3-O1 and F4-O2 run from the f
 of the head and no forehead headband can record them. The arm measures what part of the external gap
 is made of the derivation, not what a device should do.
 
+\subsection{A disorder of REM sleep, and a gate that closed}
+\label{sec:rbd}
+
+The last pre-registered arm asked whether any of this survives in a population defined by a
+disorder of REM sleep. The CAP Sleep Database (PhysioNet) holds polysomnograms of people with REM
+sleep behaviour disorder and of healthy sleepers, scored to Rechtschaffen and Kales rules at one
+Italian centre, some of them decades old. Against BOAS it changes the recorder, the population, the
+scorers, the scoring rules, the derivation, the era and the country at once, so no number from it
+is a decomposition term.
+
+Because REM is the stage these models lose first, the arm was registered with a gate: no statement
+about the disorder unless the measurement first holds in the healthy sleepers, defined before the
+data as mean per-person REM recall at or above \val{rbd}{gate}{rem_recall} and kappa at or above
+\val{rbd}{gate}{kappa} for at least one frozen headband model. \textbf{The gate closed.} On the
+\val{rbd}{control}{n} healthy sleepers v2 reaches kappa \val{rbd}{control_v2}{kappa}
+[\val{rbd}{control_v2}{kappa_lo}, \val{rbd}{control_v2}{kappa_hi}] and REM recall
+\val{rbd}{control_v2}{rem_recall} [\val{rbd}{control_v2}{rem_recall_lo},
+\val{rbd}{control_v2}{rem_recall_hi}]; the CNN reaches \val{rbd}{control_cnn}{kappa}
+[\val{rbd}{control_cnn}{kappa_lo}, \val{rbd}{control_cnn}{kappa_hi}].
+\val{rbd}{gate}{passing} models cleared it. The arm therefore reports that the measurement does not
+transfer to these recordings, and makes no claim about the disorder. The RBD-against-control
+difference was still computed, as registered, and is reported in the appendix as uninterpretable:
+no record in the database carries an age, so it could not have been read as a disorder effect even
+had the gate opened.
+
+Two things in it are worth keeping. The first is that YASA stages these recordings perfectly well,
+at kappa \val{rbd}{control_yasa}{kappa} [\val{rbd}{control_yasa}{kappa_lo},
+\val{rbd}{control_yasa}{kappa_hi}] on the same controls, so the failure belongs to the headband
+models and not to the data. The second contradicts the arm's own first prediction. v2 was expected
+to score worse here than on DOD-H, and it scores \textbf{better}, by
+\val{rbd}{c1_v2}{change} [\val{rbd}{c1_v2}{change_lo}, \val{rbd}{c1_v2}{change_hi}]: a single-scorer
+Italian recording from the 1980s or 1990s, read under rules that AASM replaced, is easier for the
+feature model than a modern five-scorer research dataset. Only the CNN fell as predicted
+(\val{rbd}{c1_cnn}{change} [\val{rbd}{c1_cnn}{change_lo}, \val{rbd}{c1_cnn}{change_hi}]). Whatever
+orders these datasets by difficulty, it is not how old or how tidy they are.
+
 \section{Discussion}
 
 The practical lesson is about selection. If a model is going to a new device, choose it on validation
@@ -676,6 +712,38 @@ DOD-H drop, 0.275 for v2 and 0.216 for the CNN --- \textbf{contradicted}; (3) YA
 applying the q75 gain correction to the PSG input changed v2 by $\val{psg}{gaincal}{change}$
 [$\val{psg}{gaincal}{change_lo}$, \val{psg}{gaincal}{change_hi}], so it neither helped nor clearly
 hurt where the mismatch was mild, which matches the HMC reading.
+
+Arm C (Section~\ref{sec:rbd}) was pre-registered on 11 December 2026, before any CAP file was
+downloaded, with a gate and six predictions. The gate closed, so every verdict below is reported
+and none is read as a statement about the disorder. \textbf{C1}, both headband models score worse
+on CAP than on DOD-H: \textbf{contradicted for v2}, which scores \val{rbd}{c1_v2}{change}
+[\val{rbd}{c1_v2}{change_lo}, \val{rbd}{c1_v2}{change_hi}] higher, \textbf{supported for the CNN}
+(\val{rbd}{c1_cnn}{change} [\val{rbd}{c1_cnn}{change_lo}, \val{rbd}{c1_cnn}{change_hi}]).
+\textbf{C2}, REM recall below 0.40 for both models in both groups: \textbf{supported for the CNN}
+in both, \textbf{not supported for v2}, whose interval crosses the threshold in the controls
+(\val{rbd}{control_v2}{rem_recall} [\val{rbd}{control_v2}{rem_recall_lo},
+\val{rbd}{control_v2}{rem_recall_hi}]) and in the RBD group. \textbf{C3}, staging is worse in the
+RBD group: computed as registered and \textbf{uninterpretable}, both because the gate closed and
+because no record carries an age; for the record, v2 differs by \val{rbd}{c3_v2}{change}
+[\val{rbd}{c3_v2}{change_lo}, \val{rbd}{c3_v2}{change_hi}] and YASA by \val{rbd}{c3_yasa}{change}
+[\val{rbd}{c3_yasa}{change_lo}, \val{rbd}{c3_yasa}{change_hi}]. \textbf{C4}, the amplitude rule
+fires more on CAP than on DOD-H: \textbf{split}, it fires on \val{rbd}{c4}{cap_share_pct}\% of CAP
+records, which clears the stated majority, but on \val{rbd}{c4}{dodh_share_pct}\% of DOD-H's, so it
+does not fire more often. \textbf{C5}, YASA loses less ground than both headband models:
+\textbf{not supported}, because only the CNN loses ground at all (YASA
+\val{rbd}{c5_yasa}{change}, v2 \val{rbd}{c5_v2}{change}, CNN \val{rbd}{c5_cnn}{change}).
+\textbf{C6} is descriptive and is in the result files.
+
+Two departures are recorded with the arm. \texttt{rbd10} and \texttt{rbd11} are the same recording
+published under two names --- byte-identical signals, annotations agreeing on
+\val{rbd}{dup}{agreement} of \val{rbd}{dup}{epochs} epochs --- so \texttt{rbd11} was dropped
+before scoring and the arm runs on 21 RBD records. Seven of the
+sixteen healthy sleepers carry no frontal bipolar derivation and are excluded by the rule set
+before the data was opened, which leaves \val{rbd}{control}{n} controls, so the gate rests on nine
+people. Separately, the committed \texttt{report()} evaluated the gate and C3 but not C1, C2, C4
+and C5; those were computed afterwards from the arm's own saved per-record output by
+\texttt{analysis/rbd\_arm\_remaining.py}, with the same bootstrap and seed and no threshold chosen
+after the fact.
 
 \subsection{Checks added after the pre-registered result}
 These were logged as addenda before they were run. Holm correction across the six wake tests of the

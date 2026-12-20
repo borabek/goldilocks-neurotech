@@ -211,7 +211,7 @@ These cannot be brought forward by finding better public data; they need partici
 | Derivation axis | **Done and registered**, a factor of ordinary size, not the largest | DOD-H and DOD-O, open | — |
 | Human ceiling, both cohorts | **Done**, descriptive; the ceiling's fall does not explain the models' | Scorer files, open | — |
 | Autism (Simons Sleep Project) | Application stage | Controlled, SFARI Base | A supervisor to be PI |
-| Parkinson / RBD (CAP) | **Pre-registered**, code written and tested | Open | Network access to physionet.org |
+| Parkinson / RBD (CAP) | **Run 20 Dec 2026. Gate closed**, no claim made about the disorder | Closed | - |
 | ADHD retrospective (NCH) | Ready to apply | NSRR agreement | Submitting the DAUA |
 | Alzheimer (BDSP, HAASSA) | Reading stage | Credentialed | Access, and a sharper question |
 | Day model | Written, unsubmitted | Collected by the study | A supervisor |

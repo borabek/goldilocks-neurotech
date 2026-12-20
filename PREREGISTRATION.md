@@ -564,6 +564,31 @@ between records, so the derivation used for each record is logged and the arm is
 subset that carries a frontal bipolar derivation, with the excluded records counted. Single scorer
 per record, so no human ceiling is available here and the Arm B reading does not transfer.
 
+### Arm C inventory, 20 December 2026, logged before any CAP signal was scored
+
+The dataset was downloaded and compacted today. What it holds differs from the plan above in three
+ways, all recorded here before a single epoch was scored:
+
+- **31 of the 38 records carry a frontal bipolar derivation; 7 do not and are excluded**, as the
+  limits above provide for. The exclusions are not spread evenly: all 7 are healthy sleepers
+  (`n6`, `n7`, `n9`, `n12`, `n13`, `n14`, `n15`), which record referential montages (C3-A2, F3-A2
+  and the like) rather than bipolar pairs. The arm therefore runs on **22 RBD records and 9
+  controls**, and the gate — which is read on the controls — rests on 9 people, not 16. This
+  weakens the gate rather than the comparison, and no threshold is changed to accommodate it.
+- **`rbd10` and `rbd11` are the same recording.** Their signals are byte-identical over all
+  6,435,000 samples; only the annotation files differ, agreeing on 0.983 of 858 epochs. They are
+  published under two names in the database's own RECORDS file. Counting them as two people would
+  inflate the RBD group and narrow every bootstrap interval that uses it. **`rbd11` is dropped**
+  and the arm runs on 21 RBD records. The choice between the two is arbitrary and was made by name
+  order, before any scoring; `rbd10` is the copy kept.
+- **No record carries an age or a sex.** The annotation headers hold neither, so the age note above
+  applies in its stated form: C3 cannot be read as an RBD effect, and is reported as descriptive
+  only, with the absence of demographics stated rather than worked around.
+
+Three control records were recorded below 512 Hz (`n16` at 100 Hz, `n4` and `n8` at 200 Hz) and are
+upsampled to 250 Hz by the same path as every other record. Nothing above 50 Hz survives in `n16`;
+the models read 16-30 Hz, so the band they use is intact, and the record is kept.
+
 ## Arm D — the derivation axis, confirmatory, 11 December 2026
 
 Registered before any signal is scored on these channels. The DOD-H and DOD-O signals were deleted
