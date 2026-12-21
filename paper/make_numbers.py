@@ -99,6 +99,27 @@ def main():
     for k, v in rx['five_seeds']['ranges'].items():
         put(f'seeds@{k}@min', v['min'], 3 if k == 'boas_kappa' else 2)
         put(f'seeds@{k}@max', v['max'], 3 if k == 'boas_kappa' else 2)
+    ss = load('results/paper/seed_spread.json')
+    for grp, key in (('seeds5', 'registered_five'), ('seeds20', 'all_twenty')):
+        for k, v in ss[key].items():
+            dp = 3 if k == 'boas_kappa' else 2
+            for f in ('min', 'max', 'range', 'mean', 'sd'):
+                put(f'{grp}@{k}@{f}', v[f], dp if f != 'sd' else 3)
+            put(f'{grp}@{k}@n', v['n'], 0)
+    sr = ss['rule']['same_rule_over_twenty']
+    put('seeds20@rule@boas_range_ratio', sr['boas_range_ratio'], 0)
+    sl = ss['seed_level_ranking']
+    put('seeds20@rank@tau', sl['kendall_tau'], 2)
+    put('seeds20@rank@tau_lo', sl['tau_ci95'][0], 2)
+    put('seeds20@rank@tau_hi', sl['tau_ci95'][1], 2)
+    put('seeds20@rank@p', sl['kendall_p'], 2)
+    for w in ('highest_boas', 'lowest_boas'):
+        b = sl['best_and_worst'][w]
+        put(f'seeds20@{w}@seed', b['seed'], 0)
+        put(f'seeds20@{w}@boas_kappa', b['boas_kappa'], 3)
+        put(f'seeds20@{w}@wake', b['sleep_edf_wake_recall'], 2)
+    for k in ('boas_kappa', 'sleep_edf_wake_recall'):
+        put(f'seeds20@{k}@cv', sl['relative_spread'][k]['cv_pct'], 0)
     bb = load('results/paper/bitbrain_attempt.json')
     put('bb@w@v2', bb['chosen_w_v2'], 1)
     for mask in ['all_scored', 'vendor_covered']:

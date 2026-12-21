@@ -1,0 +1,211 @@
+{
+ "what": "Spread of the plain CNN over training seeds, data and recipe fixed. The five registered seeds are the published set; fifteen more were trained on 2026-12-20 under the identical recipe to measure the spread rather than to find one. Every seed trained is reported.",
+ "per_seed": {
+  "cnn_seed20261108": {
+   "seed": 20261108,
+   "boas_kappa": 0.7192560671201226,
+   "sleep_edf_wake_recall": 0.1297286234570373,
+   "set": "registered"
+  },
+  "cnn_seed20261109": {
+   "seed": 20261109,
+   "boas_kappa": 0.7217294330577955,
+   "sleep_edf_wake_recall": 0.30372730948880466,
+   "set": "registered"
+  },
+  "cnn_seed20261110": {
+   "seed": 20261110,
+   "boas_kappa": 0.7239874884790481,
+   "sleep_edf_wake_recall": 0.3146938186349357,
+   "set": "registered"
+  },
+  "cnn_seed20261111": {
+   "seed": 20261111,
+   "boas_kappa": 0.7272593685349532,
+   "sleep_edf_wake_recall": 0.3002642933942823,
+   "set": "registered"
+  },
+  "cnn_seed20261112": {
+   "seed": 20261112,
+   "boas_kappa": 0.7232941805047447,
+   "sleep_edf_wake_recall": 0.37108070245755,
+   "set": "registered"
+  },
+  "cnn_seed20261201": {
+   "seed": 20261201,
+   "boas_kappa": 0.7353387386113592,
+   "sleep_edf_wake_recall": 0.24422999644982765,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261202": {
+   "seed": 20261202,
+   "boas_kappa": 0.7224080404968614,
+   "sleep_edf_wake_recall": 0.2737400871730204,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261203": {
+   "seed": 20261203,
+   "boas_kappa": 0.701872927087028,
+   "sleep_edf_wake_recall": 0.25572052387561706,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261204": {
+   "seed": 20261204,
+   "boas_kappa": 0.6965501362510865,
+   "sleep_edf_wake_recall": 0.31057751519051563,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261205": {
+   "seed": 20261205,
+   "boas_kappa": 0.7204788038258629,
+   "sleep_edf_wake_recall": 0.29452200129447104,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261206": {
+   "seed": 20261206,
+   "boas_kappa": 0.6689104052681285,
+   "sleep_edf_wake_recall": 0.45718621396623815,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261207": {
+   "seed": 20261207,
+   "boas_kappa": 0.7400012633707422,
+   "sleep_edf_wake_recall": 0.264503615440734,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261208": {
+   "seed": 20261208,
+   "boas_kappa": 0.7312977060982956,
+   "sleep_edf_wake_recall": 0.08891341393940158,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261209": {
+   "seed": 20261209,
+   "boas_kappa": 0.7217200778573467,
+   "sleep_edf_wake_recall": 0.2208407647788333,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261210": {
+   "seed": 20261210,
+   "boas_kappa": 0.7230082477599654,
+   "sleep_edf_wake_recall": 0.2892703524344816,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261211": {
+   "seed": 20261211,
+   "boas_kappa": 0.7168066862547827,
+   "sleep_edf_wake_recall": 0.31191673682899024,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261212": {
+   "seed": 20261212,
+   "boas_kappa": 0.6970251362333008,
+   "sleep_edf_wake_recall": 0.07266668623575126,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261213": {
+   "seed": 20261213,
+   "boas_kappa": 0.728232993953207,
+   "sleep_edf_wake_recall": 0.42146417154715765,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261214": {
+   "seed": 20261214,
+   "boas_kappa": 0.7080739831277862,
+   "sleep_edf_wake_recall": 0.22153027978412765,
+   "set": "added 2026-12-20"
+  },
+  "cnn_seed20261215": {
+   "seed": 20261215,
+   "boas_kappa": 0.7110621357625894,
+   "sleep_edf_wake_recall": 0.42328645832101275,
+   "set": "added 2026-12-20"
+  }
+ },
+ "registered_five": {
+  "boas_kappa": {
+   "n": 5,
+   "min": 0.7192560671201226,
+   "max": 0.7272593685349532,
+   "range": 0.008003301414830633,
+   "mean": 0.7231053075393328,
+   "sd": 0.002948720966649044
+  },
+  "sleep_edf_wake_recall": {
+   "n": 5,
+   "min": 0.1297286234570373,
+   "max": 0.37108070245755,
+   "range": 0.24135207900051267,
+   "mean": 0.28389894948652195,
+   "sd": 0.09079986204092805
+  }
+ },
+ "all_twenty": {
+  "boas_kappa": {
+   "n": 20,
+   "min": 0.6689104052681285,
+   "max": 0.7400012633707422,
+   "range": 0.07109085810261373,
+   "mean": 0.7169156909827502,
+   "sd": 0.016206414689666777
+  },
+  "sleep_edf_wake_recall": {
+   "n": 20,
+   "min": 0.07266668623575126,
+   "max": 0.45718621396623815,
+   "range": 0.3845195277304869,
+   "mean": 0.2784931782346395,
+   "sd": 0.10150593570314045
+  }
+ },
+ "rule": {
+  "registered_text": "28 November 2026 addendum: \"The paper's statement that the seed alone moves external wake recall stands if the five-seed range of Sleep-EDF wake recall is at least 0.10 while the BOAS kappa range stays below 0.02; otherwise the statement is weakened in the text to match.\"",
+  "scored_over": "the five registered seeds, as the rule is written",
+  "sleep_edf_wake_recall_range": 0.24135207900051267,
+  "boas_kappa_range": 0.008003301414830633,
+  "holds": true,
+  "same_rule_over_twenty": {
+   "note": "Not what was registered. Recorded because it is the honest reading of the wider sample: the headband half of the threshold would not have been met.",
+   "sleep_edf_wake_recall_range": 0.3845195277304869,
+   "boas_kappa_range": 0.07109085810261373,
+   "holds": false,
+   "boas_range_ratio": 8.882691581611283
+  }
+ },
+ "seed_level_ranking": {
+  "question": "Across twenty seeds of one recipe, with the data and the recipe fixed, does the headband score predict the external one? This is the paper's ranking test inside a single model family, where nothing differs but the seed.",
+  "n_seeds": 20,
+  "kendall_tau": -0.042105263157894736,
+  "kendall_p": 0.8226828854421667,
+  "tau_ci95": [
+   -0.4130622188905548,
+   0.35911602209944754
+  ],
+  "spearman_rho": -0.0781954887218045,
+  "spearman_p": 0.7431490742332264,
+  "relative_spread": {
+   "boas_kappa": {
+    "mean": 0.7169156909827502,
+    "sd": 0.016206414689666777,
+    "cv_pct": 2.2605746942783433
+   },
+   "sleep_edf_wake_recall": {
+    "mean": 0.2784931782346395,
+    "sd": 0.10150593570314045,
+    "cv_pct": 36.44826646978707
+   }
+  },
+  "best_and_worst": {
+   "highest_boas": {
+    "seed": 20261207,
+    "boas_kappa": 0.7400012633707422,
+    "sleep_edf_wake_recall": 0.264503615440734
+   },
+   "lowest_boas": {
+    "seed": 20261206,
+    "boas_kappa": 0.6689104052681285,
+    "sleep_edf_wake_recall": 0.45718621396623815
+   }
+  }
+ }
+}

@@ -711,3 +711,28 @@ the difference. It is reported with this note attached rather than silently.
 **Not fixed here.** The clean repair is to re-run the earlier arms on the pinned source and
 republish whatever changes. That re-runs numbers already in the paper, so it is not done inside an
 arm that was registered for something else. It is recorded as the open item it is.
+
+## Addendum, 20 December 2026: fifteen more seeds, and what they did to the threshold
+
+Written after the fifteen were trained and scored. Exploratory, and recorded here because the
+result bears on a rule that was registered.
+
+The 28 November addendum fixed a rule over **five** seeds: the seed statement stands if the
+five-seed range of Sleep-EDF wake recall is at least 0.10 while the BOAS kappa range stays below
+0.02. Scored as written, over those five, it holds: 0.241 and 0.0080. That verdict stands.
+
+Fifteen further seeds (20261201-20261215, 10 passes, everything else as in the matched-length
+check) were trained on 20 December to measure the spread rather than test it. Over all twenty the
+same two numbers read 0.385 and 0.0711. The external half of the threshold is met more clearly;
+the headband half is not met at all, and would not have been had twenty seeds been registered
+instead of five. The five registered seeds fall in a band nine times narrower than the twenty.
+Nothing was selected: every seed trained is reported, and the fifteen were fixed as a block
+before the first was run.
+
+Two consequences, both written into the paper:
+
+1. The claim that these networks are *indistinguishable* on the headband does not survive twenty
+   seeds, and is withdrawn. BOAS kappa runs from 0.669 to 0.740.
+2. A new descriptive result, which no rule covers: across the twenty, BOAS kappa does not predict
+   Sleep-EDF wake recall (Kendall's tau -0.04, 95% bootstrap interval -0.41 to 0.36). The seed
+   with the lowest headband kappa has the highest external wake recall.

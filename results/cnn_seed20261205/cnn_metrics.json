@@ -1,0 +1,197 @@
+{
+  "method": "single-channel 1-D CNN on 64 Hz headband epochs, v2 sequence smoother and temperature",
+  "cohort": "historical_boas, 20 held-out people, confirmatory nights",
+  "scope": "Development comparison on people already inspected at v1; not new independent confirmation. BOAS forehead headband only; no external cohort, no ADHD claim.",
+  "frozen": {
+    "frozen_unix": 1797778086.2291598,
+    "weights_sha256": "8239f6372a39391ceb8c16d46bd60130ae05dc11ab360167373a42489b4fb2c6",
+    "selected_pass": 10,
+    "passes_run": 10,
+    "selection_candidates": [
+      {
+        "sequence_weight": 0.0,
+        "mean_person_kappa": 0.5631696628637063
+      },
+      {
+        "sequence_weight": 0.5,
+        "mean_person_kappa": 0.6585185742452938
+      },
+      {
+        "sequence_weight": 1.0,
+        "mean_person_kappa": 0.5387375378768476
+      }
+    ],
+    "selected_sequence_weight": 0.5,
+    "temperature": 1.4550981846312223,
+    "history": [
+      {
+        "pass": 1,
+        "train_loss": 0.9884875790855087,
+        "selection_mean_person_kappa_unsmoothed": 0.35704589031266537,
+        "seconds": 18.4
+      },
+      {
+        "pass": 2,
+        "train_loss": 0.8142813553017252,
+        "selection_mean_person_kappa_unsmoothed": 0.42303801550369674,
+        "seconds": 18.3
+      },
+      {
+        "pass": 3,
+        "train_loss": 0.7441386954566634,
+        "selection_mean_person_kappa_unsmoothed": 0.4668897004364731,
+        "seconds": 18.7
+      },
+      {
+        "pass": 4,
+        "train_loss": 0.6913890156031214,
+        "selection_mean_person_kappa_unsmoothed": 0.4970310045590563,
+        "seconds": 18.5
+      },
+      {
+        "pass": 5,
+        "train_loss": 0.6507525694942586,
+        "selection_mean_person_kappa_unsmoothed": 0.4885956331123298,
+        "seconds": 18.5
+      },
+      {
+        "pass": 6,
+        "train_loss": 0.6191771107200158,
+        "selection_mean_person_kappa_unsmoothed": 0.5409642631875113,
+        "seconds": 18.6
+      },
+      {
+        "pass": 7,
+        "train_loss": 0.593535093324525,
+        "selection_mean_person_kappa_unsmoothed": 0.5219921379659561,
+        "seconds": 18.6
+      },
+      {
+        "pass": 8,
+        "train_loss": 0.5717584160996265,
+        "selection_mean_person_kappa_unsmoothed": 0.5408107147050428,
+        "seconds": 18.5
+      },
+      {
+        "pass": 9,
+        "train_loss": 0.5542580805352477,
+        "selection_mean_person_kappa_unsmoothed": 0.5361634213995814,
+        "seconds": 18.5
+      },
+      {
+        "pass": 10,
+        "train_loss": 0.5373420524792593,
+        "selection_mean_person_kappa_unsmoothed": 0.5631696628637063,
+        "seconds": 19.1
+      }
+    ],
+    "seed": 20261205,
+    "learning_rate": 0.0003,
+    "batch": 128,
+    "architecture": [
+      [
+        1,
+        16,
+        15,
+        4
+      ],
+      [
+        16,
+        32,
+        9,
+        1
+      ],
+      [
+        32,
+        64,
+        9,
+        1
+      ],
+      [
+        64,
+        64,
+        5,
+        1
+      ]
+    ],
+    "pool_after": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+    },
+    "input_hz": 64,
+    "samples_per_epoch": 1920,
+    "clip": 20.0,
+    "test_labels_read_before_freeze": false,
+    "class_weighted_loss": false,
+    "selection_metric": "kappa",
+    "class_weight_scheme": null,
+    "person_normalised_sample_weights": false,
+    "class_weights": null,
+    "augmentation": null,
+    "input_filter": null,
+    "two_channel_input": false,
+    "training_class_counts": [
+      17954,
+      4036,
+      66408,
+      4698,
+      16340
+    ]
+  },
+  "identical_to_v2": [
+    "person split",
+    "channel sharing",
+    "sequence smoother and candidate weights",
+    "selection people",
+    "calibration people",
+    "evaluation mask",
+    "stage_metrics",
+    "total sleep time definition"
+  ],
+  "differences_from_v2": [
+    "raw 64 Hz signal input instead of spectral features",
+    "1-D CNN instead of gradient boosting",
+    "selection people also chose the number of training passes",
+    "no class weighting"
+  ],
+  "cnn_results": {
+    "people": 20,
+    "accuracy": 0.8307208087542879,
+    "kappa": 0.7204788038258629,
+    "macro_f1": 0.5716472084268779,
+    "tst_error_minutes": 9.825
+  },
+  "v2_results_for_the_same_people": {
+    "people": 20,
+    "accuracy": 0.8015156190699255,
+    "kappa": 0.6612737502932162,
+    "macro_f1": 0.5612071122498967,
+    "tst_error_minutes": 31.8,
+    "log_loss": 0.5454562281953728,
+    "global_covered": 0.6,
+    "global_width": 47.975,
+    "normalized_covered": 0.6,
+    "normalized_width": 48.503338553492625,
+    "signal_coverage_of_scored": 0.953040752286134,
+    "global_coverage_wilson95": [
+      0.3865815007622585,
+      0.7811934676271791
+    ],
+    "normalized_coverage_wilson95": [
+      0.3865815007622585,
+      0.7811934676271791
+    ]
+  },
+  "verdict": {
+    "cnn_kappa": 0.7204788038258629,
+    "v2_kappa": 0.6612737502932162,
+    "cnn_beats_v2_on_kappa": true,
+    "cnn_tst_error_minutes": 9.825,
+    "v2_tst_error_minutes": 31.8,
+    "cnn_beats_v2_on_sleep_time": true,
+    "per_person_kappa_wins_for_cnn": 13
+  },
+  "created_unix": 1797778091.316609,
+  "total_seconds": 200.5
+}
