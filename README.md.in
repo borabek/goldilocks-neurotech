@@ -56,10 +56,14 @@ clone and is run by hand before a release. More detail in
   pushes REM over into wake.
 - The CNNs lose wake on PSG recordings (0.87 wake recall on the headband, 0.13 on Sleep-EDF for the
   frozen model) and use 16-30 Hz power as a wake cue on every dataset.
-- Retraining without that cue looked like a fix on one seed and wasn't one. Five seeds of the same
-  plain CNN agree on the headband (kappa {{seeds@boas_kappa@min}} to {{seeds@boas_kappa@max}}) and
-  disagree off it: Sleep-EDF wake recall runs from {{seeds@sleep_edf_wake_recall@min}} to
-  {{seeds@sleep_edf_wake_recall@max}}. Single-seed comparisons of a few points between CNN variants mean little.
+- Retraining without that cue looked like a fix on one seed and wasn't one. Across
+  {{seeds20@boas_kappa@n}} seeds of one recipe, headband kappa runs {{seeds20@boas_kappa@min}} to
+  {{seeds20@boas_kappa@max}} and Sleep-EDF wake recall {{seeds20@sleep_edf_wake_recall@min}} to
+  {{seeds20@sleep_edf_wake_recall@max}} -- and the first does not predict the second (Kendall tau
+  {{seeds20@rank@tau}}, interval {{seeds20@rank@tau_lo}} to {{seeds20@rank@tau_hi}}). Single-seed
+  comparisons of a few points between CNN variants mean little. The first five seeds happened to fall
+  in a band {{seeds20@rule@boas_range_ratio}} times narrower than the twenty, which is why the earlier
+  write-up called these models indistinguishable on the headband; that word is withdrawn.
 - Changing only the recorder costs nothing. Scoring the same BOAS nights from the PSG recorded
   beside the headband -- same people, same labels, same epoch grid, different amplifier and
   electrodes -- moved v2 by {{psg@v2@change}} [{{psg@v2@change_lo}}, {{psg@v2@change_hi}}] and the CNN by

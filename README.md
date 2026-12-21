@@ -57,10 +57,14 @@ clone and is run by hand before a release. More detail in
   pushes REM over into wake.
 - The CNNs lose wake on PSG recordings (0.87 wake recall on the headband, 0.13 on Sleep-EDF for the
   frozen model) and use 16-30 Hz power as a wake cue on every dataset.
-- Retraining without that cue looked like a fix on one seed and wasn't one. Five seeds of the same
-  plain CNN agree on the headband (kappa 0.719 to 0.727) and
-  disagree off it: Sleep-EDF wake recall runs from 0.10 to
-  0.37. Single-seed comparisons of a few points between CNN variants mean little.
+- Retraining without that cue looked like a fix on one seed and wasn't one. Across
+  20 seeds of one recipe, headband kappa runs 0.669 to
+  0.740 and Sleep-EDF wake recall 0.07 to
+  0.46 -- and the first does not predict the second (Kendall tau
+  -0.04, interval -0.41 to 0.36). Single-seed
+  comparisons of a few points between CNN variants mean little. The first five seeds happened to fall
+  in a band 9 times narrower than the twenty, which is why the earlier
+  write-up called these models indistinguishable on the headband; that word is withdrawn.
 - Changing only the recorder costs nothing. Scoring the same BOAS nights from the PSG recorded
   beside the headband -- same people, same labels, same epoch grid, different amplifier and
   electrodes -- moved v2 by -0.010 [-0.081, 0.048] and the CNN by

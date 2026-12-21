@@ -20,39 +20,32 @@
 \maketitle
 
 \begin{abstract}
-Sleep stagers for wearable EEG are usually chosen by how well they do on held-out people wearing the
-same device. I asked whether that score predicts anything about a different device. Two kinds of
-model were trained on a two-channel forehead headband (BOAS), frozen, and tested on Sleep-EDF and,
-under an analysis plan committed before any label was opened, on DOD-H, 25 recordings from HMC,
-DOD-O and the CAP Sleep Database.
+Sleep stagers for wearable EEG are usually chosen by how they score on held-out people wearing the
+same device. I asked whether that predicts anything about a different device. Two model families
+were trained on a two-channel forehead headband (BOAS), frozen, and tested on Sleep-EDF and, under a plan
+committed before any label was opened, on DOD-H, HMC, DOD-O and the CAP Sleep Database.
 
-It does not. Across the eight frozen headband models Kendall's $\tau$ between headband kappa and
-external kappa was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and $\val{rank}{hmc}{tau}$,
-and retrained models and extra seeds did not change the picture. YASA, trained on clinical
-recordings, came last on the headband and beat every headband model on all three clinical-style
-datasets: what a model was trained on mattered more than how it ranked at home.
+It does not. Across eight frozen headband models, Kendall's $\tau$ between headband kappa and
+external kappa was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and \val{rank}{hmc}{tau}.
+YASA, trained on clinical recordings, came last on the headband and beat every headband model on all
+three clinical-style datasets: what a model was trained on mattered more than how it ranked at home.
 
-Four pre-registered tests then tried to say what the gap is made of, each changing one thing at a
-time. Changing only the recorder --- the same nights, the same people, the same expert labels,
-scored from the full PSG recorded beside the headband --- moved v2 by $\val{psg}{v2}{change}$
-[$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by \val{psg}{cnn}{change}
-[$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], and three of that test's four predictions
-were contradicted: the recorder is not what breaks these models. No isolated factor is worth more
-than about a tenth of a kappa against the half a kappa that meeting a new dataset costs, and summed
-the four account for \val{add}{v2}{share_pct}\% of the feature model's drop but
-\val{add}{cnn}{share_pct}\% of the CNN's, so even the failure to decompose is a claim about one
-model family. A noisy reference does not explain the remainder: on the epochs where all five DOD-H
-technologists agree, v2 is still wrong \val{sc}{v2}{easy} of the time. The last arm, on people with
-REM sleep behaviour disorder, was registered behind a gate requiring the models to stage healthy
-sleepers first; the gate closed, and the arm makes no claim about the disorder.
+Four pre-registered tests then asked what the gap is made of, each changing one thing.
+Changing only the recorder -- same nights, people and labels, scored from the PSG recorded
+beside the headband -- moved v2 by $\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by
+\val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], and three of that test's four predictions were
+contradicted: the recorder is not what breaks these models. No isolated factor is worth more than a tenth
+of a kappa against the half a kappa a new dataset costs; summed they account for \val{add}{v2}{share_pct}\% of the feature model's drop but \val{add}{cnn}{share_pct}\% of the CNN's.
+A noisy reference does not explain the rest: where all five DOD-H scorers agree, v2 is still wrong
+\val{sc}{v2}{easy} of the time. The last arm, on REM sleep behaviour disorder, was gated on
+staging healthy sleepers first; the gate closed and it makes no claim.
 
-The convolutional models lose wake on clinical recordings and lean on 16--30\,Hz power to recognise
-it, and a retraining meant to break that habit did not survive a replicate-seed check. That failure
-is the paper's main warning in miniature: with data and recipe fixed, the training seed alone moved
-Sleep-EDF wake recall between \val{seeds}{sleep_edf_wake_recall}{min} and
-\val{seeds}{sleep_edf_wake_recall}{max} while headband kappa stayed between
-\val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}. A single-run comparison between
-architectures measures the seed as much as it measures the architecture.
+The CNNs lose wake on clinical recordings and lean on 16--30\,Hz power to find it. Across \val{seeds20}{boas_kappa}{n} runs of one recipe the training seed alone moved Sleep-EDF
+wake recall between \val{seeds20}{sleep_edf_wake_recall}{min} and
+\val{seeds20}{sleep_edf_wake_recall}{max}, and a run's headband kappa did not predict it
+($\tau = \val{seeds20}{rank}{tau}$, interval $\val{seeds20}{rank}{tau_lo}$ to
+\val{seeds20}{rank}{tau_hi}). A single-run comparison between architectures measures the seed as much
+as the architecture.
 \end{abstract}
 
 \section{Introduction}
@@ -75,12 +68,16 @@ polysomnography (PSG), which differ in electrodes, placement, amplitude and how 
 something you have to measure. I measured it, and wrote down the analysis before looking at the two
 datasets that decide it.
 
-The paper makes three contributions. The first is a ranking test: models trained on the same headband
-data, scored on held-out headband people and on three external datasets. The second is a
-pre-registered external test, on two datasets opened only after the hypotheses, thresholds, models
-and scoring code had been committed and hashed (tag \texttt{prereg-v1}). The third is a study of why
-the convolutional models fail on wake, which ended with a replicate-seed check that undid a result
-I had been pleased with. Every number in the paper is written into the text by a script that reads
+The paper makes four contributions. The first is a ranking test: models trained on the same
+headband data, scored on held-out headband people and on three external datasets. The second is a
+set of pre-registered tests, each on data opened only after its hypotheses, thresholds, models and
+scoring code had been committed and hashed: the external test itself (tag \texttt{prereg-v1}), the
+recorder held against everything else, the population and the derivation, and a last arm on people
+with REM sleep behaviour disorder that was registered behind a gate it did not pass. The third
+takes the gap apart: four factors isolated one at a time, read against the ceiling five human
+scorers set on the same recordings, and an arithmetic of how far those factors go, which turns out
+to depend on which model you ask. The fourth is a study of why the convolutional models fail on
+wake, which ended with a replicate-seed check that undid a result I had been pleased with. Every number in the paper is written into the text by a script that reads
 the result files, and a second script checks the text against them. That second script is weaker
 than it sounds and says so in its own output: with tens of thousands of saved values to match
 against, almost any three-decimal figure matches something, so it catches a number typed wrong far
@@ -167,6 +164,7 @@ every change to the plan is logged, with its date, in the deviations section of 
 \section{Results}
 
 \subsection{In-domain ranking does not predict external ranking}
+\label{sec:ranking}
 
 Figure~\ref{fig:ranking} and Table~\ref{tab:bench} give the main result. On BOAS the CNN variants come
 first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa}, ahead of v2
@@ -201,7 +199,8 @@ scorers, each compared with the consensus of the other four (\val{hc}{dodh}{low}
 \val{hc}{dodh}{n} nights); YASA is compared with the consensus of all five, so the two are close but
 not identical references.
 
-The same ceiling in the patient cohort is lower: \val{hc}{dodo}{low} to \val{hc}{dodo}{high} per
+The same ceiling in the patient cohort reads lower, on intervals that overlap the healthy
+cohort's: \val{hc}{dodo}{low} to \val{hc}{dodo}{high} per
 scorer, mean \val{hc}{dodo}{mean} [\val{hc}{dodo}{lo}, \val{hc}{dodo}{hi}] over \val{hc}{dodo}{n}
 nights. The intervals overlap, so this is not a claim that apnoea makes scoring harder for people;
 it is the comparator the patient cohort's model scores should be read against, and without it the
@@ -297,8 +296,11 @@ not transfer to a new dataset --- but the reason is not the hardware.
 \subsection{Taking the rest of the gap apart}
 \label{sec:decomp}
 
-If the recorder is not the cause, the obvious next question is what is, and two more factors can be
-isolated in public data. Both tests were pre-registered before their data was opened.
+If the recorder is not the cause, the obvious next question is what is, and three more things can
+be isolated in public data: the population, the derivation and the reference itself. The population
+test was pre-registered before its data was opened, and so was the derivation comparison of
+Section~\ref{sec:derivation}; the narrower derivation contrast below, forced by a montage mismatch,
+was not, and is marked exploratory where it appears.
 
 \textbf{The population.} DOD-O is DOD-H's sibling: \val{pop}{all}{patients} patients with
 obstructive sleep apnoea, recorded by the same group on the same device and scored by five
@@ -382,7 +384,7 @@ between DOD-H and DOD-O forced a channel change.}
 \label{fig:decomp}
 \end{figure}
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{What each factor costs, with everything else held fixed. Change in mean per-person kappa;
 positive means the first condition scores higher. The two derivation rows answer the same question
 differently: the first is the exploratory FP-against-F3 contrast, the second the widest gap among
@@ -390,6 +392,7 @@ the five derivations Arm D registered and compared, which is the figure to trust
 the headband result against DOD-H as published, on the FP derivations, and so is not on the same
 footing as the rows above it.}
 \label{tab:decomp}
+\centering
 \small
 \begin{tabular}{@{}lrrl@{}}
 \toprule
@@ -404,7 +407,7 @@ Population & \val{pop}{v2}{change} & \val{pop}{cnn}{change} & DOD-H vs DOD-O \\
 All at once & \val{gap}{v2}{value} & \val{gap}{cnn}{value} & headband to DOD-H \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Why the CNNs lose wake}
 
@@ -440,11 +443,35 @@ matched-seed comparisons for the dropout model were at or below zero, and pooled
 little on Sleep-EDF and DOD-H and hurt on HMC. Any single-seed CNN comparison in this work, the H2
 verdict on HMC included, has to be read against that spread.
 
+Five seeds turned out to be too few to say how wide that spread is. In December I trained fifteen
+more plain CNNs (\val{seeds20}{boas_kappa}{n} in all), fixed as a block before the first was run and
+reported here without selection, to measure the spread rather than test it. The pre-registered rule
+was written over five seeds and, scored as written, it holds. Over twenty it would not: headband
+kappa runs from \val{seeds20}{boas_kappa}{min} to \val{seeds20}{boas_kappa}{max}, a band
+\val{seeds20}{rule}{boas_range_ratio} times wider than the five, and well outside the 0.02 the rule
+allowed. So I withdraw the word \emph{indistinguishable}: these networks differ on the headband too.
+What survives, and in a stronger form, is the asymmetry. Relative to its own level the headband
+score moves by \val{seeds20}{boas_kappa}{cv}\% across seeds and Sleep-EDF wake recall by
+\val{seeds20}{sleep_edf_wake_recall}{cv}\%, from
+\val{seeds20}{sleep_edf_wake_recall}{min} to \val{seeds20}{sleep_edf_wake_recall}{max}.
+
+These twenty also give the ranking test of Section~\ref{sec:ranking} in its cleanest form, with the
+architecture, the data, the split and the training length all fixed and nothing differing but the
+seed. Across them, headband kappa does not predict Sleep-EDF wake recall: Kendall's tau is
+$\val{seeds20}{rank}{tau}$ (95\% bootstrap interval $\val{seeds20}{rank}{tau_lo}$ to
+\val{seeds20}{rank}{tau_hi}, $p = \val{seeds20}{rank}{p}$). The seed with the highest headband kappa
+(\val{seeds20}{highest_boas}{boas_kappa}) reaches \val{seeds20}{highest_boas}{wake} wake recall on
+Sleep-EDF; the seed with the lowest (\val{seeds20}{lowest_boas}{boas_kappa}) reaches
+\val{seeds20}{lowest_boas}{wake}, the highest of the twenty. Picking the best headband model from a
+set of otherwise identical runs is, on this evidence, no better than picking one at random for how
+it will read wake elsewhere. This was not pre-registered and is descriptive.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_mechanism.pdf}
 \caption{(a) Wake recall of three CNN recipes, one dot per training seed (five for the plain CNN, three
-for the others); bars are means. The spread across seeds is as wide as the gap between recipes.
+for the others); bars are means. These are the matched seeds of the robustness check; the wider
+twenty-seed spread of the plain CNN is given in the text, not here. The spread across seeds is as wide as the gap between recipes.
 (b) Change in the frozen CNN's wake probability on reference-wake epochs when one band is removed at
 test time (symmetric log scale).}
 \label{fig:mech}
@@ -633,9 +660,13 @@ the outside. What is left --- the scoring rules, the recording setup, and the in
 all of them --- needs recordings made for the purpose: the same nights scored by two laboratories'
 scorers, and one device carried across settings that differ in one way at a time.
 
-The seed result is the one I would most like someone else to check. Five networks that are
-indistinguishable on the headband differ by more than a factor of three in how much wake they find on
-Sleep-EDF.
+The seed result is the one I pushed hardest on myself, and it moved. Five seeds suggested networks
+that were alike on the headband and wildly unlike off it; twenty showed they differ on the headband
+too, by \val{seeds20}{rule}{boas_range_ratio} times the band the five spanned. What held was the
+asymmetry: across \val{seeds20}{boas_kappa}{n} runs of one recipe, headband kappa varies by
+\val{seeds20}{boas_kappa}{cv}\% of its level and Sleep-EDF wake recall by
+\val{seeds20}{sleep_edf_wake_recall}{cv}\%, and the first does not predict the second
+(tau $\val{seeds20}{rank}{tau}$, interval $\val{seeds20}{rank}{tau_lo}$ to \val{seeds20}{rank}{tau_hi}).
 That is underspecification in the sense of D'Amour et al.\ \cite{damour2022}, and it means that a
 single-seed comparison of two architectures or augmentations under device shift can say very little,
 however carefully its in-domain score was measured.

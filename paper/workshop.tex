@@ -187,7 +187,11 @@ Across five seeds the plain CNN's headband kappa stayed between \val{seeds}{boas
 \val{seeds}{boas_kappa}{max}, while its wake recall ranged from \val{seeds}{sleep_edf_wake_recall}{min}
 to \val{seeds}{sleep_edf_wake_recall}{max} on Sleep-EDF, \val{seeds}{dodh_wake_recall}{min} to
 \val{seeds}{dodh_wake_recall}{max} on DOD-H and \val{seeds}{hmc_wake_recall}{min} to
-\val{seeds}{hmc_wake_recall}{max} on HMC. Four of nine matched-seed comparisons for the dropout model
+\val{seeds}{hmc_wake_recall}{max} on HMC. Fifteen further seeds, trained later as a block and reported
+without selection, widen the headband range to \val{seeds20}{boas_kappa}{min}--\val{seeds20}{boas_kappa}{max}
+and the Sleep-EDF range to \val{seeds20}{sleep_edf_wake_recall}{min}--\val{seeds20}{sleep_edf_wake_recall}{max};
+across those twenty the headband score does not predict the external one (tau $\val{seeds20}{rank}{tau}$).
+Four of nine matched-seed comparisons for the dropout model
 were at or below zero. This is underspecification \cite{damour2022} in a small, concrete form.
 
 \begin{figure}[t]

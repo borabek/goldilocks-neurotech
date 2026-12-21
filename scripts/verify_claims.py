@@ -276,6 +276,18 @@ def prose_files():
             yield rel, p
 
 
+def check_seed_scope():
+    """The five-seed range is a true measurement, but quoting it alone implies a stability the
+    twenty seeds withdrew. Any outward file that gives it must also carry the wider sample."""
+    bad = []
+    for rel, p in prose_files():
+        text = p.read_text(errors='replace')
+        if 'seeds}{boas_kappa' in text or 'seeds@boas_kappa' in text:
+            if 'seeds20' not in text:
+                bad.append(rel)
+    return bad
+
+
 def check_retired():
     """Forms of words a later result overturned, which the figure check cannot see."""
     bad = []
@@ -341,6 +353,7 @@ def main():
     stale = check_templates()
     hash_problems = check_hashes() + check_manifest_covers_everything()
     retired = check_retired()
+    seed_scope = check_seed_scope()
     report = {
         'figures_checked': checked,
         'unsupported_figures': len(unsupported),
@@ -349,10 +362,12 @@ def main():
         'stale_rendered_pages': len(stale),
         'hash_problems': len(hash_problems),
         'retired_claims_found': len(retired),
+        'five_seed_without_twenty': seed_scope,
         'verdict': ('every figure tied to a result field is correct by construction, every other '
                     'figure matches some saved value, the rendered pages are current and the hashes '
                     'match -- but see coincidence_rate: a loose match proves little on its own'
                     if not unsupported and not hash_problems and not stale and not retired
+                    and not seed_scope
                     else 'see the lists below'),
     }
     print(json.dumps(report, indent=2))
