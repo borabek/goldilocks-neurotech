@@ -56,8 +56,11 @@ contained three, one exploratory.
   own and **exits non-zero rather than write one over arXiv's 1920-character cap**.
   The abstract had been 2436 characters and would have been rejected at the form.
 - Clean-clone reproduction added to CI on pushes to main.
-- `requirements.lock` pins all 179 resolved packages; YASA pinned at 0.7.0, which
-  earlier arms had recorded nowhere.
+- `requirements.lock` was a freeze of the authoring machine: 179 packages, including
+  Flask, mediapipe, opencv and playwright, none of which this project imports. It is
+  regenerated in a clean environment holding only the two requirements files, and is
+  now 51 packages, checked by running the tests and reproducing v2 under exactly those
+  versions. YASA is pinned at 0.7.0, which earlier arms had recorded nowhere.
 
 ## Paper
 
