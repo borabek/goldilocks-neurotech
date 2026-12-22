@@ -1,6 +1,7 @@
 # Where to post the preprint
 
-Status checked 22 December 2026. Preprint servers change; check before relying on any line here.
+**The plan is Zenodo.** Status checked 22 December 2026. Preprint servers change; check before
+relying on any line here.
 
 ## TechRxiv — closed
 
@@ -19,13 +20,14 @@ Upload `paper/main.pdf`, resource type Preprint, title and abstract from below, 
 software archive (10.5281/zenodo.25508365) as a related identifier. This is the fastest certain
 route to a citable preprint DOI.
 
-## arXiv — the best venue, and the one with a gate
+## arXiv — not part of this plan
 
-arXiv needs an endorsement for a first submission to a category. One is enough: endorse for the
-primary category, post, and add cross-lists afterwards from the user page. Codes already issued:
-eess.SP `7UHJSH`, cs.LG `JCGJJA`, q-bio.NC `HSPGJM`. An endorser must have submitted to that
-category within the last five years. arXiv accepts work already posted on another server, so
-posting to Zenodo first does not close this route.
+arXiv needs an endorsement for a first submission to a category, and chasing one over the
+Christmas break was not worth the uncertainty. It is dropped from this round. The route stays open
+if it is ever wanted: arXiv accepts work already posted elsewhere, so the Zenodo preprint does not
+close it, one endorsement for the primary category is enough, and cross-lists are added afterwards
+from the user page. Codes issued in December 2026, which may or may not still be valid later:
+eess.SP `7UHJSH`, cs.LG `JCGJJA`, q-bio.NC `HSPGJM`.
 
 ## OSF Preprints — open, with a caveat worth checking
 
