@@ -6,7 +6,10 @@ repository. The research in `research_outputs/`, `paper/`, `analysis/`, `src/` a
 after the hackathon by the author alone.
 
 The project started at the Oxford NeuroTech Hackathon (7-8 November 2026). `hackathon/` keeps the
-submission from that event as it was, apart from small wording edits and a few team notes left out.
+technical submission from that event, apart from small wording edits. What was taken out is the
+presentation material: the judging-criteria map, the pitch and demo script, the readiness board,
+and the prepared answers to the questions expected in the room. The demo video and page, the
+slides and the handout are kept. Section 9 of the plan is a one-line note where that material was.
 
 ## Other people's work this depends on
 

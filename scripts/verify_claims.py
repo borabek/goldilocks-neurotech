@@ -280,6 +280,32 @@ def prose_files():
             yield rel, p
 
 
+def check_viewer_figures(values):
+    """The viewers are deliverables with numbers in them, and prose_files() does not reach HTML.
+
+    Only the text a reader sees is checked: script and style blocks are stripped first, or CSS
+    line-heights and opacities would be read as results. A figure counts as supported if it
+    appears anywhere in the saved results, which is the same bar the markdown pages meet.
+    """
+    bad = []
+    seen = set()
+    for v in values:
+        try:
+            seen.add(round(float(v), 3))
+        except (TypeError, ValueError):
+            continue
+    num = re.compile(r'(?<![\w.<>/-])(\d\.\d{2,3})(?![\w%])')
+    for html in sorted(ROOT.glob('results/**/*.html')):
+        text = html.read_text(errors='replace')
+        for block in ('script', 'style'):
+            text = re.sub(rf'<{block}.*?</{block}>', ' ', text, flags=re.S | re.I)
+        text = re.sub(r'<[^>]+>', ' ', text)
+        for m in num.finditer(text):
+            if round(float(m.group(1)), 3) not in seen:
+                bad.append(f'{html.relative_to(ROOT)}: {m.group(1)}')
+    return bad
+
+
 def check_seed_scope():
     """The five-seed range is a true measurement, but quoting it alone implies a stability the
     twenty seeds withdrew. Any outward file that gives it must also carry the wider sample."""
@@ -364,6 +390,7 @@ def main():
     hash_problems = check_hashes() + check_manifest_covers_everything()
     retired = check_retired()
     seed_scope = check_seed_scope()
+    viewer_bad = check_viewer_figures(values)
     report = {
         'figures_checked': checked,
         'unsupported_figures': len(unsupported),
@@ -373,11 +400,12 @@ def main():
         'hash_problems': len(hash_problems),
         'retired_claims_found': len(retired),
         'five_seed_without_twenty': seed_scope,
+        'viewer_figures_unsupported': viewer_bad,
         'verdict': ('every figure tied to a result field is correct by construction, every other '
                     'figure matches some saved value, the rendered pages are current and the hashes '
                     'match -- but see coincidence_rate: a loose match proves little on its own'
                     if not unsupported and not hash_problems and not stale and not retired
-                    and not seed_scope
+                    and not seed_scope and not viewer_bad
                     else 'see the lists below'),
     }
     print(json.dumps(report, indent=2))

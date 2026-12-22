@@ -198,6 +198,12 @@ results is in [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 - Evaluation is person-level throughout, with paired bootstrap intervals (10,000 resamples) and
   a Holm correction over the confirmatory tests.
 - Results that went against the hypotheses are reported the same way as those that held.
+- Every figure in the paper, the README and the viewers is written by a script that reads a result
+  file, and `scripts/verify_claims.py` fails if one does not trace back to a saved value, if a
+  rendered page has drifted from its template, if a tracked file is missing from the hash manifest,
+  or if a claim this project has retracted reappears. What it cannot do is read a sentence: a
+  number can be right while the sentence around it is wrong, which is why the corrections in
+  `docs/` exist and why the paper was read cold before release.
 
 ## Licence and citation
 

@@ -7,7 +7,10 @@ renames, so `git log --follow <new path>` shows the full history of each file). 
 with the old flat layout is `dad97a1`.
 
 `PREREGISTRATION.md` and everything under `hackathon/` were written for the old layout, so they
-name files by their old paths. This table maps them.
+name files by their old paths. This table maps them. A few names in the hackathon plan and in
+`neurorelease/` are not in the table because the files were never in this repository: they were
+inside the 36 MB submission package assembled at the event. `CREDITS.md`, `LICENSES.md`,
+`REPRODUCTION.md`, `build_cache.py`, `priors.py` and `choose_coating.py` are of that kind.
 
 Not moved, because the pre-registration hashes or the imports of frozen code depend on their
 place: `pipeline.py`, `v2_model.py`, `yasa_evaluate.py`, `protocol.json`, `v2_protocol.json`,
