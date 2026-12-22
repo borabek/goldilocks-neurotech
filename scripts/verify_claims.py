@@ -334,8 +334,8 @@ def main():
     values = result_values()
     # Only generated documents are checked. The handout, the slides and README.md are all written
     # by scripts that read the result files, so every figure in them must trace back to one.
-    # hackathon/START_HERE.md and hackathon/QA_CARD.md are written by hand on purpose and are not checked here; the
-    # figures they quote are the headline ones, which these three already cover.
+    # hackathon/START_HERE.md is written by hand on purpose and is not checked here; the
+    # figures it quotes are the headline ones, which these three already cover.
     pages = [p for p in (ROOT / 'hackathon/handout/goldilocks_handout.html',
                          ROOT / 'hackathon/slides/goldilocks_support_slides.html',
                          ROOT / 'README.md') if p.exists()]

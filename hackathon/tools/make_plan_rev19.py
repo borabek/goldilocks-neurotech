@@ -1,6 +1,7 @@
 """Build plan Revision 19 from Revision 18 plus tonight's result files.
 
-Nothing in Revision 18 is removed, shortened or summarised: the new material is inserted as one
+Apart from a few team notes left out of the published copy, nothing in Revision 18 is removed,
+shortened or summarised: the new material is inserted as one
 execution record and two appendices. Every number is read from a result file at build time, so the
 plan cannot drift from the evidence.
 
@@ -380,25 +381,6 @@ trailing windows would quietly change what its weights mean.
 What this does not establish, and must not be claimed: that the model is accurate on a device it has never
 seen. The transfer failure measured in item 10 dominates anything measured here, and a live path that runs
 is not a live path that is right.
-
-**16. New Q&A answers, for the question bank.**
-
-- *"You trained a better model tonight — why isn't that your result?"* — "Because it is the clearest evidence
-  for our actual point. The CNN beats our frozen model on the headband, kappa {cnnk} against {f3(hist['kappa'])}, and then
-  collapses on Sleep-EDF at kappa {cnne} with {cnnet} minutes of sleep-time error. The best model at home is
-  the worst one away. If we had picked a model by in-domain score, we would have shipped that one."
-- *"Your macro-F1 is only about {mf1}. Published sleep stagers report 0.90."* — "Different setting. Those
-  numbers come from full polysomnography, many derivations plus EOG and EMG, scored against a five-technologist
-  consensus. We have two forehead channels and a three-scorer consensus. And six of our twenty test nights
-  contain no N3 at all, which under our person-average convention caps mean N3 F1 at 0.70 whatever the model
-  does. We kept the convention and explain it rather than switching to one that flatters us."
-- *"Would more data fix it?"* — "Not for stage agreement: the published learning curves for this task saturate
-  at roughly 12 to 25 training recordings and we fit on 59 nights from 48 people. What more data would fix is
-  transfer, and the right data is nights from other devices and recordings that contain daytime wake, which is
-  exactly where both our model and YASA fail."
-- *"Did anything you checked tonight go against you?"* — "Three things, and they are all in the plan. The CNN
-  beat our frozen model. Our leakage audit removed the exposure model's only win. And the reproduction is not
-  bitwise, only identical to about fifteen significant figures."
 
 **Still open after this revision (team tasks):** rehearsals and the two adversarial Q&A rounds; the team's real
 names and contributions on the credits slide; posting the organiser message and recording the confirmed code

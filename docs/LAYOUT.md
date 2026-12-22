@@ -28,7 +28,6 @@ revision 19, now `hackathon/plan/GOLDILOCKS_Plan_Rev19.md`), and `upload.log` / 
 | `BACKLOG.md` | `hackathon/BACKLOG.md` |
 | `BUILD_REPORT.md` | `hackathon/BUILD_REPORT.md` |
 | `BUILD_REPORT_V2.md` | `hackathon/BUILD_REPORT_V2.md` |
-| `QA_CARD.md` | `hackathon/QA_CARD.md` |
 | `README_V2.md` | `hackathon/README_V2.md` |
 | `START_HERE.md` | `hackathon/START_HERE.md` |
 | `demo.sh` | `hackathon/demo/demo.sh` |

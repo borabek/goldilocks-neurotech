@@ -732,7 +732,6 @@ If it works, the story becomes: “we found the failure mode, and here is the fi
 1. **Sharper impact line:** “Anyone who reports total sleep from a wearable, such as researchers using home EEG as a study endpoint, needs to know when that number can't be trusted.” ADHD medication timing stays as one motivation slide.
 2. **Name the model behind each number:** v2 is better on stages (kappa 0.661 against 0.584); v1 is better on BOAS sleep time (27.6 against 31.8 minutes). The viewer and slides show both and say which is which.
 3. **One-page pitch card** for every teammate: the four headline numbers, the three demo acts, the five hardest Q&A answers (novelty, ADHD, cause of the external error, does the AI know when it is wrong, why show a failure) and the provenance labels.
-4. **New Q&A answer:** “Why lead with transfer rather than the failure?” — “Both are measured. Stage skill transferred; totals didn't. Showing only one would misstate the result.”
 
 ### Do not do
 
@@ -779,11 +778,6 @@ Reading:
 The rule trims spurious daytime sleep externally but cuts real sleep on BOAS nights, and v2's external error stays far above its within-window error. A night-only cohort cannot tune a rule for long recordings. Next work: development and calibration data that contain daytime wake, then a fresh untouched test.
 
 **Viewer: updated copy added.** `results/yasa/Goldilocks_Validation_Explorer_v2_1_yasa.html` adds a YASA lane (after reference reveal, both cohorts) and three YASA results rows; the original v2 viewer is unchanged. Headless-browser check: 7 table rows, lanes correct in both cohorts, range and latency refusals work, JSON export keeps `calibrated_interval: null` and the model hash, no page errors.
-
-**New Q&A answers.**
-
-- “Why not just use YASA?” — “On Sleep-EDF's PSG channel YASA transfers better than our model; on the forehead headband ours beats it, kappa 0.66 against 0.53 and totals 32 against 58 minutes. Neither gives trustworthy totals on complete recordings: that is what our viewer exposes.”
-- “Did your window rule fix the 236 minutes?” — “No. Tuned on night-only data it cut the external error to 178 minutes but made BOAS worse. Fixing it needs development data that contain daytime wake.”
 
 **Still open (team tasks):** rehearsals and two adversarial Q&A rounds; backup video; public repository and QR check (remove private recordings first); organiser confirmation of code freeze, submission format and pitch length.
 
@@ -1065,25 +1059,6 @@ trailing windows would quietly change what its weights mean.
 What this does not establish, and must not be claimed: that the model is accurate on a device it has never
 seen. The transfer failure measured in item 10 dominates anything measured here, and a live path that runs
 is not a live path that is right.
-
-**16. New Q&A answers, for the question bank.**
-
-- *"You trained a better model tonight — why isn't that your result?"* — "Because it is the clearest evidence
-  for our actual point. The CNN beats our frozen model on the headband, kappa 0.728 against 0.661, and then
-  collapses on Sleep-EDF at kappa 0.086 with 803.2 minutes of sleep-time error. The best model at home is
-  the worst one away. If we had picked a model by in-domain score, we would have shipped that one."
-- *"Your macro-F1 is only about 0.629. Published sleep stagers report 0.90."* — "Different setting. Those
-  numbers come from full polysomnography, many derivations plus EOG and EMG, scored against a five-technologist
-  consensus. We have two forehead channels and a three-scorer consensus. And six of our twenty test nights
-  contain no N3 at all, which under our person-average convention caps mean N3 F1 at 0.70 whatever the model
-  does. We kept the convention and explain it rather than switching to one that flatters us."
-- *"Would more data fix it?"* — "Not for stage agreement: the published learning curves for this task saturate
-  at roughly 12 to 25 training recordings and we fit on 59 nights from 48 people. What more data would fix is
-  transfer, and the right data is nights from other devices and recordings that contain daytime wake, which is
-  exactly where both our model and YASA fail."
-- *"Did anything you checked tonight go against you?"* — "Three things, and they are all in the plan. The CNN
-  beat our frozen model. Our leakage audit removed the exposure model's only win. And the reproduction is not
-  bitwise, only identical to about fifteen significant figures."
 
 **Still open after this revision (team tasks):** rehearsals and the two adversarial Q&A rounds; the team's real
 names and contributions on the credits slide; posting the organiser message and recording the confirmed code
