@@ -67,7 +67,6 @@ For the CNN and the live path, also install `requirements_live.txt`, then:
 | `slides/goldilocks_support_slides.pdf` | 10 slides of technical backup, including what we withdrew |
 | `results/cnn/Goldilocks_Validation_Explorer_v3.html` | the validation explorer: eight lanes, one night at a time |
 | `plan/GOLDILOCKS_Plan_Rev19.md` | the full record, including the work we did not do and why |
-| `QA_CARD.md` | the nine hardest questions, with the answers and the numbers behind them |
 | `SHA256SUMS.txt` | every file in the package, hashed |
 
 ## What we are not claiming

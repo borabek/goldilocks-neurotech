@@ -6,7 +6,7 @@ repository. The research in `research_outputs/`, `paper/`, `analysis/`, `src/` a
 after the hackathon by the author alone.
 
 The project started at the Oxford NeuroTech Hackathon (7-8 November 2026). `hackathon/` keeps the
-submission from that event as it was, apart from small wording edits.
+submission from that event as it was, apart from small wording edits and a few team notes left out.
 
 ## Other people's work this depends on
 
