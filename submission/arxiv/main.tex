@@ -14,7 +14,7 @@
 
 \title{\Large\bfseries The recorder is not what breaks it:\\a pre-registered test of forehead-EEG sleep staging on unseen datasets}
 \author{Bora Bayrakci\\[1pt]\small University of Essex\\\small\texttt{ilbanbora@gmail.com}}
-\date{\small Preprint, November 2026. Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
+\date{\small Preprint, December 2026. Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
 
 \begin{document}
 \maketitle
@@ -881,17 +881,6 @@ features, which are committed.
 BOAS has little N3: 3.6\% of scored epochs, against 14.0\% on DOD-H and 20.5\% on HMC. Every
 headband-trained model under-calls N3 everywhere, BOAS included, where v2 sends 41\% of reference N3 to
 N2. The shortfall comes from the training labels.
-
-\subsection{The drug-delivery track}
-The hackathon project had a second, separate track: predicting brain exposure from blood exposure and
-formulation, using the supporting data of Yousfan et al.\ \cite{yousfan2024} (402 rows, held out by
-source study). Measured blood exposure carried nearly all the signal. Formulation descriptors did not
-transfer across studies, and adding them made predictions worse. A leakage audit found two measurements
-reported under two study titles each; once those were merged, the best model could no longer be told
-apart from a route-specific brain/blood ratio (difference interval $-0.097$ to $+0.015$ on the log
-scale). For this paper the model and the audit were rerun from the original workbook (same checksum as
-the event run), and every stored value came out the same. The workbook is licensed for non-commercial
-use and is not redistributed; the outputs are in \texttt{neurorelease/exposure\_model/out/}.
 
 \subsection{Author contributions}
 B.B.\ designed the study, wrote the pre-registration, built and evaluated the models, analysed the

@@ -1,4 +1,4 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{15}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -113,14 +113,5 @@ Diego Alvarez-Estevez and Roselyne Rijsman.
 Dmitry Ulyanov, Andrea Vedaldi, and Victor Lempitsky.
 \newblock Instance normalization: the missing ingredient for fast stylization.
 \newblock \emph{arXiv preprint arXiv:1607.08022}, 2016.
-
-\bibitem[Yousfan et~al.(2024)Yousfan, Al~Rahwanji, Hanano, and
-  Al-Obaidi]{yousfan2024}
-Amal Yousfan, Mhd~Jawad Al~Rahwanji, Abdulsamie Hanano, and Hisham Al-Obaidi.
-\newblock A comprehensive study on nanoparticle drug delivery to the brain:
-  application of machine learning techniques.
-\newblock \emph{Molecular Pharmaceutics}, 21\penalty0 (1):\penalty0 333--345,
-  2024.
-\newblock \doi{10.1021/acs.molpharmaceut.3c00880}.
 
 \end{thebibliography}
