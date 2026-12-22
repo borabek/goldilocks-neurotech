@@ -39,7 +39,7 @@ Rules that do not change, whatever a round finds:
 |---|---|---|
 | 10 | **A second wearable cohort (DOD-H, DOD-O).** 25 and 55 nights, five scorers each, publicly available. | Downloading and integrating a new dataset is outside the hackathon scope rules in section 6, and the network here refuses most hosts. It is the right next step *after* the event, and it targets transfer, which is the real failure. |
 | 11 | **Recordings containing daytime wake.** | Same: the sleep-window rule failed because no training night contains daytime wake. No public substitute is in the build. |
-| 12 | **Team items.** Rehearsals, two adversarial Q&A rounds, real names on the credits slide, the organiser message and the confirmed code freeze. | People, not compute. |
+| 12 | **Team items.** Real names on the credits slide, the organiser message and the confirmed code freeze. | People, not compute. |
 
 ## What will not raise macro-F1, and why, so no round wastes time on it
 

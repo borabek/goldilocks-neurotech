@@ -382,9 +382,9 @@ What this does not establish, and must not be claimed: that the model is accurat
 seen. The transfer failure measured in item 10 dominates anything measured here, and a live path that runs
 is not a live path that is right.
 
-**Still open after this revision (team tasks):** rehearsals and the two adversarial Q&A rounds; the team's real
-names and contributions on the credits slide; posting the organiser message and recording the confirmed code
-freeze, submission format and pitch length in writing.
+**Still open after this revision (team tasks):** the team's real names and contributions on the credits
+slide; posting the organiser message and recording the confirmed code freeze and submission format in
+writing.
 """
 
     appendix_l = f"""## Appendix L. CNN challenger family: protocol, variants and results

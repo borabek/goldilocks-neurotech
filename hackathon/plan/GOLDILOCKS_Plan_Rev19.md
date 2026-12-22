@@ -11,7 +11,7 @@
 
 This document merges NEURORELEASE Revision 6 with **Goldilocks AI — Battle Plan v3 (AI stream)** [45]. It supersedes conflicting task priorities, lock timestamps and readiness statements in either input. Official event instructions remain authoritative. The source PDF's statements that models are tested, code is complete or data checks have passed are not adopted without the corresponding evidence. Revision 12 incorporates the AI requirements, hydrogel catalogue, matched pairs and coating/core evidence supplied afterwards; section 12 records their actual contents and support limits.
 
-**Implementation update:** section 14 is the current execution record; section 13 retains v1 history. Revision 15 integrates the transfer-failure narrative, protected scope, provenance requirements, current Q&A and presentation acceptance checks. Revision 16 (section 15) reframes the opening as finding-first, adds a YASA baseline on both cohorts and an optional time-boxed sleep-window rule, and closes planning. Readiness and claims follow the measured endpoint-specific gates, including failed interval coverage.
+**Implementation update:** section 14 is the current execution record; section 13 retains v1 history. Revision 15 integrates the transfer-failure narrative, protected scope, provenance requirements and presentation acceptance checks. Revision 16 (section 15) reframes the opening as finding-first, adds a YASA baseline on both cohorts and an optional time-boxed sleep-window rule, and closes planning. Readiness and claims follow the measured endpoint-specific gates, including failed interval coverage.
 
 ## Competition brief: one challenge, a clear evidence boundary
 
@@ -202,7 +202,7 @@ The scientific claim is about the implemented neural task and evaluated summarie
 
 Future validation needs paired day/night signals, medication/formulation timing, adherence, relevant outcomes and confounders from the same participants. Clinical use would require a separately designed supervised study and qualified intended-use/regulatory assessment. Person-level proteome or genotype effects need paired delivery outcomes; the autism/OCD/ADHD maps do not supply those coefficients.
 
-**Completion status:** the two plans are one specification, with a judging-criteria map, three-act demonstration, visible provenance, readiness board, Q&A and the evidence/rehearsal checklist in section 10. Handouts, video, rehearsals, outreach and measured headline results are planned work, not completed outputs of this update. The core question and default pitch are now both wearable sleep decoding and summary reliability; PK-only eligibility cannot determine the entry's core validity. Raw-signal loading, training, held-out evaluation and working integration still require execution. The older PK model, additional neural nanoparticle experiments and personalised delivery predictions remain gated research work, not promised hackathon results.
+**Completion status:** the two plans are one specification, with visible provenance and the evidence checklist in section 10. Handouts, video, rehearsals, outreach and measured headline results are planned work, not completed outputs of this update. The core question and default pitch are now both wearable sleep decoding and summary reliability; PK-only eligibility cannot determine the entry's core validity. Raw-signal loading, training, held-out evaluation and working integration still require execution. The older PK model, additional neural nanoparticle experiments and personalised delivery predictions remain gated research work, not promised hackathon results.
 
 ## 8. Merge decisions and source traceability
 
@@ -219,127 +219,9 @@ Future validation needs paired day/night signals, medication/formulation timing,
 
 Goldilocks v3 was read across all 20 pages [45]. All prior project-source dispositions remain in Appendix I, updated for this merge. In particular, the full formulation/safety/host-state material is retained below rather than disappearing into an unsupported “future work” sentence. Its presence does not mean every module has already been coded or validated.
 
-## 9. Competition execution: judging evidence, demo and Q&A
+## 9. Competition execution
 
-### One user, one research question
-
-Keep the primary user a neurotechnology researcher evaluating wearable sleep stages and their derived summaries. The task is to inspect a decoded night, compare stated uncertainty with observed error, and identify the measurement needed for a stronger conclusion. The initial output is a traceable sleep-analysis report and next-measurement brief, not a treatment decision.
-
-The main screen is a sleep-evidence viewer: neural estimates, reference/baseline, uncertainty/missingness and recording-window summaries. An optional evidence drawer can expose the retained formulation research. That drawer marks absent cross-domain evidence rather than implying integration of unpaired biological studies.
-
-### Impact and route to adoption
-
-Initial adoption is a reproducible sleep-analysis and reliability-inspection workflow for neurotechnology research teams. A later ADHD application would start with a clinician-supervised paired-study pilot, collecting signals, medication timing and outcomes before any treatment-response claim. The initial product is the sleep-evidence viewer and report; a later clinical product could support medication titration and review only after the required validation and intended-use/regulatory work. A proposed business model is a software licence sold to clinics per patient per titration period, using compatible existing hardware rather than requiring the team to manufacture a headset. This is a commercial hypothesis, not established demand or an agreed price: validate workflow fit, willingness to pay, procurement and device compatibility with prospective users. Do not invent market size, revenue, savings, pricing or clinical-benefit numbers. Keep the living drug-evidence tracker and formulation research as later extensions of the same workflow.
-
-### Evidence for the five official judging criteria
-
-These are the exact criterion names in the supplied brief [1,44]. No weights or predicted scores are assumed.
-
-| Criterion | Evidence to prepare | Failure to avoid |
-|---|---|---|
-| Scientific validity | Trained decoder, frozen person split, matched baselines, calibration/summary errors, coverage and missingness | Presenting model confidence as established reliability or a simulated medication effect as measured |
-| Feasibility and implementation | One repeatable trained-model result and an end-to-end view; working offline/replay backup | Relying on three unfinished models or a hardware booking |
-| Originality | A specific, evaluated improvement or useful evidence-inspection workflow compared with existing approaches | Calling a dashboard, two common tasks or uncertainty alone novel |
-| Impact and marketability | A clear sleep-research user, traceable summaries and a realistic later paired-study route | Claiming clinical savings, ADHD benefit or willingness to pay without evidence |
-| Presentation and demonstration | Three acts, judge-operated reveal, visible provenance and a controlled unsupported case | A demo that collapses when an optional model is absent |
-
-For a small usability check, ask an available domain mentor to complete prespecified tasks: find the source for one value, identify which panel is simulated, and identify the missing evidence for a medication-response claim. Record the answers and confusion. This is formative workflow feedback, not clinical validation, a representative user study or proof of market demand.
-
-### Three-act demo that survives scope cuts
-
-Use a three-minute rehearsal cut only if compatible with the announced pitch format. The timings below are rehearsal allocations, not event rules. Freeze model outputs and selection rules before rehearsing.
-
-| Act | Rehearsal allocation | Judge action and visible result |
-|---|---|---|
-| 1. Decode | 0:00-0:55 | Pick a case from the frozen held-out set; reveal the human reference, baseline and model errors. Show actual cohort size, stage/summary metrics and coverage. |
-| 2. Challenge | 0:55-1:40 | Inspect an uncertain/missing segment, reference disagreement and coverage. Ask for lights-off latency; if no marker exists, the viewer gives only its supported recording-start measure. |
-| 3. Summarise | 1:40-2:40 | Inspect total-sleep-time error, missing-time bounds and independently supported prediction interval where available. Export source, definitions, test conditions and next measurement. Optional medicine scenarios belong in spare time or Q&A. |
-| Close | 2:40-3:00 | State what was measured, what was modelled, what was simulated and what the next paired study must establish. |
-
-An actual measured gel curve is displayed as an assay observation under its assay conditions. An assumed kinetic curve is labelled simulation. Neither is called measured in-vivo exposure. Do not put real public EEG and a hypothetical medicine curve into a fictitious child's patient record.
-
-For the reveal, the judge chooses among available held-out cases after outputs are frozen. A worked example can be preselected for explanation, but name that selection and keep aggregate results and failure cases accessible. Avoid using a particularly good case as a substitute for the held-out table.
-
-The core unsupported case requests clinical lights-off sleep-onset latency without a lights-off marker. Retain the supported recording-start-to-first-sleep value and name the missing marker. An optional gel-to-ADHD-benefit question can demonstrate a second boundary, but is not required for the core story.
-
-### Provenance is part of the visible product
-
-Use two separate labels so source and runtime are not confused:
-
-| Dimension | Allowed labels and meaning |
-|---|---|
-| Origin | PUBLIC ADULT EEG; CONSENTED TEAM TASK; LITERATURE/ASSAY; SIMULATED |
-| Execution | LIVE ACQUISITION; LIVE INFERENCE; RETROSPECTIVE REPLAY; PRECOMPUTED RESULT |
-| Derived output | MODEL ESTIMATE, with model version, task and relevant uncertainty/coverage |
-| Scenario status | SIMULATED WHAT-IF, persistent on the panel and any exported image/report |
-
-A live acquisition badge says only that samples are arriving. Live inference means the displayed estimate was computed from available inputs at that time; it is not proof of predictive validity. Retrospective night context must never receive a causal live-prediction label.
-
-If an optional medication scenario is shown, say: **“This is a hypothetical timing scenario. We have not measured how this medicine changes this person's sleep or ADHD symptoms.”** Do not say “this child's dose does not fit,” even with a small simulation banner elsewhere. Measured EEG, reference stages and recorded task responses remain fixed when a scenario control changes.
-
-### Sponsor alignment with an identifiable experiment
-
-Tobii sponsors the AI stream, whose examples include EEG, eye movements and multimodal prediction [1]. Explain the relevance of the optional eye-signal experiment rather than implying use of Tobii equipment.
-
-If the day experiment runs, prespecify response-history-only, EEG-only, blink-proxy-only and combined comparisons where data support them. Keep held-out people and prediction windows identical. The useful question is whether eye-related information adds predictive value, and whether apparent EEG performance is actually dominated by ocular artefacts. Keep proxy extraction and its limitations visible.
-
-A verified eye tracker could add measured blink/gaze features after device access, SDK/licence, calibration, timestamps and consent are checked. Forehead-EEG blink proxies remain labelled proxies. No sponsor-hardware claim is made without actual use. Neither eye acquisition nor a day-model result is required for the main demo.
-
-### Gate 0 and the readiness board
-
-**Scope, ranked: cut from the bottom: day model, then extra modules; never the night model or its baselines.** Extra modules include additional drug/material catalogues, added scenarios and conditional exposure-model work. Keep the core evaluation and complete sleep-result/summary inspection path; no drug/gel card is compulsory. Protecting the night model means reducing architecture complexity before sacrificing its trained-model result, person-held-out evaluation or baseline comparisons; it never means inventing a successful result.
-
-Before parallel feature work, confirm the single EEG-core entry, the dataset/source licences, the raw-loader plan, model ownership and scope cuts. Freeze the headline-result contract and analysis choices described in section 10. Brief an available mentor on the full task, evidence, boundaries and missing measurement, not only the optional PK-eligibility question. The brief's stated stream lock is 2pm; use the organisers' actual event-day instructions and avoid reusing an old 14:00/14:10 readiness timestamp.
-
-If proposing the exposure model as part of the assessed AI contribution, ask the stream mentor: **“Would a model using measured systemic drug exposure as a core input count as physiological data under 'or similar' in this stream?”** Record the exact task description and answer. This question has not been answered by the present document.
-
-A yes does not establish data compatibility, validation or build capacity. A no does not threaten the EEG entry. Neither answer expands the default plan into three compulsory models. In this specification the exposure model remains conditional research unless the team explicitly revises scope after satisfying its data/evaluation gates.
-
-| Readiness item | Status at this revision | Evidence required to change status |
-|---|---|---|
-| Event brief and judging criteria | Reviewed | Source-linked brief and current organiser instructions |
-| BOAS metadata/annotations | Audited | Completed source audit described in section 2 |
-| Raw EDF loader and usable waveforms | Implemented and checked; basic quality mask only | All 128 BOAS acquisitions/loader checks and 20 independent external signal/reference pairs; sections 13–14 |
-| Trained EEG model and evaluation | V1/V2 implemented; endpoint-specific failures retained | Saved weights/protocol, historical development comparison and independent transfer result; no Bitbrain-superiority or reliable-interval claim |
-| Integrated sleep-evidence view | Offline sleep viewer implemented and browser-checked; drug/scenario integration not implemented | Two-cohort selection, BOAS comparator tracks, reference reveal, claim rejection and JSON export; no live-inference claim |
-| Day acquisition/prediction | Optional, pending | Device/consent/timestamps, evaluation and rehearsals |
-| YASA external baseline | Done (Revision 17): run on both frozen cohorts after v2 reproduction passed | `results/yasa/`; section 15 execution record |
-| Label-free sleep-window rule | Done; did not fix the failure; moved to next work | `results/window_rule/`; exploratory label on Sleep-EDF |
-| Number check (slides, plan, viewer) | Done: all quoted numbers match saved files | `results/yasa/v2_reproduction_check.json` |
-| Viewer with YASA lane | Done: separate v2.1 copy, browser-checked | `results/yasa/Goldilocks_Validation_Explorer_v2_1_yasa.html` |
-| Pitch card, Q&A bank, credits text | Drafted; updated with YASA | Team rehearsal evidence |
-| Coating/core evidence update (C01–C10) | Recorded as research backlog (Appendix K); nothing fitted; described code not found on the Mac | Study-count gate: 10 studies (continuous) or 5 per group (yes/no) |
-| Exposure prediction | Conditional research | Eligible source-group corpus, any relevant mentor decision, model evaluation |
-
-Keep stage-specific statuses. “Annotation audit passed” does not become “dataset ready” or “model validated.” Implementation checks record actual outcomes and times once performed, not planned pass statements.
-
-### Team handoffs and definition of done
-
-The evaluation lead freezes the person manifest and scoring contract before fitting; the model lead delivers predictions with IDs, labels, scores and availability; integration consumes this stable result contract. Optional medicine/formulation work supplies a traced anchor card only after core capacity is protected. Day acquisition cannot borrow core model/evaluation time at the expense of Gates A-D.
-
-The final evidence pack contains the model/task card, split manifest, baseline/result table, summary error and coverage definitions, source snapshot, scenario assumptions where applicable, acceptance log, reproducible run instructions and offline demo backup. Sections 13–14 identify the delivered technical artefacts. Video, public repository/QR, printed handout and rehearsals remain separate tasks until completion evidence is recorded.
-
-Section 7's neural/integration checks form the core acceptance register. All **16 delivery-workbench cases in Appendix J** remain in a conditional register for any implemented formulation view/model. Mark each as passed, failed, pending or not applicable with a reason and actual evidence. Conditional-model cases are not marked passed merely because that model was omitted.
-
-### Short answers for difficult questions
-
-| Judge question | Prepared answer |
-|---|---|
-| “Isn't this two projects?” | “The required project is wearable sleep decoding and evaluation of its summary reliability. Drug/formulation material is optional research context; we do not claim a measured bridge between those studies.” |
-| “What is actually new?” | “Sleep staging and calibration are established. We implemented a workflow that tests and reports stage confidence, missingness and sleep-summary errors together, including a frozen external transfer test. Its failed coverage changes what the viewer permits us to claim. We do not claim a first method or universal failure detector.” |
-| “Why ADHD if BOAS contains adults from the general population?” | “ADHD medication timing motivates a future study. Today we evaluated an adult EEG task and measured important limits. We have not validated paediatric ADHD prediction, medication response or treatment timing.” |
-| “What did you build rather than reuse?” | “We identify the event-written training/adaptation, evaluation and integration code, credit public data/libraries, and show the result artefacts. Planning notes and existing components are not represented as new event code.” |
-| “What if the night challenger loses to the baseline?” | “We report the loss. We keep the trained feature-model result and whichever supported comparison is informative; we make no superiority claim. The interface does not conceal the failure.” |
-| “Where are the nanoparticles and hydrogels?” | “They remain in a source-audited research backlog. If the optional view is implemented, a formulation card can show loading/release evidence and its gaps. The sleep task stands alone; new delivery-response predictions require matched data.” |
-| “Is this using Tobii?” | “Tobii sponsors the stream. We name only hardware and software actually used. EEG-derived blink proxies are not an eye tracker; a measured eye-feature extension needs separate acquisition and evaluation.” |
-| “Does changing this curve improve sleep?” | “No such effect has been measured here. The control changes a hypothetical formulation/timing assumption. The observed EEG stays fixed; benefit needs a paired, supervised study.” |
-| “Is the exposure model eligible?” | “EEG makes our core eligibility clear. We would document a mentor's interpretation before treating PK-only input as an additional assessed AI task. Approval would not substitute for a valid dataset.” |
-| “Are the data/model ready?” | “Raw loading, V1/V2 training, saved evaluation and an offline viewer are implemented. V2 improves historical stage metrics but still trails Bitbrain and fails sleep-time interval coverage. Twenty independent external participants expose transfer limits. Video, QR/handout and rehearsal have separate completion checks.” |
-| “Does the AI know when it is wrong?” | “Not generally. Reference labels let us measure failures retrospectively. The viewer withholds calibrated ranges because evaluated coverage failed; that is an evidence-based release rule, not a validated per-recording error or out-of-distribution detector.” |
-| “Did a different device cause the external error?” | “We cannot isolate that cause. Device, montage, scoring, population and recording-window composition differ. Primary complete-recording MAE is 235.9 minutes; the prespecified secondary sleep-window MAE is 36.8 minutes. Both remain visible.” |
-| “Why show a failure?” | “It changes the product claim: a stage-decoding gain does not establish reliable sleep totals. The viewer makes this inspectable. Reporting failure does not make our model better than a stronger baseline.” |
-| “Who would adopt this first?” | “A neurotech research team inspecting wearable sleep estimates and their limits. A later paired timing study is a separate step; clinical deployment and market demand are not yet established.” |
-
+*Removed from this record: the judging-criteria map, the pitch and demo script, the readiness board and the prepared answers to expected questions. The section number is kept so the rest of the document still refers correctly.*
 
 ## 10. Evidence, rehearsal and submission checklist
 
@@ -372,7 +254,6 @@ Do these after protecting Gates A-D. Roles below are responsibilities within the
 | 1 | Headline-result contract; evaluation lead | Endpoint/comparator/window frozen before final test; actual result, denominator and uncertainty available |
 | 2 | Same-night comparison and judge click; model + integration leads | Aligned lanes, gaps/abstentions visible, working held-out case selector |
 | 3 | Rehearse the unsupported case; formulation + pitch leads | A working evidence rule, a source and a concise spoken explanation of the exact missing measurement |
-| 4 | Two adversarial mock Q&A rounds; evaluation + pitch leads | An outside volunteer challenges limitations; unanswered questions and corrections logged after each round |
 | 5 | One-page printable handout and verified repository QR; integration lead | Final headline, demo summary, provenance, main limitation, source/repo link and revision/commit identifier; QR opened successfully from another device |
 | 6 | Approximately two-minute edited backup video; demo operator | Actual working result capture, readable labels, source/runtime status retained, offline playback tested on the presentation device |
 | 7 | Two timed 30-second pitches per teammate; pitch lead/timekeeper | Each person delivers the core claim, scope and simulation boundary from memory; record only with their consent |
@@ -465,7 +346,7 @@ Use **A: uncertainty-aware sleep decoding** by default from Gate 0. The core que
 | A: trained sleep result and an evaluated uncertainty/summary analysis | “We test wearable sleep estimates and the conditions under which their uncertainty is informative.” | Universal trust, clinical safety or reliable intervals not supported by actual coverage/width |
 | B: model fails to improve, but a valid matched comparison reveals informative differences | “Which sleep estimates can we rely on under these tested conditions?” Show the trained result, all comparator errors, coverage and limitations. | That a comparison-only vendor audit satisfies the required training/adaptation, or that losing a benchmark is itself an AI improvement |
 | Sleep model improves under the prespecified comparison | Strengthen the same A story with the actual effect, denominator and participant-level uncertainty | Automatic promotion to medication timing, paediatric ADHD or dose-fit claims |
-| C: an optional timing/formulation evidence view also works | Show it as a bounded research application in spare time/Q&A, explicitly exposing absent links | Even successful independent night, day and PK models do not establish a jointly validated treatment-response chain |
+| C: an optional timing/formulation evidence view also works | Show it as a bounded research application, explicitly exposing absent links | Even successful independent night, day and PK models do not establish a jointly validated treatment-response chain |
 | Raw training/evaluation remains incomplete | Demonstrate partial work and name the missing result | A completed, evaluated neural-decoding project |
 
 Use grouped development results to choose implementation scope. At Gate B, and again before submission, choose only presentation emphasis from the available evidence. Freeze final model/analysis choices before the final held-out evaluation; do not retrain on its results, switch the primary endpoint, omit failed comparisons or present a selected positive class as the full result.
@@ -672,7 +553,7 @@ Lead with the observed transfer boundary, then show the product response. Report
 
 **Three-act demo:** (1) select BOAS and reveal reference/vendor/v1/v2 tracks, noting historical development status; (2) switch to Sleep-EDF, show aggregate primary/secondary results and a genuine failure case without suggesting one selected case represents everyone; (3) request a calibrated range, read the measured rejection reason and export the evidence record. Say: “We stop this claim because the measured interval coverage failed.” The clinical lights-off rejection is a second missing-input example, not a safety certificate.
 
-**Delivery gates:** the evaluation lead checks displayed values against saved results; the integration lead checks labels/offline controls; the operator records the storyboard video and tests local playback on the actual presentation device; the pitch lead runs two adversarial Q&A rounds and confirms each teammate can answer novelty, ADHD, causal-attribution and failure-detection questions. The handout owner completes the logged-out QR/destination check in section 10. Completion evidence changes status, not an intended deadline. Existing browser/reproduction checks passed; video, QR scan, printout and rehearsal are not newly marked complete here.
+**Delivery gates:** the evaluation lead checks displayed values against saved results; the integration lead checks labels/offline controls; the operator records the storyboard video and tests local playback on the actual presentation device. The handout owner completes the logged-out QR/destination check in section 10. Completion evidence changes status, not an intended deadline. Existing browser/reproduction checks passed; video, QR scan, printout and rehearsal are not newly marked complete here.
 
 ### Build decision and remaining work
 
@@ -731,11 +612,11 @@ If it works, the story becomes: “we found the failure mode, and here is the fi
 
 1. **Sharper impact line:** “Anyone who reports total sleep from a wearable, such as researchers using home EEG as a study endpoint, needs to know when that number can't be trusted.” ADHD medication timing stays as one motivation slide.
 2. **Name the model behind each number:** v2 is better on stages (kappa 0.661 against 0.584); v1 is better on BOAS sleep time (27.6 against 31.8 minutes). The viewer and slides show both and say which is which.
-3. **One-page pitch card** for every teammate: the four headline numbers, the three demo acts, the five hardest Q&A answers (novelty, ADHD, cause of the external error, does the AI know when it is wrong, why show a failure) and the provenance labels.
+3. **One-page pitch card** for every teammate: the four headline numbers and the provenance labels.
 
 ### Do not do
 
-No CNN challenger, day model, PK model, extra datasets or extra formulation modules. No further planning revisions: remaining gains come from rehearsal, two adversarial Q&A rounds, checking displayed numbers against saved results, the backup video and the QR check (section 10).
+No CNN challenger, day model, PK model, extra datasets or extra formulation modules. No further planning revisions: remaining gains come from checking displayed numbers against saved results, the backup video and the QR check (section 10).
 
 ### Order of work
 
@@ -744,7 +625,7 @@ No CNN challenger, day model, PK model, extra datasets or extra formulation modu
 | 1 | Replace the opening sentence and slide headline | Pitch lead | Pitch card and slide show all four numbers |
 | 2 | YASA on both cohorts | Evaluation lead | Results table and viewer lane filled from real outputs |
 | 3 | Main-sleep-period rule (optional) | Model lead | Frozen parameters, exploratory label, or dropped at the stop time |
-| 4 | Pitch card, Q&A rounds, number check, video, QR | Integration lead and pitch lead | Completion evidence recorded per section 10 |
+| 4 | Number check, video, QR | Integration lead and pitch lead | Completion evidence recorded per section 10 |
 
 ### Revision 17 execution record (7 November 2026, about 17:45–17:55 UTC)
 
@@ -779,7 +660,7 @@ The rule trims spurious daytime sleep externally but cuts real sleep on BOAS nig
 
 **Viewer: updated copy added.** `results/yasa/Goldilocks_Validation_Explorer_v2_1_yasa.html` adds a YASA lane (after reference reveal, both cohorts) and three YASA results rows; the original v2 viewer is unchanged. Headless-browser check: 7 table rows, lanes correct in both cohorts, range and latency refusals work, JSON export keeps `calibrated_interval: null` and the model hash, no page errors.
 
-**Still open (team tasks):** rehearsals and two adversarial Q&A rounds; backup video; public repository and QR check (remove private recordings first); organiser confirmation of code freeze, submission format and pitch length.
+**Still open (team tasks):** backup video; public repository and QR check (remove private recordings first); organiser confirmation of code freeze, submission format and pitch length.
 
 ### Revision 19 execution record (7–8 November 2026, overnight)
 
@@ -1060,9 +941,9 @@ What this does not establish, and must not be claimed: that the model is accurat
 seen. The transfer failure measured in item 10 dominates anything measured here, and a live path that runs
 is not a live path that is right.
 
-**Still open after this revision (team tasks):** rehearsals and the two adversarial Q&A rounds; the team's real
-names and contributions on the credits slide; posting the organiser message and recording the confirmed code
-freeze, submission format and pitch length in writing.
+**Still open after this revision (team tasks):** the team's real names and contributions on the credits
+slide; posting the organiser message and recording the confirmed code freeze and submission format in
+writing.
 
 ## Appendix A. Formulation rationale and the four research modules
 
