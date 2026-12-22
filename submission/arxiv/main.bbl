@@ -11,12 +11,14 @@ Huy Phan and Kaare Mikkelsen.
   challenges, and future directions.
 \newblock \emph{Physiological Measurement}, 43\penalty0 (4):\penalty0 04TR01,
   2022.
+\newblock \doi{10.1088/1361-6579/ac6049}.
 
 \bibitem[Alvarez-Estevez and Rijsman(2021)]{alvarez2021}
 Diego Alvarez-Estevez and Roselyne~M. Rijsman.
 \newblock Inter-database validation of a deep learning approach for automatic
   sleep scoring.
 \newblock \emph{PLoS ONE}, 16\penalty0 (8):\penalty0 e0256111, 2021.
+\newblock \doi{10.1371/journal.pone.0256111}.
 
 \bibitem[Guillot and Thorey(2021)]{robustsleepnet}
 Antoine Guillot and Valentin Thorey.
@@ -24,12 +26,14 @@ Antoine Guillot and Valentin Thorey.
   scale.
 \newblock \emph{IEEE Transactions on Neural Systems and Rehabilitation
   Engineering}, 29:\penalty0 1441--1451, 2021.
+\newblock \doi{10.1109/tnsre.2021.3098968}.
 
 \bibitem[Wang et~al.(2024)Wang, Zhao, Jiang, Li, Li, and Pan]{sleepdg}
 Jiquan Wang, Sha Zhao, Haiteng Jiang, Shijian Li, Tao Li, and Gang Pan.
 \newblock Generalizable sleep staging via multi-level domain alignment.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence}, 2024.
+\newblock \doi{10.1609/aaai.v38i1.27779}.
 
 \bibitem[Perslev et~al.(2021)Perslev, Darkner, Kempfner, Nikolic, Jennum, and
   Igel]{usleep}
@@ -37,6 +41,7 @@ Mathias Perslev, Sune Darkner, Lykke Kempfner, Miki Nikolic, Poul~J{\o}rgen
   Jennum, and Christian Igel.
 \newblock {U-Sleep}: resilient high-frequency sleep staging.
 \newblock \emph{npj Digital Medicine}, 4:\penalty0 72, 2021.
+\newblock \doi{10.1038/s41746-021-00440-5}.
 
 \bibitem[Miller et~al.(2021)Miller, Taori, Raghunathan, Sagawa, Koh, Shankar,
   Liang, Carmon, and Schmidt]{miller2021}
@@ -46,11 +51,13 @@ John Miller, Rohan Taori, Aditi Raghunathan, Shiori Sagawa, Pang~Wei Koh,
   out-of-distribution and in-distribution generalization.
 \newblock In \emph{Proceedings of the 38th International Conference on Machine
   Learning}, 2021.
+\newblock arXiv:2107.04649.
 
 \bibitem[Gulrajani and Lopez-Paz(2021)]{gulrajani2021}
 Ishaan Gulrajani and David Lopez-Paz.
 \newblock In search of lost domain generalization.
 \newblock In \emph{International Conference on Learning Representations}, 2021.
+\newblock arXiv:2007.01434.
 
 \bibitem[D'Amour et~al.(2022)D'Amour, Heller, Moldovan, et~al.]{damour2022}
 Alexander D'Amour, Katherine Heller, Dan Moldovan, et~al.
@@ -58,16 +65,19 @@ Alexander D'Amour, Katherine Heller, Dan Moldovan, et~al.
   machine learning.
 \newblock \emph{Journal of Machine Learning Research}, 23\penalty0
   (226):\penalty0 1--61, 2022.
+\newblock arXiv:2011.03395.
 
 \bibitem[Geifman and El-Yaniv(2017)]{geifman2017}
 Yonatan Geifman and Ran El-Yaniv.
 \newblock Selective classification for deep neural networks.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+\newblock arXiv:1705.08500.
 
 \bibitem[Vallat and Walker(2021)]{yasa}
 Raphael Vallat and Matthew~P. Walker.
 \newblock An open-source, high-performance tool for automated sleep staging.
 \newblock \emph{eLife}, 10:\penalty0 e70092, 2021.
+\newblock \doi{10.7554/eLife.70092}.
 
 \bibitem[Guillot et~al.(2020)Guillot, Sauvet, During, and Thorey]{dod}
 Antoine Guillot, Fabien Sauvet, Emmanuel~H. During, and Valentin Thorey.
@@ -75,6 +85,7 @@ Antoine Guillot, Fabien Sauvet, Emmanuel~H. During, and Valentin Thorey.
   automated sleep staging.
 \newblock \emph{IEEE Transactions on Neural Systems and Rehabilitation
   Engineering}, 28\penalty0 (9):\penalty0 1955--1965, 2020.
+\newblock \doi{10.1109/tnsre.2020.3011181}.
 
 \bibitem[L{\'o}pez-Larraz et~al.(2025)L{\'o}pez-Larraz, Sierra-Torralba,
   Clemente, Fierro, Oriol, Minguez, Montesano, and Klinzing]{boas}
@@ -91,6 +102,7 @@ Bob Kemp, Aeilko~H. Zwinderman, Bert Tuk, Hilbert A.~C. Kamphuisen, and
   microcontinuity of the {EEG}.
 \newblock \emph{IEEE Transactions on Biomedical Engineering}, 47\penalty0
   (9):\penalty0 1185--1194, 2000.
+\newblock \doi{10.1109/10.867928}.
 
 \bibitem[Alvarez-Estevez and Rijsman(2022)]{hmc}
 Diego Alvarez-Estevez and Roselyne Rijsman.

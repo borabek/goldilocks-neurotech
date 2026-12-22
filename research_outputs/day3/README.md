@@ -95,3 +95,12 @@ python analysis/ranking_extended.py --boas-cache <boas cache> --ext-cache <sleep
 python analysis/bitbrain_attempt.py --boas-cache <boas cache>
 python paper/make_numbers.py && python paper/make_figures.py
 ```
+
+## Added 21 December 2026: fifteen more seeds
+
+This note records the five-seed check as it was run, and the verdict above stands as written: the
+rule was defined over five seeds and those five met it. Fifteen further seeds were trained on
+20 December to measure the spread rather than test it. Over all twenty, BOAS kappa runs 0.669 to
+0.740 and Sleep-EDF wake recall 0.07 to 0.46. The headband half of the five-seed threshold (range
+under 0.02) would not have been met over twenty, so the paper no longer calls these networks
+indistinguishable on the headband. See PREREGISTRATION.md, addendum of 20 December 2026.

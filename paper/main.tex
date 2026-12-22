@@ -563,6 +563,16 @@ holds for every headband model --- the best is the CNN's \val{der}{d5_dodh_cnn}{
 \val{der}{d5_dodh_yasa}{best} reaches \val{der}{d5_dodh_yasa}{mean} [\val{der}{d5_dodh_yasa}{lo},
 \val{der}{d5_dodh_yasa}{hi}], above the weakest of the five technologists.
 
+One registered prediction of this arm cannot be scored as it was written. It said the two model
+families would not agree on which derivation is best, and called for a correlation interval that
+includes zero or is negative. No interval was computed, and with five derivations per cohort a
+Spearman coefficient rests on five paired ranks, which no interval would make informative. What the
+arm has is the coefficient itself: \val{der}{dodh_v2_vs_cnn}{rho} on DOD-H
+($p = \val{der}{dodh_v2_vs_cnn}{p}$) and \val{der}{dodo_v2_vs_cnn}{rho} on DOD-O
+($p = \val{der}{dodo_v2_vs_cnn}{p}$). Neither is distinguishable from zero, which is the direction
+the prediction took, but the test as registered was underpowered and I record it as unevaluable
+rather than as support.
+
 None of this is advice about electrode placement. F3-O1 and F4-O2 run from the forehead to the back
 of the head and no forehead headband can record them. The arm measures what part of the external gap
 is made of the derivation, not what a device should do.
@@ -813,7 +823,16 @@ records, which clears the stated majority, but on \val{rbd}{c4}{dodh_share_pct}\
 does not fire more often. \textbf{C5}, YASA loses less ground than both headband models:
 \textbf{not supported}, because only the CNN loses ground at all (YASA
 \val{rbd}{c5_yasa}{change}, v2 \val{rbd}{c5_v2}{change}, CNN \val{rbd}{c5_cnn}{change}).
-\textbf{C6} is descriptive and is in the result files.
+\textbf{C6} is descriptive, and its confusion matrices are in
+\texttt{results/rbd\_arm/c6\_confusion.json}. The quantity it was registered for, the share of
+reference REM epochs called N2 or wake, separates the models more sharply than kappa does: the CNN
+sends \val{c6}{control}{cnn_rem_to_n2w} of REM there in the controls and
+\val{c6}{rbd}{cnn_rem_to_n2w} in the patients, v2 \val{c6}{control}{v2_rem_to_n2w} and
+\val{c6}{rbd}{v2_rem_to_n2w}, while YASA sends \val{c6}{control}{yasa_rem_to_n2w} in the controls
+and \val{c6}{rbd}{yasa_rem_to_n2w} in the patients. YASA is the only model whose REM error grows
+markedly in the patient group, which is the direction an RBD effect would take; with the gate shut
+and no ages recorded this is an observation, not a finding. These shares pool epochs, whereas the
+gate averaged each person's own recall, so they are not comparable with the recalls above.
 
 Two departures are recorded with the arm. \texttt{rbd10} and \texttt{rbd11} are the same recording
 published under two names --- byte-identical signals, annotations agreeing on
@@ -825,6 +844,19 @@ people. Separately, the committed \texttt{report()} evaluated the gate and C3 bu
 and C5; those were computed afterwards from the arm's own saved per-record output by
 \texttt{analysis/rbd\_arm\_remaining.py}, with the same bootstrap and seed and no threshold chosen
 after the fact.
+
+\textbf{The scorer arm, by its labels.} Its verdicts are stored with the result, in
+\texttt{results/\allowbreak scorer\_decomposition/\allowbreak scorer\_decomposition.json},
+and are collected here so that
+every registered prediction of that arm can be matched to one: \textbf{B1} (model errors
+concentrate where the scorers disagree) \emph{not supported} for v2 or the CNN, supported for YASA;
+\textbf{B2} (errors remain where the scorers are unanimous) \emph{supported} for both headband
+models, which is the result Section~\ref{sec:decomp} leans on; \textbf{B3} (the stage ordering
+matches human agreement) \emph{supported} for all three models; \textbf{B4} (harder against one
+human than against their consensus) \emph{supported} for all three. \textbf{B5} and \textbf{B6}
+were registered without a stored verdict string; their numbers are in the same file, and B5's
+difference in mean pairwise scorer agreement between the cohorts has an interval that includes
+zero.
 
 \subsection{Checks added after the pre-registered result}
 These were logged as addenda before they were run. Holm correction across the six wake tests of the

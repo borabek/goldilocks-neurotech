@@ -261,8 +261,12 @@ RETIRED = [
 # retracted wording: the correction notes, the release notes, and this file. Listing the outward
 # documents by hand was the earlier approach and it missed three, all under research_outputs/,
 # where arm write-ups restate the project's overall findings and go stale with them.
+# Files allowed to state a claim this project has since retracted, because recording the
+# retraction is their job. hackathon/ is the November hackathon's own record: its "five seeds"
+# are five seeds of the temporal head on a frozen trunk, a different experiment from the
+# twenty-seed plain-CNN study, so the seed-scope check must not read it as a stale claim.
 HISTORICAL = ('docs/CORRECTION_', 'RELEASE_NOTES_', 'scripts/verify_claims.py',
-              'research_outputs/additivity/README.md')
+              'research_outputs/additivity/README.md', 'hackathon/')
 
 
 def prose_files():
@@ -282,9 +286,15 @@ def check_seed_scope():
     bad = []
     for rel, p in prose_files():
         text = p.read_text(errors='replace')
-        if 'seeds}{boas_kappa' in text or 'seeds@boas_kappa' in text:
-            if 'seeds20' not in text:
-                bad.append(rel)
+        says_five = ('seeds}{boas_kappa' in text or 'seeds@boas_kappa' in text
+                     or re.search(r'\bfive[\s\n]+seeds\b', text, re.I)
+                     or re.search(r'\bfive of the 19\b', text, re.I))
+        says_twenty = ('seeds20' in text
+                       or re.search(r'\btwenty[\s\n]+seeds\b', text, re.I)
+                       or re.search(r'\b20[\s\n]+seeds\b', text)
+                       or re.search(r'\ball twenty\b', text, re.I))
+        if says_five and not says_twenty:
+            bad.append(rel)
     return bad
 
 

@@ -1,0 +1,258 @@
+{
+ "boas": {
+  "bib": {
+   "author": "Lopez-Larraz, Eduardo",
+   "title": "The Bitbrain Open Access Sleep (BOAS) dataset",
+   "year": "2025",
+   "venue": "OpenNeuro ds005555, version 1.1.3"
+  },
+  "hit": {
+   "doi": "10.7717/peerj-cs.3940/supp-1",
+   "title": "Supplemental Information 1: BitBrain Dataset.",
+   "subtitle": "",
+   "authors": null,
+   "year": null,
+   "score": 32.685482
+  }
+ },
+ "kemp2000": {
+  "bib": {
+   "author": "Kemp, Bob",
+   "title": "Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG",
+   "year": "",
+   "venue": "IEEE Transactions on Biomedical Engineering"
+  },
+  "hit": {
+   "doi": "10.1109/10.867928",
+   "title": "Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG",
+   "subtitle": "",
+   "authors": "Kemp; Zwinderman; Tuk et al.",
+   "year": 2000,
+   "score": 71.58472
+  }
+ },
+ "dod": {
+  "bib": {
+   "author": "Guillot, Antoine",
+   "title": "Dreem Open Datasets: Multi-scored sleep datasets to compare human and automated sleep staging",
+   "year": "",
+   "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering"
+  },
+  "hit": {
+   "doi": "10.1109/tnsre.2020.3011181",
+   "title": "Dreem Open Datasets: Multi-Scored Sleep Datasets to Compare Human and Automated Sleep Staging",
+   "subtitle": "",
+   "authors": "Guillot; Sauvet; During et al.",
+   "year": 2020,
+   "score": 91.94767
+  }
+ },
+ "hmc": {
+  "bib": {
+   "author": "Alvarez-Estevez, Diego",
+   "title": "Haaglanden Medisch Centrum sleep staging database",
+   "year": "2022",
+   "venue": "PhysioNet, version 1.1"
+  },
+  "hit": {
+   "doi": "10.1016/j.sleep.2023.11.1093",
+   "title": "Enhancing inter-database generalization and data-privacy safe-warding in automatic sleep staging using decentralized deep-learning strategies",
+   "subtitle": "",
+   "authors": "Anido-Alonso; Alvarez-Estevez",
+   "year": 2024,
+   "score": 41.620655
+  }
+ },
+ "alvarez2021": {
+  "bib": {
+   "author": "Alvarez-Estevez, Diego",
+   "title": "Inter-database validation of a deep learning approach for automatic sleep scoring",
+   "year": "",
+   "venue": "PLoS ONE"
+  },
+  "hit": {
+   "doi": "10.1371/journal.pone.0256111",
+   "title": "Inter-database validation of a deep learning approach for automatic sleep scoring",
+   "subtitle": "",
+   "authors": "Alvarez-Estevez; Rijsman",
+   "year": 2021,
+   "score": 74.39293
+  }
+ },
+ "robustsleepnet": {
+  "bib": {
+   "author": "Guillot, Antoine",
+   "title": "RobustSleepNet: Transfer learning for automated sleep staging at scale",
+   "year": "",
+   "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering"
+  },
+  "hit": {
+   "doi": "10.1109/tnsre.2021.3098968",
+   "title": "RobustSleepNet: Transfer Learning for Automated Sleep Staging at Scale",
+   "subtitle": "",
+   "authors": "Guillot; Thorey",
+   "year": 2021,
+   "score": 58.473423
+  }
+ },
+ "sleepdg": {
+  "bib": {
+   "author": "Wang, Jiquan",
+   "title": "Generalizable sleep staging via multi-level domain alignment",
+   "year": "2024",
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+  },
+  "hit": {
+   "doi": "10.1609/aaai.v38i1.27779",
+   "title": "Generalizable Sleep Staging via Multi-Level Domain Alignment",
+   "subtitle": "",
+   "authors": "Wang; Zhao; Jiang et al.",
+   "year": 2024,
+   "score": 56.174446
+  }
+ },
+ "usleep": {
+  "bib": {
+   "author": "Perslev, Mathias",
+   "title": "U-Sleep: resilient high-frequency sleep staging",
+   "year": "",
+   "venue": "npj Digital Medicine"
+  },
+  "hit": {
+   "doi": "10.1038/s41746-021-00440-5",
+   "title": "U-Sleep: resilient high-frequency sleep staging",
+   "subtitle": "",
+   "authors": "Perslev; Darkner; Kempfner et al.",
+   "year": 2021,
+   "score": 58.64831
+  }
+ },
+ "yasa": {
+  "bib": {
+   "author": "Vallat, Raphael",
+   "title": "An open-source, high-performance tool for automated sleep staging",
+   "year": "",
+   "venue": "eLife"
+  },
+  "hit": {
+   "doi": "10.1101/2021.05.28.446165",
+   "title": "A universal, open-source, high-performance tool for automated sleep staging",
+   "subtitle": "",
+   "authors": "Vallat; Walker",
+   "year": 2021,
+   "score": 71.35705
+  }
+ },
+ "phan2022": {
+  "bib": {
+   "author": "Phan, Huy",
+   "title": "Automatic sleep staging of EEG signals: recent development, challenges, and future directions",
+   "year": "",
+   "venue": "Physiological Measurement"
+  },
+  "hit": {
+   "doi": "10.1088/1361-6579/ac6049",
+   "title": "Automatic sleep staging of EEG signals: recent development, challenges, and future directions",
+   "subtitle": "",
+   "authors": "Phan; Mikkelsen",
+   "year": 2022,
+   "score": 73.884575
+  }
+ },
+ "miller2021": {
+  "bib": {
+   "author": "Miller, John",
+   "title": "Accuracy on the line: on the strong correlation between out-of-distribution and in-distribution generalization",
+   "year": "2021",
+   "venue": "Proceedings of the 38th International Conference on Machine Learning"
+  },
+  "hit": {
+   "doi": "10.32657/10356/168654",
+   "title": "Removing bias for out-of-distribution generalization",
+   "subtitle": "",
+   "authors": "Qi et al.",
+   "year": null,
+   "score": 36.22526
+  }
+ },
+ "gulrajani2021": {
+  "bib": {
+   "author": "Gulrajani, Ishaan",
+   "title": "In search of lost domain generalization",
+   "year": "2021",
+   "venue": "International Conference on Learning Representations"
+  },
+  "hit": {
+   "doi": "10.1093/oso/9780197567135.001.0001",
+   "title": "In Search of Lost Glory",
+   "subtitle": "Sindhi Nationalism in Pakistan",
+   "authors": "Faiz",
+   "year": 2021,
+   "score": 25.212585
+  }
+ },
+ "geifman2017": {
+  "bib": {
+   "author": "Geifman, Yonatan",
+   "title": "Selective classification for deep neural networks",
+   "year": "2017",
+   "venue": "Advances in Neural Information Processing Systems"
+  },
+  "hit": {
+   "doi": "10.52202/075280-0996",
+   "title": "Window-Based Distribution Shift Detection for Deep Neural Networks",
+   "subtitle": "",
+   "authors": "Bar-Shalom; Geifman; El-Yaniv",
+   "year": 2023,
+   "score": 32.33784
+  }
+ },
+ "ulyanov2016": {
+  "bib": {
+   "author": "Ulyanov, Dmitry",
+   "title": "Instance normalization: the missing ingredient for fast stylization",
+   "year": "2016",
+   "venue": "arXiv preprint arXiv:1607.08022"
+  },
+  "hit": {
+   "doi": "10.24852/pa2016.2.16.151.163",
+   "title": "New Studies on the Territory of Malyi Gorodok on Bolgar Fortifi ed Settlement",
+   "subtitle": "",
+   "authors": "Institute of Archaeology of the Russian  Academy of Sciences. Dmitry Ulyanov St., 19, Moscow, 117036, Russian Federation; Belyaev; Elkina et al.",
+   "year": 2016,
+   "score": 29.229797
+  }
+ },
+ "yousfan2024": {
+  "bib": {
+   "author": "Yousfan, Amal",
+   "title": "A comprehensive study on nanoparticle drug delivery to the brain: application of machine learning techniques",
+   "year": "",
+   "venue": "Molecular Pharmaceutics"
+  },
+  "hit": {
+   "doi": "10.1021/acs.molpharmaceut.3c00880.s001",
+   "title": "A Comprehensive Study on Nanoparticle Drug Delivery to the Brain: Application of Machine Learning Techniques",
+   "subtitle": "",
+   "authors": null,
+   "year": null,
+   "score": 67.13494
+  }
+ },
+ "damour2022": {
+  "bib": {
+   "author": "DAmour, Alexander",
+   "title": "Underspecification presents challenges for credibility in modern machine learning",
+   "year": "",
+   "venue": "Journal of Machine Learning Research"
+  },
+  "hit": {
+   "doi": "10.1016/j.modpat.2024.100422",
+   "title": "Tissue Contamination Challenges the Credibility of Machine Learning Models in Real World Digital Pathology",
+   "subtitle": "",
+   "authors": "Irmakci; Nateghi; Zhou et al.",
+   "year": 2024,
+   "score": 26.49845
+  }
+ }
+}

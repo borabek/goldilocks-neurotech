@@ -99,6 +99,16 @@ def main():
     for k, v in rx['five_seeds']['ranges'].items():
         put(f'seeds@{k}@min', v['min'], 3 if k == 'boas_kappa' else 2)
         put(f'seeds@{k}@max', v['max'], 3 if k == 'boas_kappa' else 2)
+    d4 = load('results/derivation_arm/derivation_arm.json')['D4']
+    for pair in ('dodh_v2_vs_cnn', 'dodo_v2_vs_cnn'):
+        put(f'der@{pair}@rho', d4[pair]['rho'], 2)
+        put(f'der@{pair}@p', d4[pair]['p'], 2)
+    c6 = load('results/rbd_arm/c6_confusion.json')
+    for grp, e in c6['groups'].items():
+        put(f'c6@{grp}@records', e['records'], 0)
+        for m, st in e['models'].items():
+            put(f'c6@{grp}@{m}_rem_to_n2w', st['rem_called_n2_or_wake_share'], 2)
+            put(f'c6@{grp}@{m}_rem_epochs', st['reference_rem_epochs'], 0)
     ss = load('results/paper/seed_spread.json')
     for grp, key in (('seeds5', 'registered_five'), ('seeds20', 'all_twenty')):
         for k, v in ss[key].items():

@@ -27,10 +27,14 @@ section is a short version of this.
   signals, and 20 people rule out a drop the size of the DOD-H one but not a small one. The test says
   the recorder is not what breaks these models; it does not say which of population, scorers, scoring
   rules, derivation or recording length does, because the external datasets change all of them at once.
-- **Rank correlations are imprecise.** Eight frozen models, or 19 with retrained models and extra seeds,
-  give wide uncertainty on Kendall's tau. Five of the 19 are seeds of one recipe with nearly identical
-  BOAS kappa, which pulls tau towards zero, and the person-resampled intervals are shrunk towards zero
-  by the same noise. Read the wider test as support for the eight-model result.
+- **Rank correlations are imprecise.** Eight frozen models, or 19 with retrained models and extra
+  seeds, give wide uncertainty on Kendall's tau, and the person-resampled intervals are shrunk towards
+  zero by the same noise. Read the wider test as support for the eight-model result. An earlier
+  version of this note said that five of the 19 were seeds of one recipe with nearly identical BOAS
+  kappa. Twenty seeds of that recipe later showed BOAS kappa running from 0.669 to 0.740, nine times
+  the band those five spanned, so the five were an unusually tight sample and the word
+  "indistinguishable" has been withdrawn from the paper. Across the twenty, BOAS kappa does not
+  predict Sleep-EDF wake recall at all (Kendall's tau -0.04, interval -0.41 to 0.36).
 - **YASA is not a neutral comparison.** It was trained on clinical PSG and the three external datasets
   are clinical-style recordings, so its win there says that training data matching the test domain
   matters. It was the worst model on the headband. It was also run on frontal channels, not the

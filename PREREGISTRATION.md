@@ -736,3 +736,22 @@ Two consequences, both written into the paper:
 2. A new descriptive result, which no rule covers: across the twenty, BOAS kappa does not predict
    Sleep-EDF wake recall (Kendall's tau -0.04, 95% bootstrap interval -0.41 to 0.36). The seed
    with the lowest headband kappa has the highest external wake recall.
+
+## Addendum, 22 December 2026: C6 computed
+
+C6 of the CAP arm, registered as descriptive with no threshold, was not computed when the rest of
+the arm was run, although the paper said it was in the result files. It is now computed, by
+`analysis/rbd_arm_c6.py`, from the predictions that arm already saved; no modelling choice was
+added and no threshold applied. The paper reports it. The gate stays shut and the arm still makes
+no claim about the disorder.
+
+## Addendum, 22 December 2026: D4 recorded as unevaluable
+
+D4 of the derivation arm asked whether the two model families disagree on which derivation is best,
+and set its criterion on a correlation interval. No interval was computed, and with five
+derivations per cohort a Spearman coefficient rests on five paired ranks, so no interval would be
+informative. The coefficients are in the result file and neither is distinguishable from zero,
+which is the direction D4 predicted, but the test as registered is underpowered. It is recorded as
+unevaluable rather than as support, and the paper says so. This was found in a pre-submission check
+on 22 December, not at the time the arm was run.
+
