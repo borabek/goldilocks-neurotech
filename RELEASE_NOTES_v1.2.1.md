@@ -24,8 +24,8 @@ now recorded as contradicted. What was wrong in v1.2.0:
   fails on everything it reports.
 
 The paper now has its own record as a preprint, doi:10.5281/zenodo.25547979; 10.5281/zenodo.25105386 stays
-the DOI of the code. The author is given as Bora Ilban Bayrakci everywhere, with an ORCID iD, and the paper
-has a statement on ethics, funding and interests.
+the DOI of the code. The author is given as Bora Ilban Bayrakci in the paper, `CITATION.cff` and README, with an
+ORCID iD, and the paper has a statement on ethics, funding and interests.
 
 New since v1.2.0: a project page (`site/`), the C6 confusion matrices (`results/rbd_arm/c6_confusion.json`), ages and sexes of
 the scored CAP records (`results/rbd_arm/demographics.json`), and DOIs in the bibliography.
