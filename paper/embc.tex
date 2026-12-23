@@ -43,7 +43,7 @@ nights and labels fixed, moved the feature model by $\val{psg}{v2}{change}$
 [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the convolutional model by
 \val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], contradicting three
 of four pre-registered predictions: the recording device is not the cause of the external drop.
-Isolating the population, the electrode position and the derivation accounted for
+Summed with it, the population, the electrode position and the derivation accounted for
 \val{add}{v2}{share_pct}\% of the feature model's drop of half a kappa but
 \val{add}{cnn}{share_pct}\% of the convolutional model's, and on epochs where all five technologists agreed the feature model was still
 wrong on \val{sc}{v2}{easy_pct}\% of them, so reference noise is not the cause either.
@@ -125,8 +125,8 @@ likely cause; it is not.
 \includegraphics[width=\columnwidth]{figures/fig5_decomposition.pdf}
 \caption{Each factor isolated against the whole drop, in the same units. Bars are 95\% person-level
 bootstrap intervals; the last row is the headband result minus the DOD-H result for the same model
-and carries none, being unpaired. The four isolated factors do not account for the distance they sit
-beside.}
+and carries none, being unpaired. The derivation row is an exploratory contrast; the shares quoted in the text use the registered spread
+of Table~\ref{tab:embc}.}
 \label{fig:embc_decomp}
 \end{figure}
 
@@ -152,11 +152,11 @@ Fig.~\ref{fig:embc_decomp} and Table~\ref{tab:embc} isolate four factors. Swappi
 by the same group under the same protocol cost the CNN \val{pop}{cnn}{change}
 [\val{pop}{cnn}{change_lo}, \val{pop}{cnn}{change_hi}] and v2 nothing measurable. Reading a different
 pair of electrodes off the same head on the same night moves the score by up to
-\val{der}{dodh_v2}{spread} for v2, and the best derivation for every headband model in both cohorts
-is the one closest to its training montage, not the one that spans the most cortex. Electrode
-position contributes least. No isolated factor is worth more than about a tenth of a kappa; summed,
+\val{der}{dodh_v2}{spread} for v2, and the best derivation for both v2 and the CNN, in both cohorts,
+is the one closest to their training montage, not the one that spans the most cortex. The recorder
+contributes least. No isolated factor is worth more than \val{pop}{cnn}{change}; summed as magnitudes,
 the four account for \val{add}{v2}{share_pct}\% of v2's drop against \val{add}{cnn}{share_pct}\% of
-the CNN's, and the two families are moved in different directions by different factors.
+the CNN's, and different factors carry the two families.
 
 \subsection{The reference is not the explanation}
 

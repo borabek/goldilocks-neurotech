@@ -38,13 +38,13 @@ beside the headband: with people, nights and labels fixed, changing the amplifie
 v2 by $\val{psg}{v2}{change}$ and the CNN by \val{psg}{cnn}{change}, contradicting three of four
 predictions. Two further pre-registered tests took the rest apart: swapping healthy volunteers for
 \val{pop}{all}{patients} apnoea patients recorded by the same group under the same protocol cost the
-CNN \val{pop}{cnn}{change} and v2 nothing measurable, while changing which pair of frontal electrodes
-is read off the same head moved v2 by \val{pop}{deriv_v2}{change}; and on epochs where all five DOD-H
-technologists agree, v2 is still wrong \val{sc}{v2}{easy} of the time. No isolated factor is worth more
-than about a tenth of a kappa against the half a kappa a new dataset costs. Finally, the training seed
-alone moved Sleep-EDF wake recall between
-\val{seeds}{sleep_edf_wake_recall}{min} and \val{seeds}{sleep_edf_wake_recall}{max} while headband
-kappa stayed between \val{seeds}{boas_kappa}{min} and \val{seeds}{boas_kappa}{max}.
+CNN \val{pop}{cnn}{change} and v2 nothing measurable, and on epochs where all five DOD-H
+technologists agree, v2 is still wrong \val{sc}{v2}{easy} of the time. An exploratory contrast adds that changing which pair of
+frontal electrodes is read off the same head moved v2 by \val{pop}{deriv_v2}{change}. No isolated factor is
+worth more than \val{pop}{cnn}{change} against the half a kappa a new dataset costs. Finally, across
+\val{seeds20}{boas_kappa}{n} runs of one recipe the training seed alone moved Sleep-EDF wake recall between
+\val{seeds20}{sleep_edf_wake_recall}{min} and \val{seeds20}{sleep_edf_wake_recall}{max}, with no relation to
+headband kappa (\val{seeds20}{boas_kappa}{min} to \val{seeds20}{boas_kappa}{max}).
 \end{abstract}
 
 \section{Introduction}
@@ -100,8 +100,7 @@ order changes (Figure~\ref{fig:ranking}, Table~\ref{tab:kappa}). Kendall's $\tau
 external kappa was $\val{rank}{sleep_edf}{tau}$ on Sleep-EDF, $\val{rank}{dodh}{tau}$ on DOD-H and
 $\val{rank}{hmc}{tau}$ on HMC. Widening the test to all \val{rankx}{all}{models} headband models,
 including retrained CNNs and extra seeds, gave $\val{rankx}{sleep_edf}{tau}$, $\val{rankx}{dodh}{tau}$
-and $\val{rankx}{hmc}{tau}$; we read it as support, not a separate test, because seeds of one recipe
-have near-identical BOAS kappas. The class-balanced CNN, the weakest frozen model on BOAS
+and $\val{rankx}{hmc}{tau}$; we read it as support, not a separate test, because several of its models are seeds of one recipe. The class-balanced CNN, the weakest frozen model on BOAS
 (\val{boas}{cnn_balanced}{kappa}), was the best headband model on DOD-H (\val{dodh}{cnn_balanced}{kappa})
 and HMC (\val{hmc}{cnn_balanced}{kappa}). YASA came last on the headband yet beat the best headband
 model, chosen after the fact, by \val{rankx}{sleep_edf}{yasadiff}, \val{rankx}{dodh}{yasadiff} and
@@ -162,7 +161,7 @@ rule survives, but the cause is not the hardware.
 
 \subsection{Taking the rest of the gap apart}
 
-Two more factors can be isolated in public data, both pre-registered before their data was opened.
+The population and the reference can also be isolated in public data, and both tests were pre-registered.
 DOD-O is DOD-H's sibling: \val{pop}{all}{patients} apnoea patients, same group, same device, same
 five-scorer protocol. The two do not share a montage, so both cohorts were scored on the two frontal
 derivations they do share, which meant re-scoring DOD-H. Healthy minus patients in mean per-person
@@ -187,10 +186,9 @@ Across five seeds the plain CNN's headband kappa stayed between \val{seeds}{boas
 \val{seeds}{boas_kappa}{max}, while its wake recall ranged from \val{seeds}{sleep_edf_wake_recall}{min}
 to \val{seeds}{sleep_edf_wake_recall}{max} on Sleep-EDF, \val{seeds}{dodh_wake_recall}{min} to
 \val{seeds}{dodh_wake_recall}{max} on DOD-H and \val{seeds}{hmc_wake_recall}{min} to
-\val{seeds}{hmc_wake_recall}{max} on HMC. Fifteen further seeds, trained later as a block and reported
-without selection, widen the headband range to \val{seeds20}{boas_kappa}{min}--\val{seeds20}{boas_kappa}{max}
+\val{seeds}{hmc_wake_recall}{max} on HMC. Fifteen further seeds, trained later as a block and all reported, widen the headband range to \val{seeds20}{boas_kappa}{min}--\val{seeds20}{boas_kappa}{max}
 and the Sleep-EDF range to \val{seeds20}{sleep_edf_wake_recall}{min}--\val{seeds20}{sleep_edf_wake_recall}{max};
-across those twenty the headband score does not predict the external one (tau $\val{seeds20}{rank}{tau}$).
+across those twenty the headband score shows no relation to the external one (tau $\val{seeds20}{rank}{tau}$).
 Four of nine matched-seed comparisons for the dropout model
 were at or below zero. This is underspecification \cite{damour2022} in a small, concrete form.
 
@@ -212,8 +210,7 @@ is the wrong one. The sequel is less tidy: having ruled out the recorder we pre-
 population as the cause, and it is not that either, except for the CNN. The factor that moves v2 most
 is the one nobody writes a hypothesis about, which electrodes are read; the reference explains none of
 it; and four factors isolated one at a time account for \val{add}{v2}{share_pct}\% of v2's drop of
-half a kappa but \val{add}{cnn}{share_pct}\% of the CNN's, pushing the two families in opposite
-directions. The useful unit is the dataset, not any of its
+half a kappa but \val{add}{cnn}{share_pct}\% of the CNN's, with different factors carrying the two families. The useful unit is the dataset, not any of its
 parts. A single-seed comparison of architectures under such shift can say very little, however
 carefully its in-domain score was measured.
 
@@ -222,8 +219,9 @@ development. Rank correlations over this many models are imprecise. The frozen C
 one seed. The PSG comparison isolates the recorder within one laboratory and night, rules out a drop of
 the size seen on DOD-H but not a small one, and its labels were scored on the PSG signals. The
 population contrast mixes who is recorded with a sleep-fragmenting condition and is unpaired, 25
-against 55; the derivation comparison is exploratory; the factors were measured in three different
-settings and cannot be added; the scorer analysis rests on one dataset's five technologists. Nothing here
+against 55; the derivation contrast is exploratory (the shares use a registered five-derivation comparison instead);
+the factors were measured in three different settings, so adding them, as magnitudes, assumes an
+independence they do not have; the scorer analysis rests on one dataset's five technologists. Nothing here
 supports clinical use. Code, frozen models, predictions and the pre-registration are released
 (anonymised for review).
 

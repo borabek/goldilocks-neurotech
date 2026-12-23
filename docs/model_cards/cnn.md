@@ -41,9 +41,10 @@ variant by its BOAS score would have picked the wrong one.
   so on 23-hour recordings it reports about 13 extra hours of sleep. On night-only PSG it finds half
   (DOD-H) to two thirds (HMC) of wake. It uses 16-30 Hz power as a wake cue, which forehead headband
   wake carries about twice as much of as Fpz-Cz wake.
-- **Seed sensitivity.** Five copies of the plain CNN, trained on the same data with the same recipe
-  and different seeds, score between 0.719 and 0.727 kappa on the headband. Off it they disagree:
-  wake recall runs from 0.10 to 0.37 on Sleep-EDF, 0.45 to 0.65 on DOD-H and 0.61 to 0.76 on HMC.
+- **Seed sensitivity.** Twenty copies of the plain CNN, trained on the same data with the same recipe
+  and different seeds, score between 0.669 and 0.740 kappa on the headband and find between 7% and 46% of
+  wake on Sleep-EDF, with no relation between the two. The first five of them, the only ones scored
+  elsewhere, run from 0.45 to 0.65 wake recall on DOD-H and 0.61 to 0.76 on HMC.
   Treat a difference between two single-seed CNNs on external data as noise unless it is well
   outside that spread.
 - **Retraining without beta does not fix it.** `cnn_hfdrop` (16-30 Hz dropped at random during

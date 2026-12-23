@@ -67,7 +67,7 @@ def main():
     bench = load('results/paper/benchmark.json')['table']
 
     summary = {'seed': SEED, 'resamples': RESAMPLES, 'pre_registered': False, 'models': {}}
-    for name, bench_key in (('v2', 'v2'), ('cnn', 'cnn_context_sqrtbalanced')):
+    for name, bench_key in (('v2', 'v2'), ('cnn', 'cnn')):
         p = psg['primary_paired_kappa_change'][name]
         pl = pop['placement_frontal_minus_central']['dodh'][name]
         po = pop['primary_healthy_minus_patients_frontal'][name]

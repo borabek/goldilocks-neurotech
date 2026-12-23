@@ -178,7 +178,7 @@ th{font-weight:600;color:var(--mut);font-size:13px}.scroll{overflow-x:auto}
 <section class="band"><div class="grid">
 <div class="sheet"><h3>Kappa on this dataset</h3><div class="scroll"><table id="bench"></table></div><p class="note">Mean over people, whole recording. From results/paper/benchmark.json.</p></div>
 <div class="sheet"><h3>Headband rank does not carry over</h3><div class="fig" id="rank" style="min-height:260px"><svg role="img" aria-label="Kappa of each model on each dataset"></svg></div><p class="note" id="taunote"></p></div>
-<div class="sheet"><h3>Same recipe, five seeds</h3><div class="scroll"><table id="seeds"></table></div><p class="note">Plain CNN, 10 training passes, only the seed changed. Headband kappa barely moves; external wake recall does.</p></div>
+<div class="sheet"><h3>Same recipe, the five registered seeds</h3><div class="scroll"><table id="seeds"></table></div><p class="note">Plain CNN, 10 training passes, only the seed changed. Over all twenty seeds trained, headband kappa runs from 0.669 to 0.740 and Sleep-EDF wake recall from 0.07 to 0.46.</p></div>
 <div class="sheet"><h3>Pre-registered verdicts</h3><div class="scroll"><table id="verd"></table></div><p class="note">Hypotheses fixed before DOD-H and HMC were opened (tag prereg-v1).</p></div>
 <div class="sheet"><h3>What the gap is made of</h3><p class="note" id="correction"></p><div class="scroll"><table id="decomp"></table></div><p class="note" id="decompnote"></p></div>
 <div class="sheet"><h3>Changing only the recorder</h3><div class="scroll"><table id="psg"></table></div><p class="note" id="psgnote"></p></div>

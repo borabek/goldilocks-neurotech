@@ -26,14 +26,12 @@ No headband model clears either threshold, let alone both.
 ## What is worth keeping anyway
 
 **The data is fine; the models are not.** YASA stages the same nine recordings at kappa 0.704. A
-reader could have concluded that forty-year-old Italian recordings are simply unscoreable. They are
-not.
+reader could have concluded that these recordings are simply unscoreable. They are not.
 
 **v2 scores better on CAP than on DOD-H**, by +0.192 [0.078, 0.311], p = 0.0008. This contradicts
-the arm's own first prediction. A single-scorer recording from the 1980s or 1990s, scored under
-Rechtschaffen and Kales rules, is easier for the feature model than a modern five-scorer research
-dataset. Only the CNN fell as predicted, by −0.188 [−0.260, −0.112]. Whatever orders these datasets
-by difficulty, it is not their age or their tidiness.
+the arm's own first prediction. An Italian clinical recording scored under
+Rechtschaffen and Kales rules is easier for the feature model than a five-scorer research dataset. Only the CNN fell as predicted, by −0.188 [−0.260, −0.112]. Whatever orders these datasets
+by difficulty, it is not how current their scoring rules are.
 
 ## Verdicts
 
@@ -46,11 +44,15 @@ by difficulty, it is not their age or their tidiness.
 | C5, YASA loses less ground than both | not supported — only the CNN loses ground |
 | C6, confusion matrices per group | descriptive, in the result files |
 
-C3 is uninterpretable twice over: the gate closed, and **no CAP record carries an age**, so the
-RBD-against-control difference cannot be separated from age. It is reported for completeness only:
+C3 is uninterpretable twice over: the gate closed, and the groups are **37 years apart** in mean age
+(controls 33, 7 women and 2 men; RBD 71, 3 women and 18 men). The plan allowed ten years, so the
+difference is one of age and disorder together. Until 23 December this page said the database gave no ages. That was wrong: the annotation headers hold none, but the database publishes them for
+every record in `gender-age.xlsx`. It is reported for completeness only:
 v2 −0.141 [−0.264, −0.018], YASA −0.254 [−0.364, −0.145].
 
-## Departures, all logged before scoring
+## Departures
+
+The first two were logged before scoring, the third was found after it.
 
 - **`rbd10` and `rbd11` are one recording.** Byte-identical signals over 6,435,000 samples;
   only the annotations differ, agreeing on 0.983 of 858 epochs (15 epochs differ). Both appear in
@@ -78,7 +80,10 @@ equally and is noted here because it was noticed here.
 
 - `results/rbd_arm/summary.json` — the gate, per-group metrics with person-level bootstrap intervals, C3
 - `results/rbd_arm/remaining_predictions.json` — C1, C2, C4, C5
+- `results/rbd_arm/c6_confusion.json` — C6
+- `results/rbd_arm/demographics.json` — age and sex of the scored records
 - `results/rbd_arm/duplicate_check.json`, `results/rbd_arm/environment.json`
 - `results/rbd_arm/<record>.json` — per record
-- `analysis/rbd_arm.py` (pre-registered), `analysis/rbd_arm_remaining.py` (after the fact)
+- `analysis/rbd_arm.py` (pre-registered), `analysis/rbd_arm_remaining.py`, `analysis/rbd_arm_c6.py` and
+  `analysis/rbd_arm_ages.py` (after the fact)
 - `scripts/fetch_cap.py` — fetch and compact

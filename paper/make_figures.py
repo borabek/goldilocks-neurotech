@@ -111,9 +111,11 @@ def fig_mechanism():
                    label=label if k == 0 else None, zorder=3)
             a.plot([k + (j - 1) * 0.22 - 0.08, k + (j - 1) * 0.22 + 0.08], [np.mean(vals)] * 2, color=col, lw=1.2)
     a.set_xticks(range(len(DATASETS)), [NAMES[d] for d in DATASETS])
-    a.set_ylim(0, 1)
+    a.set_ylim(0, 1.16)
+    a.set_yticks(np.arange(0, 1.01, 0.2))
     a.set_ylabel('Wake recall, one dot per seed')
-    a.legend(loc='upper right', frameon=False, ncol=1)
+    # one row above the data: as a column it covered the HMC seeds
+    a.legend(loc='upper left', frameon=False, ncol=3, columnspacing=1.0, handletextpad=0.2, borderaxespad=0.1)
     a.set_title('(a) Wake recall across training seeds', loc='left')
     grid(a)
 
@@ -191,19 +193,19 @@ def fig_decomposition():
     b = load('results/paper/benchmark.json')['table']
 
     gap = {m: b['boas'][m]['kappa']['mean'] - b['dodh'][m]['kappa']['mean']
-           for m in ('v2', 'cnn_context_sqrtbalanced')}
+           for m in ('v2', 'cnn')}
     rows = [
-        ('Recorder', 'headband vs PSG, same nights', 25,
+        ('Recorder', 'headband vs PSG, same nights', len(psg['people']),
          {m: (d['mean'], d['ci95']) for m, d in psg['primary_paired_kappa_change'].items()}),
-        ('Derivation', 'FP pair vs F3 pair, same nights', 25,
+        ('FP vs F3 pair', 'derivation, same nights', 25,
          {m: (d['common_minus_fp'], d['ci95'])
           for m, d in pop['exploratory_derivation_paired_dodh'].items()}),
         ('Position', 'frontal vs central', 25,
          {m: (d['difference'], d['ci95']) for m, d in pop['placement_frontal_minus_central']['dodh'].items()}),
         ('Population', 'healthy vs apnoea', 80,
          {m: (d['difference'], d['ci95']) for m, d in pop['primary_healthy_minus_patients_frontal'].items()}),
-        ('All at once', 'headband to DOD-H', '25 vs 25',
-         {'v2': (gap['v2'], None), 'cnn': (gap['cnn_context_sqrtbalanced'], None)}),
+        ('All at once', 'headband to DOD-H', '20 vs 25',
+         {'v2': (gap['v2'], None), 'cnn': (gap['cnn'], None)}),
     ]
 
     fig, ax = plt.subplots(figsize=(3.45, 2.75))
@@ -236,7 +238,7 @@ def fig_decomposition():
     ax.plot([0.355], [4.17], marker='o', ms=4.6, color=V2, mec='white', mew=0.7, clip_on=False)
     ax.text(0.375, 4.17, 'v2 (features)', va='center', color=INK, fontsize=7)
     ax.plot([0.355], [3.7], marker='s', ms=4.6, color=CNN, mec='white', mew=0.7, clip_on=False)
-    ax.text(0.375, 3.7, 'best CNN', va='center', color=INK, fontsize=7)
+    ax.text(0.375, 3.7, 'CNN', va='center', color=INK, fontsize=7)
     ax.text(0.62, 4.62, 'bars: 95% person-level bootstrap', ha='right', va='center',
             color=MUTED, fontsize=6.5)
     fig.tight_layout()

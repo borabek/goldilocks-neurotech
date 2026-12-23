@@ -16,10 +16,10 @@ none of them large enough
 recordings. Which part of that loss belongs to the device, to the montage, to the patients and to
 the scorers has not been separated with the other factors held fixed.
 
-**Methods.** Four model families were frozen after training on forehead-headband recordings with
-simultaneous polysomnography, then evaluated under analysis plans registered publicly before each
-dataset was opened. Four factors were isolated in turn, each with the nights, the labels and the
-model held constant: the recorder, using nights where a headband and a polysomnograph recorded the
+**Methods.** Two model families trained on forehead-headband recordings were frozen, then evaluated
+under analysis plans committed before each test was run, with YASA as a comparator trained on clinical
+recordings. Four factors were isolated in turn with the model held constant, the first three also on
+the same nights and labels: the recorder, using nights where a headband and a polysomnograph recorded the
 same sleep; the derivation, across the five derivations two sibling cohorts share; the electrode
 position, frontal against central; and the population, {{pop@all@healthy}} healthy volunteers
 against {{pop@all@patients}} apnoea patients recorded by one group under one protocol. All intervals
@@ -29,8 +29,7 @@ are person-level bootstraps over 10,000 resamples with Holm correction within ea
 ({{psg@v2@change_lo}} to {{psg@v2@change_hi}}) and the convolutional model by {{psg@cnn@change}}
 ({{psg@cnn@change_lo}} to {{psg@cnn@change_hi}}). The whole spread across five derivations was
 {{der@dodh_v2@spread}} ({{der@dodh_v2@spread_lo}} to {{der@dodh_v2@spread_hi}}) for the feature
-model, and the best derivation for every headband model in both cohorts was the one closest to its
-training montage rather than the one spanning the most cortex. The population cost the convolutional
+model, and the best derivation for both families in both cohorts was the one closest to their training montage rather than the one spanning the most cortex. The population cost the convolutional
 model {{pop@cnn@change}} ({{pop@cnn@change_lo}} to {{pop@cnn@change_hi}}) and the feature model
 nothing measurable. Against these, the whole drop from headband to clinical recordings was
 {{gap@v2@value}} and {{gap@cnn@value}}. Inter-scorer agreement cannot absorb the remainder: the
@@ -39,8 +38,8 @@ intervals, a difference far smaller than the models'; and on
 epochs where all five technologists agreed the feature model was still wrong on
 {{sc@v2@easy_pct}}% of them.
 
-**Conclusion.** No isolated factor accounts for more than about a tenth of a kappa, and summed they
+**Conclusion.** No isolated factor accounts for more than {{pop@cnn@change}}, and summed as magnitudes they
 account for {{add@v2@share_pct}}% of the feature model's loss against {{add@cnn@share_pct}}% of the
-convolutional model's; the factors move the two model families in different directions. The device, the usual explanation, is the
+convolutional model's; different factors carry the two model families. The device, the usual explanation, is the
 smallest of them. What remains lies in the recording setting and the scoring rules, which no
 currently available dataset separates.

@@ -27,16 +27,10 @@ The SLEEP 2027 main abstract deadline was 7 December 2026 and has passed. ERS Sl
 
 Post it before any of the above, so that every submission can cite a public version.
 
-- **arXiv** is the fastest and is reachable: q-bio.NC or eess.SP. The one obstacle is endorsement —
-  a first-time submitter to an archive may need another arXiv author to endorse them. arXiv grants
-  it automatically to submitters from known academic institutions, so **register with the Essex
-  address, not a personal one**; if it is still requested, an Essex supervisor who has posted to
-  q-bio is the person to ask, and the request is one email with a six-character code back.
-- **medRxiv** takes several days of screening and asks for an institutional affiliation. Worth
-  starting in parallel rather than instead.
+**Zenodo**, as a Publication, Preprint record. Why, and what to put in the form:
+`submission/PREPRINT.md`.
 
-The Zenodo archive already exists and is citable whatever happens here: concept DOI
-10.5281/zenodo.25105386, v1.0.0 at 10.5281/zenodo.25105387.
+The software archive is separate and already citable: concept DOI 10.5281/zenodo.25105386.
 
 ## What each submission is
 
@@ -46,11 +40,11 @@ The Zenodo archive already exists and is citable whatever happens here: concept 
 - **CHIL** is the full paper, with the decomposition, the scorer analysis and the pre-registration
   discipline as the methodological contribution.
 
-## What is ready now, as of 16 December 2026
+## What is ready now, as of 23 December 2026
 
 | Piece | State |
 | --- | --- |
-| Preprint source package | `submission/goldilocks-arxiv.tar.gz`, builds standalone, 9 pages; form entries and the endorsement question in `submission/README.md` |
+| Preprint source package | `paper/main.pdf`, 12 pages; source package `submission/goldilocks-arxiv.tar.gz`; form entries in `submission/PREPRINT.md` |
 | World Sleep abstract | `paper/abstracts/world_sleep_2027.md`, figures filled from the results, about 300 words, length limit to confirm on the site |
 | SLEEP late-breaking abstract | `paper/abstracts/sleep_2027_late_breaking.md`, 330 words, to trim to the form's limit |
 | EMBC paper | `paper/embc.tex`, about 2.8 pages of content plus references in a geometry-matched build; compile on Overleaf with the real class, see `paper/README_embc.md` |
@@ -61,4 +55,4 @@ The Zenodo archive already exists and is citable whatever happens here: concept 
 1. Post the preprint. Everything else cites it.
 2. World Sleep abstract, because it is the shortest and the deadline is first.
 3. EMBC from `paper/workshop.tex`, which needs a template change and a reference trim, not a rewrite.
-4. CHIL from `paper/main.tex`, with the derivation arm folded in if it has finished by then.
+4. CHIL from `paper/main.tex`, which already includes the derivation arm.

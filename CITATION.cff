@@ -6,8 +6,8 @@ authors:
     given-names: Bora
     affiliation: University of Essex
     email: bb24661@essex.ac.uk
-version: "1.2.0"
-date-released: "2026-12-21"
+version: "1.2.1"
+date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/borabek/goldilocks-neurotech"
 doi: "10.5281/zenodo.25105386"

@@ -54,9 +54,9 @@
    "sum_se": 0.04195775413273449,
    "sum_lo": 0.24112970385865856,
    "sum_hi": 0.4056041000589778,
-   "whole_drop": 0.43717846979096553,
-   "unexplained": 0.11381156783214735,
-   "share_explained": 0.7396679486833702,
+   "whole_drop": 0.431384501372485,
+   "unexplained": 0.10801759941366684,
+   "share_explained": 0.7496025029411116,
    "largest_factor": "population"
   }
  },

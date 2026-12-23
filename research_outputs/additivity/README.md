@@ -13,8 +13,8 @@ That is the first thing a reader checks. Showing it changed the claim.
 
 | Model | Recorder | Derivation | Position | Population | Sum | Whole drop | Explained |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| v2 | 0.010 | 0.056 | 0.011 | 0.022 | 0.100 [-0.038, 0.238] | 0.550 | 18% |
-| CNN | 0.012 | 0.099 | 0.078 | 0.132 | 0.323 [0.241, 0.406] | 0.437 | 74% |
+| v2 | 0.010 | 0.056 | 0.012 | 0.022 | 0.100 [-0.038, 0.238] | 0.550 | 18% |
+| CNN | 0.012 | 0.099 | 0.080 | 0.132 | 0.323 [0.241, 0.406] | 0.431 | 75% |
 
 Sizes are absolute, so the sum is the most generous reading: it treats factors that push in
 opposite directions as if they both helped. Intervals are combined as though the four were
@@ -24,6 +24,10 @@ independent, which they are not, so the printed interval is narrower than the tr
 model, which leaves four fifths unexplained. For the CNN the four factors reach three quarters of
 its drop, and what is missing is closer to a quarter. The paper and the README now say which model
 each statement is about.
+
+Until 23 December this table gave the CNN's whole drop as 0.437 and the share as 74%. The drop had been
+taken from the class-weighted CNN with temporal context while the four factors were measured on the
+plain CNN; both now come from the plain CNN.
 
 ## The factors are not independent
 

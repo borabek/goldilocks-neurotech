@@ -755,3 +755,31 @@ which is the direction D4 predicted, but the test as registered is underpowered.
 unevaluable rather than as support, and the paper says so. This was found in a pre-submission check
 on 22 December, not at the time the arm was run.
 
+## Addendum, 23 December 2026: errors found in the last read before posting
+
+No model, threshold or prediction changes here. The entries above are left as they were written; where
+one of them is wrong, this entry is the correction.
+
+1. **CAP does carry age and sex.** The 20 December inventory said no record carries either. The
+   annotation headers hold none, but PhysioNet publishes both for every record in a separate file,
+   `gender-age.xlsx`. The nine scored controls average 33 years (23 to 42; 7 women, 2 men) and the 21
+   RBD patients 71 (58 to 82; 3 women, 18 men). The gap of 37 years is past the ten this plan allows,
+   so C3 is an age-and-disorder difference, with the gap stated, and never an RBD effect. The gate had
+   closed already, so no conclusion changes. `analysis/rbd_arm_ages.py`,
+   `results/rbd_arm/demographics.json`. The plan's "single scorer per record" is also not
+   something the database states; it says the scoring was done by neurologists at the centre.
+2. **One seed's row mixed two models.** In the twenty-seed table, seed 20261108 had the headband kappa
+   of its 10-pass model and the Sleep-EDF wake recall of the frozen 25-pass CNN (0.130). Its own value
+   is 0.100. The five-seed range of wake recall is therefore 0.271, not 0.241; the rule holds as before.
+   The twenty-seed range, tau (-0.04) and its interval (-0.41 to 0.36) are unchanged to two decimals.
+3. **One run was discarded.** Seed 20261201 was first trained in a cloud container under newer library
+   versions (BOAS kappa 0.7291). That run was deleted, so that all fifteen came from one environment, and
+   the seed was retrained with the others (0.7353). "Every seed trained is reported" is true of seeds,
+   not of runs. The first run's files no longer exist.
+4. **The CNN's whole drop came from another variant.** The additivity arithmetic took the headband-to-DOD-H
+   drop from the class-weighted CNN with temporal context (0.437) while its four factors were measured on
+   the plain CNN. On the plain CNN the drop is 0.431, and the share is 75%, not 74%.
+5. **D4.** The 22 December entry said the result lay in the direction D4 predicted. In words, D4 says the
+   two families do not agree on which derivation is best. They do: F3_M2 is best for v2 and for the CNN in
+   both cohorts. The registered correlation test still cannot be scored; the sentence behind it is
+   contradicted.

@@ -38,3 +38,6 @@ paper/embc.blg
 paper/embc.log
 paper/embc.out
 results/population_arm/dod*/
+
+# scratch
+.cache/

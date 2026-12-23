@@ -22,8 +22,7 @@
 \begin{abstract}
 Sleep stagers for wearable EEG are usually chosen by how they score on held-out people wearing the
 same device. I asked whether that predicts anything about a different device. Two model families
-were trained on a two-channel forehead headband (BOAS), frozen, and tested on Sleep-EDF and, under a plan
-committed before any label was opened, on DOD-H, HMC, DOD-O and the CAP Sleep Database.
+were trained on a two-channel forehead headband (BOAS), frozen, and tested on Sleep-EDF and, under plans committed in advance, on DOD-H, HMC, DOD-O and the CAP Sleep Database.
 
 It does not. Across eight frozen headband models, Kendall's $\tau$ between headband kappa and
 external kappa was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and \val{rank}{hmc}{tau}.
@@ -34,8 +33,7 @@ Four pre-registered tests then asked what the gap is made of, each changing one 
 Changing only the recorder -- same nights, people and labels, scored from the PSG recorded
 beside the headband -- moved v2 by $\val{psg}{v2}{change}$ [$\val{psg}{v2}{change_lo}$, \val{psg}{v2}{change_hi}] and the CNN by
 \val{psg}{cnn}{change} [$\val{psg}{cnn}{change_lo}$, \val{psg}{cnn}{change_hi}], and three of that test's four predictions were
-contradicted: the recorder is not what breaks these models. No isolated factor is worth more than a tenth
-of a kappa against the half a kappa a new dataset costs; summed they account for \val{add}{v2}{share_pct}\% of the feature model's drop but \val{add}{cnn}{share_pct}\% of the CNN's.
+contradicted: the recorder is not what breaks these models. No isolated factor is worth more than \val{pop}{cnn}{change} against the half a kappa a new dataset costs; summed they account for \val{add}{v2}{share_pct}\% of the feature model's drop but \val{add}{cnn}{share_pct}\% of the CNN's.
 A noisy reference does not explain the rest: where all five DOD-H scorers agree, v2 is still wrong
 \val{sc}{v2}{easy} of the time. The last arm, on REM sleep behaviour disorder, was gated on
 staging healthy sleepers first; the gate closed and it makes no claim.
@@ -70,8 +68,7 @@ datasets that decide it.
 
 The paper makes four contributions. The first is a ranking test: models trained on the same
 headband data, scored on held-out headband people and on three external datasets. The second is a
-set of pre-registered tests, each on data opened only after its hypotheses, thresholds, models and
-scoring code had been committed and hashed: the external test itself (tag \texttt{prereg-v1}), the
+set of pre-registered tests, each run only after its hypotheses and thresholds had been committed with the models frozen: the external test itself (tag \texttt{prereg-v1}), the
 recorder held against everything else, the population and the derivation, and a last arm on people
 with REM sleep behaviour disorder that was registered behind a gate it did not pass. The third
 takes the gap apart: four factors isolated one at a time, read against the ceiling five human
@@ -297,9 +294,9 @@ not transfer to a new dataset --- but the reason is not the hardware.
 \label{sec:decomp}
 
 If the recorder is not the cause, the obvious next question is what is, and three more things can
-be isolated in public data: the population, the derivation and the reference itself. The population
-test was pre-registered before its data was opened, and so was the derivation comparison of
-Section~\ref{sec:derivation}; the narrower derivation contrast below, forced by a montage mismatch,
+be isolated in public data: the population, the derivation and the reference itself. The population test was pre-registered before its data was opened. The derivation comparison of
+Section~\ref{sec:derivation} was registered before it was run, on recordings the population test had
+already used; the narrower derivation contrast below, forced by a montage mismatch,
 was not, and is marked exploratory where it appears.
 
 \textbf{The population.} DOD-O is DOD-H's sibling: \val{pop}{all}{patients} patients with
@@ -338,12 +335,13 @@ does flatter every model: scored against individual scorers instead, YASA falls 
 \val{sc}{yasa}{consensus} to \val{sc}{yasa}{individual} and the CNN from \val{sc}{cnn}{consensus} to
 \val{sc}{cnn}{individual}.
 
-Figure~\ref{fig:decomp} and Table~\ref{tab:decomp} put the factors together. Each isolated factor is
-worth at most about a tenth of a kappa, in different directions for the two model families, while
-meeting a new dataset costs about half of one.
+Figure~\ref{fig:decomp} and Table~\ref{tab:decomp} put the factors together. The largest of
+them, the population for the CNN, is worth \val{pop}{cnn}{change}, and the two model families are moved by different
+factors, while meeting a new dataset costs about half a kappa.
 
 How far they go together depends on the model, and the difference is large enough to matter.
-Summing the four sizes, with their intervals combined as though independent, gives
+Summing the four as magnitudes, whichever way each one pushed, with the registered spread standing for
+the derivation and the intervals combined as though independent, gives
 \val{add}{v2}{sum} [\val{add}{v2}{sum_lo}, \val{add}{v2}{sum_hi}] against a drop of
 \val{add}{v2}{gap} for the feature model: \val{add}{v2}{share_pct}\% of it. For the CNN the same sum
 is \val{add}{cnn}{sum} [\val{add}{cnn}{sum_lo}, \val{add}{cnn}{sum_hi}] against
@@ -375,12 +373,12 @@ individual results were known and is reported as a re-analysis, not as a registe
 \caption{Each factor isolated, against the whole gap. Change in mean per-person Cohen's kappa;
 positive means the first condition of each pair scores higher. Bars are 95\% person-level bootstrap
 intervals over 10,000 resamples. The first four rows are paired or two-sample comparisons with
-everything but the named factor held fixed, measured on the people counted beside each row. The
-last row is the BOAS headband result minus the DOD-H result for the same model, which is not a
+everything but the named factor held fixed, measured on the people counted beside each row. The last row is the BOAS headband result minus the DOD-H result for the same model, which is not a
 paired comparison and carries no interval: it is the distance the four rows above are trying to
 account for, and how far they get depends on the model --- \val{add}{v2}{share_pct}\% of it for
-v2, \val{add}{cnn}{share_pct}\% for the CNN. The derivation row is exploratory, decided after the montage mismatch
-between DOD-H and DOD-O forced a channel change.}
+v2, \val{add}{cnn}{share_pct}\% for the CNN. Those shares use the registered
+spread across five derivations (Table~\ref{tab:decomp}), not the FP-against-F3 contrast drawn here, which is exploratory: it was decided after the
+montage mismatch between DOD-H and DOD-O forced a channel change.}
 \label{fig:decomp}
 \end{figure}
 
@@ -444,8 +442,10 @@ little on Sleep-EDF and DOD-H and hurt on HMC. Any single-seed CNN comparison in
 verdict on HMC included, has to be read against that spread.
 
 Five seeds turned out to be too few to say how wide that spread is. In December I trained fifteen
-more plain CNNs (\val{seeds20}{boas_kappa}{n} in all), fixed as a block before the first was run and
-reported here without selection, to measure the spread rather than test it. The pre-registered rule
+more plain CNNs (\val{seeds20}{boas_kappa}{n} in all), fixed as a block before the first was run and all reported, to measure the spread rather than test it.
+One of them, seed 20261201, had been trained once already on another machine under newer library
+versions (headband kappa 0.729); I discarded that run to keep one environment and retrained the seed
+with the rest (0.735). The pre-registered rule
 was written over five seeds and, scored as written, it holds. Over twenty it would not: headband
 kappa runs from \val{seeds20}{boas_kappa}{min} to \val{seeds20}{boas_kappa}{max}, a band
 \val{seeds20}{rule}{boas_range_ratio} times wider than the five, and well outside the 0.02 the rule
@@ -457,14 +457,14 @@ score moves by \val{seeds20}{boas_kappa}{cv}\% across seeds and Sleep-EDF wake r
 
 These twenty also give the ranking test of Section~\ref{sec:ranking} in its cleanest form, with the
 architecture, the data, the split and the training length all fixed and nothing differing but the
-seed. Across them, headband kappa does not predict Sleep-EDF wake recall: Kendall's tau is
+seed. Across them, headband kappa shows no relation to Sleep-EDF wake recall: Kendall's tau is
 $\val{seeds20}{rank}{tau}$ (95\% bootstrap interval $\val{seeds20}{rank}{tau_lo}$ to
 \val{seeds20}{rank}{tau_hi}, $p = \val{seeds20}{rank}{p}$). The seed with the highest headband kappa
 (\val{seeds20}{highest_boas}{boas_kappa}) reaches \val{seeds20}{highest_boas}{wake} wake recall on
 Sleep-EDF; the seed with the lowest (\val{seeds20}{lowest_boas}{boas_kappa}) reaches
-\val{seeds20}{lowest_boas}{wake}, the highest of the twenty. Picking the best headband model from a
-set of otherwise identical runs is, on this evidence, no better than picking one at random for how
-it will read wake elsewhere. This was not pre-registered and is descriptive.
+\val{seeds20}{lowest_boas}{wake}, the highest of the twenty. I find no sign that picking the best headband run
+from a set of otherwise identical ones helps with how it will read wake elsewhere, though an interval
+this wide leaves room for a moderate relation in either direction. This was not pre-registered and is descriptive.
 
 \begin{figure*}[t]
 \centering
@@ -530,7 +530,7 @@ different mistakes on the headband.
 \subsection{The derivation, registered properly}
 \label{sec:derivation}
 
-The derivation row of Table~\ref{tab:decomp} was the largest number in it and the weakest: the
+The derivation row of Table~\ref{tab:decomp} was the largest number in its v2 column and the weakest: the
 comparison was chosen after a montage mismatch forced a channel change. So it was registered as its
 own test and run once, on five derivations the two DOD cohorts share --- F3-F4, F3-M2, C3-M2, F3-O1
 and F4-O2 --- with the nights, the labels and the model held fixed, 10,000 person-level resamples
@@ -551,13 +551,13 @@ Second, the prediction about electrode spacing was contradicted with its sign re
 inter-electrode distance sees more cortex, so the headband models should have done better on the
 front-to-back pairs. They do worse: the rank correlation with distance on DOD-H is
 \val{der}{d3_dodh_v2}{rho} for v2 and \val{der}{d3_dodh_cnn}{rho} for the CNN. The best derivation
-for every headband model in both cohorts is \val{der}{dodh_v2}{best}, a frontal electrode against
+for both v2 and the CNN, in both cohorts, is \val{der}{dodh_v2}{best}, a frontal electrode against
 the mastoid, which is the one closest to what they were trained on. An explanation invented after a
 result is worth little, but the pattern is at least consistent with models that have learned a
 montage rather than a physiology.
 
 Third, the frozen CNN ranks the five derivations identically in the healthy cohort and the patient
-cohort (Spearman \val{der}{d2_cnn}{rho}), while no other model's ordering transfers. And the ceiling
+cohort (Spearman \val{der}{d2_cnn}{rho}), while no other model's ordering clearly does. And the ceiling
 holds for every headband model --- the best is the CNN's \val{der}{d5_dodh_cnn}{mean}
 [\val{der}{d5_dodh_cnn}{lo}, \val{der}{d5_dodh_cnn}{hi}] --- but not for YASA, which on
 \val{der}{d5_dodh_yasa}{best} reaches \val{der}{d5_dodh_yasa}{mean} [\val{der}{d5_dodh_yasa}{lo},
@@ -566,12 +566,11 @@ holds for every headband model --- the best is the CNN's \val{der}{d5_dodh_cnn}{
 One registered prediction of this arm cannot be scored as it was written. It said the two model
 families would not agree on which derivation is best, and called for a correlation interval that
 includes zero or is negative. No interval was computed, and with five derivations per cohort a
-Spearman coefficient rests on five paired ranks, which no interval would make informative. What the
-arm has is the coefficient itself: \val{der}{dodh_v2_vs_cnn}{rho} on DOD-H
-($p = \val{der}{dodh_v2_vs_cnn}{p}$) and \val{der}{dodo_v2_vs_cnn}{rho} on DOD-O
-($p = \val{der}{dodo_v2_vs_cnn}{p}$). Neither is distinguishable from zero, which is the direction
-the prediction took, but the test as registered was underpowered and I record it as unevaluable
-rather than as support.
+Spearman coefficient rests on five paired ranks, which no interval would make informative. The coefficient itself is \val{der}{dodh_v2_vs_cnn}{rho} on DOD-H and
+\val{der}{dodo_v2_vs_cnn}{rho} on DOD-O, so the two orderings as wholes are at most weakly alike. But
+on the question the prediction asked in words, which derivation is best, the two families agree:
+\val{der}{dodh_v2}{best} is first for both, in both cohorts. The registered test cannot be scored, and
+the sentence it was meant to test is contradicted.
 
 None of this is advice about electrode placement. F3-O1 and F4-O2 run from the forehead to the back
 of the head and no forehead headband can record them. The arm measures what part of the external gap
@@ -583,8 +582,7 @@ is made of the derivation, not what a device should do.
 The last pre-registered arm asked whether any of this survives in a population defined by a
 disorder of REM sleep. The CAP Sleep Database (PhysioNet) holds polysomnograms of people with REM
 sleep behaviour disorder and of healthy sleepers, scored to Rechtschaffen and Kales rules at one
-Italian centre, some of them decades old. Against BOAS it changes the recorder, the population, the
-scorers, the scoring rules, the derivation, the era and the country at once, so no number from it
+Italian centre. Against BOAS it changes the recorder, the population, the scorers, the scoring rules, the derivation and the country at once, so no number from it
 is a decomposition term.
 
 Because REM is the stage these models lose first, the arm was registered with a gate: no statement
@@ -596,11 +594,12 @@ data as mean per-person REM recall at or above \val{rbd}{gate}{rem_recall} and k
 \val{rbd}{control_v2}{rem_recall} [\val{rbd}{control_v2}{rem_recall_lo},
 \val{rbd}{control_v2}{rem_recall_hi}]; the CNN reaches \val{rbd}{control_cnn}{kappa}
 [\val{rbd}{control_cnn}{kappa_lo}, \val{rbd}{control_cnn}{kappa_hi}].
-\val{rbd}{gate}{passing} models cleared it (Figure~\ref{fig:rbd}). The arm therefore reports that the measurement does not
+No headband model cleared it (Figure~\ref{fig:rbd}). The arm therefore reports that the measurement does not
 transfer to these recordings, and makes no claim about the disorder. The RBD-against-control
-difference was still computed, as registered, and is reported in the appendix as uninterpretable:
-no record in the database carries an age, so it could not have been read as a disorder effect even
-had the gate opened.
+difference was still computed, as registered, and is reported in the appendix as
+uninterpretable. The patients average \val{rbd}{age}{rbd_mean} years and the controls
+\val{rbd}{age}{control_mean}, a gap far past the \val{rbd}{age}{limit} years the plan allowed, so it could not
+have been read as a disorder effect even had the gate opened.
 
 \begin{figure*}[t]
 \centering
@@ -621,11 +620,11 @@ at kappa \val{rbd}{control_yasa}{kappa} [\val{rbd}{control_yasa}{kappa_lo},
 \val{rbd}{control_yasa}{kappa_hi}] on the same controls, so the failure belongs to the headband
 models and not to the data. The second contradicts the arm's own first prediction. v2 was expected
 to score worse here than on DOD-H, and it scores \textbf{better}, by
-\val{rbd}{c1_v2}{change} [\val{rbd}{c1_v2}{change_lo}, \val{rbd}{c1_v2}{change_hi}]: a single-scorer
-Italian recording from the 1980s or 1990s, read under rules that AASM replaced, is easier for the
-feature model than a modern five-scorer research dataset. Only the CNN fell as predicted
+\val{rbd}{c1_v2}{change} [\val{rbd}{c1_v2}{change_lo}, \val{rbd}{c1_v2}{change_hi}]: an
+Italian clinical recording, read under rules that AASM has since replaced, is easier for the feature
+model than a five-scorer research dataset. Only the CNN fell as predicted
 (\val{rbd}{c1_cnn}{change} [\val{rbd}{c1_cnn}{change_lo}, \val{rbd}{c1_cnn}{change_hi}]). Whatever
-orders these datasets by difficulty, it is not how old or how tidy they are.
+orders these datasets by difficulty, it is not how current their scoring rules are.
 
 \section{Discussion}
 
@@ -650,21 +649,19 @@ electrodes under otherwise identical conditions and both headband models score a
 
 The sequel is less tidy. Having ruled out the recorder, I expected the population to carry the
 weight, and pre-registered that it would: apnoea patients, recorded by the same group under the same
-protocol, should be where these models fall apart. They are not. The CNN loses about a tenth of a
-kappa there and v2 loses nothing measurable, while the factor that moves v2 most is the one nobody
+protocol, should be where these models fall apart. They are not. The CNN loses \val{pop}{cnn}{change} of a kappa there and v2 loses nothing measurable, while the factor that moves v2 most is the one nobody
 would write a hypothesis about --- which pair of frontal electrodes is read off the same head on the
 same night. The reference is not the hiding place either: the models are wrong on more than a third
 of the epochs where all five technologists agree. Table~\ref{tab:decomp} is the honest summary, and what it
 shows is that four factors, each isolated with the others held fixed, account for
 \val{add}{v2}{share_pct}\% of the feature model's drop and \val{add}{cnn}{share_pct}\% of the CNN's,
-pushing the two families in opposite directions, and that the factors interact: the CNN's
-sensitivity to the derivation is twice as large in healthy sleepers as in patients.
+that different factors carry the two families, and that the factors interact: the CNN's sensitivity to the derivation is larger in
+healthy sleepers than in patients.
 
 I take two things from that. The first is that the useful unit is the dataset, not any of its
 parts: ``validate on data that looks like the deployment setting'' has to mean the whole setting,
 and a model that has been checked against one changed factor at a time has not been checked.  The
-second is methodological and less comfortable. Each of these tests was pre-registered, and each
-contradicted the prediction I wrote for it. A study that had tested only its author's favourite
+second is methodological and less comfortable. Each of these tests was pre-registered, and each contradicted at least one prediction I wrote for it. A study that had tested only its author's favourite
 explanation would have reported the recorder, stopped, and been wrong in a way nobody could see from
 the outside. What is left --- the scoring rules, the recording setup, and the interactions between
 all of them --- needs recordings made for the purpose: the same nights scored by two laboratories'
@@ -675,8 +672,7 @@ that were alike on the headband and wildly unlike off it; twenty showed they dif
 too, by \val{seeds20}{rule}{boas_range_ratio} times the band the five spanned. What held was the
 asymmetry: across \val{seeds20}{boas_kappa}{n} runs of one recipe, headband kappa varies by
 \val{seeds20}{boas_kappa}{cv}\% of its level and Sleep-EDF wake recall by
-\val{seeds20}{sleep_edf_wake_recall}{cv}\%, and the first does not predict the second
-(tau $\val{seeds20}{rank}{tau}$, interval $\val{seeds20}{rank}{tau_lo}$ to \val{seeds20}{rank}{tau_hi}).
+\val{seeds20}{sleep_edf_wake_recall}{cv}\%, and the first shows no relation to the second (tau $\val{seeds20}{rank}{tau}$, interval $\val{seeds20}{rank}{tau_lo}$ to \val{seeds20}{rank}{tau_hi}).
 That is underspecification in the sense of D'Amour et al.\ \cite{damour2022}, and it means that a
 single-seed comparison of two architectures or augmentations under device shift can say very little,
 however carefully its in-domain score was measured.
@@ -725,9 +721,9 @@ separately.
 The decomposition in Section~\ref{sec:decomp} has limits of its own, and they matter for how far
 Table~\ref{tab:decomp} can be pushed. The population comparison is between healthy volunteers and
 apnoea patients, so it mixes who is recorded with a condition that fragments sleep; it says nothing
-about age, sex or any other population variable, and it is unpaired, 25 people against 55. The
-derivation comparison is paired and clean but exploratory, decided after the montage mismatch
-between the two datasets forced a choice of channels. The factors were measured one at a time in
+about age, sex or any other population variable, and it is unpaired, 25 people against 55. Of the two derivation comparisons, the FP-against-F3 contrast is exploratory, decided after the
+montage mismatch between the two datasets forced a choice of channels; the five-way comparison was
+registered, but on recordings already used for the population test. The factors were measured one at a time in
 three different settings, so adding them assumes an independence they do not have; the sum in
 Section~\ref{sec:decomp} is reported with that caveat and with intervals combined as though
 independent, which is generous. The scorer analysis rests on one
@@ -738,10 +734,13 @@ Arm C is the weakest of the four and is reported as such. Seven of the sixteen C
 carry no frontal bipolar derivation and are excluded by a rule fixed before the data was opened, so
 the gate that decides the whole arm rests on nine people, and the exclusion falls entirely on the
 control group rather than across both. The database also publishes one recording twice, which was
-found and dropped before scoring but says something about how much the source has been checked. No
-record carries an age or a sex, so the RBD-against-control difference cannot be separated from age
-and is not interpreted. The recordings come from one Italian centre, were scored by one technologist
-under Rechtschaffen and Kales rules, and some are decades old; CAP changes so much at once that it
+found and dropped before scoring but says something about how much the source has been checked. The two
+groups are also far apart in age and sex: the controls are \val{rbd}{age}{control_women} women and
+\val{rbd}{age}{control_men} men averaging \val{rbd}{age}{control_mean} years, the patients
+\val{rbd}{age}{rbd_women} women and \val{rbd}{age}{rbd_men} men averaging \val{rbd}{age}{rbd_mean}, so the
+RBD-against-control difference cannot be separated from either and is not interpreted. The recordings
+come from one Italian centre and were scored there under Rechtschaffen and Kales rules, with no
+second scoring to set a human ceiling; CAP changes so much at once that it
 can show whether a measurement transfers, which is what the gate asked, and nothing finer. Nothing
 here supports clinical use, and the closed gate is the reason the arm makes no clinical statement at
 all.
@@ -750,12 +749,10 @@ all.
 The repository linked above holds all code, the frozen models, every saved prediction and metric file,
 the pre-registration with its amendments and deviations, and the scripts that produce every figure and
 number in this paper. Raw recordings are downloaded from their original sources by scripts in the
-repository. This paper describes release v1.2.0, archived on Zenodo at
-\texttt{10.5281/zenodo.25508365}; earlier releases are at \texttt{10.5281/zenodo.25140621} (v1.1.0)
-and \texttt{10.5281/zenodo.25105387} (v1.0.0), and the concept DOI
-\texttt{10.5281/zenodo.25105386} always resolves to the latest version. v1.1.0 corrects two DOD-H
-recordings that v1.0.0 scored against labels half an hour out of step with the signal; v1.2.0 adds
-the RBD arm and the twenty-seed study and withdraws the additivity claim described above. What
+repository. This paper describes release v1.2.1. The Zenodo concept DOI \texttt{10.5281/zenodo.25105386} resolves to the latest version and lists every earlier one. v1.1.0 corrected two DOD-H
+recordings that v1.0.0 scored against labels half an hour out of step with the signal; v1.2.0 added
+the RBD arm and the twenty-seed study and withdrew the additivity claim described above; v1.2.1
+corrects errors found in a last read before posting. What
 moved at each step is set out in the repository's correction note and release notes.
 
 \section*{Acknowledgements}
@@ -776,7 +773,8 @@ Full metrics for every model and dataset, including the CNN variants left out of
 Table~\ref{tab:bench}, are in \texttt{results/paper/benchmark.json}. The script that writes it
 recomputes every value from the saved predictions and checks 108 of them against the metric files
 written at evaluation time. The wider ranking test and the five-seed spread are in
-\texttt{results/paper/ranking\_extended.json}.
+\texttt{results/paper/ranking\_extended.json}, the twenty-seed spread in
+\texttt{results/paper/seed\_spread.json}.
 
 \subsection{Pre-registration verdicts}
 \begin{center}\small
@@ -814,8 +812,8 @@ on CAP than on DOD-H: \textbf{contradicted for v2}, which scores \val{rbd}{c1_v2
 in both, \textbf{not supported for v2}, whose interval crosses the threshold in the controls
 (\val{rbd}{control_v2}{rem_recall} [\val{rbd}{control_v2}{rem_recall_lo},
 \val{rbd}{control_v2}{rem_recall_hi}]) and in the RBD group. \textbf{C3}, staging is worse in the
-RBD group: computed as registered and \textbf{uninterpretable}, both because the gate closed and
-because no record carries an age; for the record, v2 differs by \val{rbd}{c3_v2}{change}
+RBD group: computed as registered and \textbf{uninterpretable}, both because the gate closed and because the groups differ by
+\val{rbd}{age}{gap} years in mean age, which makes it an age-and-disorder difference under the plan; for the record, v2 differs by \val{rbd}{c3_v2}{change}
 [\val{rbd}{c3_v2}{change_lo}, \val{rbd}{c3_v2}{change_hi}] and YASA by \val{rbd}{c3_yasa}{change}
 [\val{rbd}{c3_yasa}{change_lo}, \val{rbd}{c3_yasa}{change_hi}]. \textbf{C4}, the amplitude rule
 fires more on CAP than on DOD-H: \textbf{split}, it fires on \val{rbd}{c4}{cap_share_pct}\% of CAP
@@ -829,18 +827,18 @@ reference REM epochs called N2 or wake, separates the models more sharply than k
 sends \val{c6}{control}{cnn_rem_to_n2w} of REM there in the controls and
 \val{c6}{rbd}{cnn_rem_to_n2w} in the patients, v2 \val{c6}{control}{v2_rem_to_n2w} and
 \val{c6}{rbd}{v2_rem_to_n2w}, while YASA sends \val{c6}{control}{yasa_rem_to_n2w} in the controls
-and \val{c6}{rbd}{yasa_rem_to_n2w} in the patients. YASA is the only model whose REM error grows
-markedly in the patient group, which is the direction an RBD effect would take; with the gate shut
-and no ages recorded this is an observation, not a finding. These shares pool epochs, whereas the
+and \val{c6}{rbd}{yasa_rem_to_n2w} in the patients. The error grows in the patient group for v2 and
+YASA and not for the CNN, which loses nearly all REM in both. With the gate shut and the groups
+\val{rbd}{age}{gap} years apart in age this is an observation, not a finding. These shares pool epochs, whereas the
 gate averaged each person's own recall, so they are not comparable with the recalls above.
 
-Two departures are recorded with the arm. \texttt{rbd10} and \texttt{rbd11} are the same recording
+Three departures are recorded with the arm. \texttt{rbd10} and \texttt{rbd11} are the same recording
 published under two names --- byte-identical signals, annotations agreeing on
 \val{rbd}{dup}{agreement} of \val{rbd}{dup}{epochs} epochs --- so \texttt{rbd11} was dropped
 before scoring and the arm runs on 21 RBD records. Seven of the
 sixteen healthy sleepers carry no frontal bipolar derivation and are excluded by the rule set
 before the data was opened, which leaves \val{rbd}{control}{n} controls, so the gate rests on nine
-people. Separately, the committed \texttt{report()} evaluated the gate and C3 but not C1, C2, C4
+people. And the committed \texttt{report()} evaluated the gate and C3 but not C1, C2, C4
 and C5; those were computed afterwards from the arm's own saved per-record output by
 \texttt{analysis/rbd\_arm\_remaining.py}, with the same bootstrap and seed and no threshold chosen
 after the fact.

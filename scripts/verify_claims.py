@@ -255,6 +255,11 @@ RETIRED = [
      'results/population_arm after the 2026-12-12 correction: YASA\'s interval excludes zero too'),
     ('ceiling falls',
      'results/human_ceiling: the two cohorts\' intervals overlap, so no fall is shown'),
+    ('carries an age', 'data/external_cap/demographics.csv: CAP publishes age and sex for every record '
+     'in gender-age.xlsx; only the annotation headers lack them'),
+    ('about a tenth of a kappa', 'results/population_arm: the population costs the CNN 0.132'),
+    ('every headband model in both cohorts', 'results/derivation_arm: v2 with the gain correction does '
+     'best on C3-M2 in DOD-O; the statement holds for v2 and the CNN'),
 ]
 
 # Every .tex and .md in the repository is read, except the records whose job is to quote the
@@ -265,7 +270,7 @@ RETIRED = [
 # retraction is their job. hackathon/ is the November hackathon's own record: its "five seeds"
 # are five seeds of the temporal head on a frozen trunk, a different experiment from the
 # twenty-seed plain-CNN study, so the seed-scope check must not read it as a stale claim.
-HISTORICAL = ('docs/CORRECTION_', 'RELEASE_NOTES_', 'scripts/verify_claims.py',
+HISTORICAL = ('docs/CORRECTION_', 'RELEASE_NOTES_', 'PREREGISTRATION.md', 'scripts/verify_claims.py',
               'research_outputs/additivity/README.md', 'hackathon/')
 
 
@@ -313,7 +318,7 @@ def check_seed_scope():
     for rel, p in prose_files():
         text = p.read_text(errors='replace')
         says_five = ('seeds}{boas_kappa' in text or 'seeds@boas_kappa' in text
-                     or re.search(r'\bfive[\s\n]+seeds\b', text, re.I)
+                     or re.search(r'\bfive[\s\n]+(?:seeds|copies)\b', text, re.I)
                      or re.search(r'\bfive of the 19\b', text, re.I))
         says_twenty = ('seeds20' in text
                        or re.search(r'\btwenty[\s\n]+seeds\b', text, re.I)
@@ -427,7 +432,12 @@ def main():
             print(f'  {h}')
     if verbose and not unsupported:
         print(f'\n{checked} figures checked against {len(values)} stored values.')
-    return 0 if not unsupported and not hash_problems and not stale else 1
+    if seed_scope or viewer_bad:
+        print('\nFive-seed range quoted without the twenty:', seed_scope)
+        print('Viewer figures with no saved result:', viewer_bad)
+    # Everything the report lists has to be able to fail CI. Until 23 December 2026 the last three
+    # were printed and then ignored here, so a retracted claim could come back with a green build.
+    return 1 if (unsupported or hash_problems or stale or retired or seed_scope or viewer_bad) else 0
 
 
 if __name__ == '__main__':

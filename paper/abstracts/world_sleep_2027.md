@@ -17,11 +17,11 @@ staging
 held-out participants from the same device and recording setup. Whether that protocol selects a
 model that performs on recordings it has never seen has not been tested directly.
 
-**Methods.** Four model families were frozen after training on forehead-headband recordings with
-simultaneous polysomnography: a gradient-boosted feature model, a convolutional network, a
-label-free amplitude-corrected variant, and YASA 0.7.0 as a polysomnography-trained comparator.
-Hypotheses, thresholds and analysis code were registered publicly before any external recording was
-scored. The frozen models were then evaluated on three unseen datasets. All intervals are
+**Methods.** A gradient-boosted feature model, with and without a label-free amplitude correction, and
+a convolutional network were trained on forehead-headband recordings and frozen; YASA 0.7.0, trained on
+polysomnography, was the comparator. Hypotheses, thresholds and analysis code were committed and hashed
+before the labels of two of the three external datasets were opened; the third had been seen during
+development. All intervals are
 person-level bootstraps over 10,000 resamples.
 
 **Results.** Rank correlation between performance on held-out headband participants and performance
@@ -30,10 +30,9 @@ the same nights from their simultaneous polysomnography, with identical particip
 epoch grid, moved the feature model by -0.010 (95% CI -0.081 to
 0.048) and the convolutional model by 0.012 (-0.022 to
 0.043), while YASA gained 0.072 (0.028 to
-0.121). Three of four pre-registered predictions were contradicted. Isolating the
-population (25 healthy volunteers against 55 apnoea patients),
+0.121). Three of four pre-registered predictions were contradicted. Summed with that recorder effect as magnitudes, the population (25 healthy volunteers against 55 apnoea patients),
 electrode position and derivation accounted for 18% of the feature model's total
-drop but 74% of the convolutional model's. On epochs where
+drop but 75% of the convolutional model's. On epochs where
 all five technologists agreed, the feature model was still wrong on 46% of them and the
 convolutional model on 34%, so reference noise does not explain the gap.
 

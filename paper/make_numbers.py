@@ -102,13 +102,19 @@ def main():
     d4 = load('results/derivation_arm/derivation_arm.json')['D4']
     for pair in ('dodh_v2_vs_cnn', 'dodo_v2_vs_cnn'):
         put(f'der@{pair}@rho', d4[pair]['rho'], 2)
-        put(f'der@{pair}@p', d4[pair]['p'], 2)
     c6 = load('results/rbd_arm/c6_confusion.json')
     for grp, e in c6['groups'].items():
         put(f'c6@{grp}@records', e['records'], 0)
         for m, st in e['models'].items():
             put(f'c6@{grp}@{m}_rem_to_n2w', st['rem_called_n2_or_wake_share'], 2)
             put(f'c6@{grp}@{m}_rem_epochs', st['reference_rem_epochs'], 0)
+    ages = load('results/rbd_arm/demographics.json')
+    put('rbd@age@gap', ages['age_gap_years'], 0)
+    put('rbd@age@limit', ages['registered_limit_years'], 0)
+    for grp, e in ages['groups'].items():
+        put(f'rbd@age@{grp}_mean', e['age_mean'], 0)
+        for f in ('women', 'men', 'n'):
+            put(f'rbd@age@{grp}_{f}', e[f], 0)
     ss = load('results/paper/seed_spread.json')
     for grp, key in (('seeds5', 'registered_five'), ('seeds20', 'all_twenty')):
         for k, v in ss[key].items():
@@ -276,7 +282,7 @@ def main():
                     put(f'rbd@c5_{m}@change', c['change'])
 
     gap_table = json.loads((ROOT / 'results/paper/benchmark.json').read_text())['table']
-    for name, key in (('v2', 'v2'), ('cnn', 'cnn_context_sqrtbalanced')):
+    for name, key in (('v2', 'v2'), ('cnn', 'cnn')):
         put(f'gap@{name}@value',
             gap_table['boas'][key]['kappa']['mean'] - gap_table['dodh'][key]['kappa']['mean'])
         put(f'gap@{name}@boas', gap_table['boas'][key]['kappa']['mean'])

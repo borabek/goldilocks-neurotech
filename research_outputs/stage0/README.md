@@ -149,7 +149,7 @@ Mean per-person kappa, two-sample person-level bootstrap, 10,000 resamples:
   recordings and 13 of 25 DOD-H recordings.
 
 So the population effect is real but small, and it is specific to one model family. Swapping healthy
-volunteers for apnoea patients, with everything else held fixed, costs the CNN about a tenth of a
+volunteers for apnoea patients, with everything else held fixed, costs the CNN 0.132 of a
 kappa and costs v2 nothing measurable.
 
 ## The thing I did not predict: the derivation
@@ -161,13 +161,16 @@ not pre-registered.
 
 | Model | Common frontal pair minus the published FP pair |
 | --- | --- |
-| v2 | **+0.106 [0.045, 0.175], p < 0.001** |
-| v2 + q75 gain | +0.071 [0.008, 0.135], p 0.031 |
-| frozen CNN | -0.046 [-0.111, 0.015], p 0.14 |
-| YASA | -0.001 [-0.109, 0.086], p 0.95 |
+| v2 | **+0.111 [0.051, 0.179], p < 0.001** |
+| v2 + q75 gain | **+0.106 [0.052, 0.161], p < 0.001** |
+| frozen CNN | -0.031 [-0.084, 0.022], p 0.26 |
+| YASA | +0.057 [0.018, 0.102], p 0.002 |
+
+> This table and the next were brought up to the corrected run on 23 December 2026; they had been
+> left at their pre-correction values (v2 +0.106, CNN -0.046, YASA -0.001).
 
 For v2, which pair of frontal electrodes you read off the same head matters more than changing the
-recorder (-0.010 on BOAS's own PSG) and more than changing the population (+0.017 here). The CNN is
+recorder (-0.010 on BOAS's own PSG) and more than changing the population (+0.022 here). The CNN is
 the other way round: the derivation does not move it, the population does.
 
 ## The decomposition so far
@@ -177,15 +180,15 @@ Everything below is a change in mean per-person kappa, measured with the other f
 | What changes | v2 | frozen CNN | Measured on |
 | --- | --- | --- | --- |
 | The recorder (headband to PSG amplifier) | -0.010 | +0.012 | BOAS, same nights and labels |
-| The derivation (two frontal pairs) | +0.106 | -0.046 | DOD-H, same nights and labels |
-| The electrode position (frontal to central) | +0.011 / -0.016 | +0.078 / +0.014 | DOD-H / DOD-O |
-| The population (healthy to apnoea patients) | +0.017 | +0.117 | DOD-H against DOD-O |
+| The derivation (two frontal pairs) | +0.111 | -0.031 | DOD-H, same nights and labels |
+| The electrode position (frontal to central) | +0.012 / -0.016 | +0.080 / +0.014 | DOD-H / DOD-O |
+| The population (healthy to apnoea patients) | +0.022 | +0.132 | DOD-H against DOD-O |
 | Everything at once (headband to DOD-H as published) | +0.550 | +0.431 | the preprint |
 
 The gap between the last row and the rest is the finding. The headband models lose about half a
 kappa when they meet a new dataset, and the four factors this project has been able to isolate
-account for 18% of that for the feature model but 74% for the CNN (see
-`research_outputs/additivity/`), in different directions for the two families. What is
+account for 18% of that for the feature model but 75% for the CNN (see
+`research_outputs/additivity/`), with different factors carrying the two families. What is
 left is the scoring rules, the recording setup and the interactions between all of them — and arm B
 has already ruled out the reference itself, since the models are wrong on 34 to 46% of the epochs
 where all five technologists agree.

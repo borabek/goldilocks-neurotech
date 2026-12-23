@@ -37,7 +37,7 @@ the top of this page. Every number in the paper is written in by
 both on every push, re-scores the pre-registered external test to confirm it comes out unchanged,
 and checks the frozen files against their hashes;
 [`scripts/clean_clone_check.sh`](scripts/clean_clone_check.sh) reproduces the results from a fresh
-clone and is run by hand before a release. More detail in
+clone, in CI on every push to `main`. More detail in
 [How the evidence is kept honest](#how-the-evidence-is-kept-honest).
 
 ## What came out
@@ -60,7 +60,7 @@ clone and is run by hand before a release. More detail in
 - Retraining without that cue looked like a fix on one seed and wasn't one. Across
   20 seeds of one recipe, headband kappa runs 0.669 to
   0.740 and Sleep-EDF wake recall 0.07 to
-  0.46 -- and the first does not predict the second (Kendall tau
+  0.46 -- and the first shows no relation to the second (Kendall tau
   -0.04, interval -0.41 to 0.36). Single-seed
   comparisons of a few points between CNN variants mean little. The first five seeds happened to fall
   in a band 9 times narrower than the twenty, which is why the earlier
@@ -89,8 +89,8 @@ clone and is run by hand before a release. More detail in
   of ordinary size, not a uniquely large one.
 - The reason given for it was wrong, and backwards. A longer inter-electrode distance sees more
   cortex, so the front-to-back derivations should have been the best; they are the worst. The best
-  for every headband model in both cohorts is F3-M2, the one closest to what they
-  were trained on (rank correlation with distance -0.63 for v2 on DOD-H). Nothing
+  for both v2 and the CNN, in both cohorts, is F3-M2, the one closest to what they were
+  trained on (rank correlation with distance -0.63 for v2 on DOD-H). Nothing
   here is advice about where to put electrodes: no forehead band can record F3-O1 or F4-O2.
 - The reference is not the explanation either. Five technologists scored every DOD-H epoch; on the
   epochs where all five agree on the stage, v2 is still wrong 46% of the time and the frozen CNN
@@ -106,11 +106,11 @@ clone and is run by hand before a release. More detail in
   the arm reports that the measurement does not transfer and makes no claim about the disorder.
   YASA stages the same recordings at 0.704, so the data is not the problem.
   v2 scores 0.192 [0.078, 0.311] *higher* here
-  than on DOD-H, against the arm's own first prediction: age and tidiness do not order these
+  than on DOD-H, against the arm's own first prediction: how current the scoring rules are does not order these
   datasets by difficulty. Detail in [`research_outputs/arm_c/`](research_outputs/arm_c/).
-- **How far the pieces go depends on the model.** Summing the four isolated factors gives
+- **How far the pieces go depends on the model.** Summing the four isolated factors as magnitudes gives
   0.100 against v2's whole drop of 0.550, which is 18% of it, and
-  0.323 against the CNN's 0.437, which is 74%. "The pieces do
+  0.323 against the CNN's 0.431, which is 75%. "The pieces do
   not add up" is a statement about the feature model; for the CNN they nearly do.
 - **And the pieces interact.** The CNN's sensitivity to which derivation is read is
   0.189 per record in healthy sleepers against 0.113 in
@@ -149,7 +149,7 @@ research_outputs/         dated write-ups of the research rounds
 paper/                    the preprint: LaTeX source, figure and number scripts, built PDF
 docs/                     reproducibility, limitations, data sources and licences, model cards, where files moved
 roadmap/                  what comes next: studies, regulatory notes, product specs
-hackathon/                the hackathon submission, kept as it was
+hackathon/                the hackathon submission, kept for the record
 neurorelease/             the drug-delivery research track from the hackathon
 ```
 
