@@ -10,13 +10,13 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The recorder is not what breaks it: a pre-registered test of forehead-EEG sleep staging on unseen datasets},
-  pdfauthor={Bora Bayrakci}, pdfkeywords={sleep staging, EEG, wearable, distribution shift, pre-registration, domain generalisation}}
+  pdfauthor={Bora Ilban Bayrakci}, pdfkeywords={sleep staging, EEG, wearable, distribution shift, pre-registration, domain generalisation}}
 \setlist{nosep,leftmargin=*}
 \input{numbers}
 
 \title{\Large\bfseries The recorder is not what breaks it:\\a pre-registered test of forehead-EEG sleep staging on unseen datasets}
-\author{Bora Bayrakci\\[1pt]\small University of Essex\\\small\texttt{bb24661@essex.ac.uk}\\\small\href{https://orcid.org/0009-0006-1059-4019}{ORCID: 0009-0006-1059-4019}}
-\date{\small Preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25547979}{doi:10.5281/zenodo.25547979}.\\Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
+\author{Bora Ilban Bayrakci\\[1pt]\small University of Essex\\\small\texttt{bb24661@essex.ac.uk}\\\small\href{https://orcid.org/0009-0006-1059-4019}{ORCID: 0009-0006-1059-4019}}
+\date{\small Preprint, not peer reviewed. December 2026, \href{https://doi.org/10.5281/zenodo.25547979}{doi:10.5281/zenodo.25547979}.\\Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
 
 \begin{document}
 \maketitle
@@ -695,7 +695,9 @@ somebody reads a number that is wrong.
 \textbf{Future work.} Engineering first: a shift check that withholds the sleep-time figure when a
 recording falls outside the training conditions, and a viewer that shows when it does. On the research
 side: train the sleep-window detector on data with real daytime wake, replace the single gain statistic
-with a detector that uses several features, repeat the ranking test with more model families and more
+with a detector that uses several features and set its threshold by conformal calibration, which would
+bound how often a normal recording is withheld (I have used that construction for failing sensors in
+industrial inspection \cite{factorylens}), repeat the ranking test with more model families and more
 seeds, and, most of all, take apart what the PSG test leaves bundled together, by rescoring one
 dataset with another laboratory's scorers and by recording one device in two populations. Further out, the daytime
 half of the original idea, attention during a focus task, needs its own consented recordings and ethics
@@ -756,6 +758,12 @@ recordings that v1.0.0 scored against labels half an hour out of step with the s
 the RBD arm and the twenty-seed study and withdrew the additivity claim described above; v1.2.1
 corrects errors found in a last read before posting. What
 moved at each step is set out in the repository's correction note and release notes.
+
+\section*{Ethics, funding and interests}
+This study re-analyses recordings that their authors had already released for research; no new data were
+collected from anyone. Recruitment, consent and ethical approval belong to the original studies cited
+above. It received no funding, and the author has no relationship with Bitbrain, which makes the
+headband and published the BOAS dataset.
 
 \section*{Acknowledgements}
 The project started at the Oxford NeuroTech Hackathon in November 2026, with early discussions and
@@ -883,7 +891,7 @@ headband-trained model under-calls N3 everywhere, BOAS included, where v2 sends 
 N2. The shortfall comes from the training labels.
 
 \subsection{Author contributions}
-B.B.\ designed the study, wrote the pre-registration, built and evaluated the models, analysed the
+B.I.B.\ designed the study, wrote the pre-registration, built and evaluated the models, analysed the
 results and wrote the paper.
 
 \end{document}

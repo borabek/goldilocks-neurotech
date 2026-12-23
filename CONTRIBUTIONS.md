@@ -1,6 +1,6 @@
 # Contributions
 
-**Bora Bayrakci** (University of Essex) designed the study, wrote the pre-registration and its
+**Bora Ilban Bayrakci** (University of Essex) designed the study, wrote the pre-registration and its
 amendments, built, trained and evaluated every model, ran the analyses, wrote the paper and keeps the
 repository. The research in `research_outputs/`, `paper/`, `analysis/`, `src/` and `results/` was done
 after the hackathon by the author alone.

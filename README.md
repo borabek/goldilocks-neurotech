@@ -1,7 +1,7 @@
 <!-- Generated from README.md.in by paper/make_numbers.py. Edit the template, not this file. -->
 # Goldilocks: forehead-EEG sleep staging, and what actually breaks it
 
-[![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386)
+[![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386) [![paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25547979-blue)](https://doi.org/10.5281/zenodo.25547979)
 
 
 > **Correction, 12 December 2026.** Two of the 25 DOD-H recordings were scored against labels half
@@ -9,7 +9,8 @@
 > What changes, by how much, and what it does not change:
 > [`docs/CORRECTION_2026-12-12.md`](docs/CORRECTION_2026-12-12.md). DOD-O is unaffected.
 
-Bora Bayrakci, University of Essex.
+Bora Ilban Bayrakci, University of Essex. Project page:
+[borabek.github.io/goldilocks-neurotech](https://borabek.github.io/goldilocks-neurotech/).
 
 This started as a project at the Oxford NeuroTech Hackathon (7-8 November 2026) and is now an
 individual research output. The question is narrow: a sleep stager trained on a two-channel
@@ -147,6 +148,7 @@ tests/                    unit tests
 data/                     derived features, selections and manifests (raw recordings are downloaded)
 results/                  every saved model, prediction and metric
 research_outputs/         dated write-ups of the research rounds
+site/                     the project page, filled in from the result files
 paper/                    the preprint: LaTeX source, figure and number scripts, built PDF
 docs/                     reproducibility, limitations, data sources and licences, model cards, where files moved
 roadmap/                  what comes next: studies, regulatory notes, product specs
@@ -209,4 +211,7 @@ results is in [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 ## Licence and citation
 
 Code is MIT-licensed (`LICENSE`); the paper, figures and result files are CC BY 4.0. Third-party data
-keeps its own licence. To cite this work, see `CITATION.cff`. Who did what: `CONTRIBUTIONS.md`.
+keeps its own licence. To cite the paper: B. I. Bayrakci, *The recorder is not what breaks it: a
+pre-registered test of forehead-EEG sleep staging on unseen datasets*, 2026,
+[doi:10.5281/zenodo.25547979](https://doi.org/10.5281/zenodo.25547979). `CITATION.cff` has the entry for the
+paper and the code. Who did what: `CONTRIBUTIONS.md`.

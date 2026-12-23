@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Generated from index.html.in by paper/make_numbers.py. Edit the template, not this file. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The recorder is not what breaks it: Goldilocks</title>
+<meta name="description" content="A pre-registered test of forehead-EEG sleep staging on unseen datasets, and what the drop is made of. Bora Ilban Bayrakci, University of Essex.">
+<meta property="og:title" content="The recorder is not what breaks it">
+<meta property="og:description" content="A sleep stager that works on one headband loses half a kappa on a new dataset. Pre-registered tests of what that loss is made of.">
+<style>
+  :root {
+    --bg: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --rule: #e1e0d9;
+    --accent: #2a78d4;
+    --panel: #f4f3ef;
+    --serif: "Charter", "Iowan Old Style", "Georgia", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 var(--sans);
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { text-align: center; margin-bottom: 40px; }
+  h1 {
+    font: 600 clamp(28px, 4.4vw, 42px)/1.15 var(--serif);
+    letter-spacing: -0.01em; margin: 0 0 12px; text-wrap: balance;
+  }
+  .subtitle { font: 400 19px/1.4 var(--serif); color: var(--ink-2); margin: 0 0 20px; text-wrap: balance; }
+  .author { font-size: 17px; margin: 0; }
+  .affil { color: var(--ink-2); font-size: 15px; margin: 2px 0 24px; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .links a {
+    display: inline-block; padding: 8px 16px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); text-decoration: none;
+    font-size: 15px; font-weight: 500;
+  }
+  .links a.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .links a:hover { opacity: 0.85; }
+  .links a:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h2 {
+    font: 600 26px/1.25 var(--serif); margin: 56px 0 14px;
+    padding-top: 22px; border-top: 1px solid var(--rule);
+  }
+  h3 { font: 600 19px/1.35 var(--sans); margin: 34px 0 8px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .lead { font-size: 19px; line-height: 1.55; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 8px; }
+  .stat { background: var(--panel); border-radius: 10px; padding: 16px 18px; }
+  .stat .num { font: 600 30px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+  .stat .num small { font-size: 18px; color: var(--muted); font-weight: 400; }
+  .stat .lbl { font-size: 14px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
+
+  figure { margin: 22px 0 26px; }
+  figure img { background: #fff; width: 100%; height: auto; display: block; border-radius: 6px; }
+  figure.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+  figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; line-height: 1.5; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 14px 0 8px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; color: var(--ink-2); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td.id { font-weight: 600; white-space: nowrap; }
+  .verdict { font-weight: 600; white-space: nowrap; }
+  .yes { color: #1d7a4a; }
+  .part { color: #9a6a00; }
+  .no { color: #b3261e; }
+
+  ul.tight { padding-left: 20px; margin: 0 0 14px; }
+  ul.tight li { margin-bottom: 8px; }
+  pre {
+    background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto;
+    font: 13.5px/1.55 var(--mono); margin: 10px 0 16px;
+  }
+  code { font-family: var(--mono); font-size: 0.9em; }
+  .bib { position: relative; }
+  .bib button {
+    position: absolute; top: 10px; right: 10px; font: 500 13px var(--sans);
+    border: 0; border-radius: 6px; padding: 5px 10px; background: var(--ink); color: var(--bg); cursor: pointer;
+  }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2); }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding-top: 36px; }
+    .stats { grid-template-columns: 1fr; }
+    .lead { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>The recorder is not what breaks it</h1>
+  <p class="subtitle">A pre-registered test of forehead-EEG sleep staging on unseen datasets</p>
+  <p class="author"><a href="https://orcid.org/0009-0006-1059-4019">Bora Ilban Bayrakci</a></p>
+  <p class="affil">University of Essex</p>
+  <nav class="links" aria-label="Project links">
+    <a href="paper.pdf">Paper (PDF)</a>
+    <a href="https://github.com/borabek/goldilocks-neurotech">Code</a>
+    <a href="viewer/">Every test night</a>
+    <a class="secondary" href="https://github.com/borabek/goldilocks-neurotech/blob/main/PREREGISTRATION.md">Pre-registration</a>
+    <a class="secondary" href="https://doi.org/10.5281/zenodo.25547979">Paper DOI</a>
+    <a class="secondary" href="https://doi.org/10.5281/zenodo.25105386">Software DOI</a>
+  </nav>
+</header>
+
+<section aria-labelledby="summary">
+  <h2 id="summary" style="border-top:0;padding-top:0;margin-top:8px">Summary</h2>
+  <p class="lead">A sleep stager for a home EEG headband is normally judged on held-out people wearing the same headband. This project asks whether that score says anything about a new dataset, and then takes the loss apart one factor at a time, with the predictions written down before each test was run.</p>
+  <div class="stats">
+    <div class="stat"><div class="num">-0.43, -0.14, 0.07</div><div class="lbl">rank correlation between headband score and score on three unseen datasets, over eight frozen models</div></div>
+    <div class="stat"><div class="num">-0.010 <small>and</small> +0.012</div><div class="lbl">change in kappa when only the recorder changes, for the feature model and the CNN. A new dataset costs 0.550 and 0.431</div></div>
+    <div class="stat"><div class="num">46%</div><div class="lbl">of epochs the feature model still gets wrong where all five human scorers agree</div></div>
+  </div>
+</section>
+
+<section aria-labelledby="findings">
+  <h2 id="findings">Findings</h2>
+
+  <h3>1. The best model at home is not the one that travels</h3>
+  <p>Models trained on one headband were frozen and scored on Sleep-EDF, DOD-H and HMC. Their order on the headband did not carry over. YASA, trained on clinical recordings, came last on the headband and first on all three clinical-style datasets.</p>
+  <figure class="narrow" style="max-width:640px">
+    <img src="figures/fig1_ranking.svg" alt="Kappa of each frozen model on held-out headband people and on three external datasets; the lines cross, so the headband order does not carry over." loading="lazy">
+    <figcaption>Each line is one frozen model. Bands are 95% person-level bootstrap intervals.</figcaption>
+  </figure>
+
+  <h3>2. Changing only the recorder costs nothing measurable</h3>
+  <p>The training dataset recorded a full clinical polysomnograph beside the headband, so the same nights can be scored from either. The feature model (v2 in the figures) moved by -0.010 [-0.081, 0.048] and the CNN by 0.012 [-0.022, 0.043]. Three of that test's four predictions, including mine about the cause, were contradicted.</p>
+
+  <h3>3. No single factor explains the loss</h3>
+  <p>The largest isolated factor is the population for the CNN, at 0.132. Added up as magnitudes, the recorder, the derivation, the electrode position and the population reach 18% of the feature model's loss and 75% of the CNN's. The unit that matters is the dataset, not any one part of it.</p>
+  <figure class="narrow" style="max-width:560px">
+    <img src="figures/fig5_decomposition.svg" alt="Change in kappa for four isolated factors and for all of them at once, for both model families; the isolated factors sit near zero and the whole loss is far to the right." loading="lazy">
+    <figcaption>Each factor isolated, against the whole loss. The second row is an exploratory contrast; the shares above use a registered comparison of five derivations.</figcaption>
+  </figure>
+
+  <h3>4. The training seed alone moves the result a long way</h3>
+  <p>Over 20 runs of one recipe, headband kappa ran from 0.669 to 0.740 and wake recall on Sleep-EDF from 0.07 to 0.46, with no visible relation between the two (Kendall's tau -0.04, interval -0.41 to 0.36). An improvement I had been pleased with did not survive this check and is reported as withdrawn.</p>
+
+  <h3>5. A gate that closed</h3>
+  <p>The last test asked about people with REM sleep behaviour disorder, but only if the models could first stage healthy sleepers in the same database. They could not, so the study makes no claim about the disorder.</p>
+  <figure>
+    <img src="figures/fig6_rbd_gate.svg" alt="Kappa and REM recall on nine healthy sleepers with the two pre-set thresholds; no headband model clears either, YASA clears both." loading="lazy">
+    <figcaption>The two thresholds were fixed before any recording was downloaded.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="prereg">
+  <h2 id="prereg">Predictions written down first, reported as they came out</h2>
+  <table>
+    <thead><tr><th>Test</th><th>Main prediction</th><th>Outcome</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td class="id">Amplitude</td><td>A label-free gain correction lifts the feature model.</td><td>It did on DOD-H and hurt on HMC.</td><td class="verdict part">one of two</td></tr>
+      <tr><td class="id">Recorder</td><td>Both headband models drop on clinical channels.</td><td>Neither did.</td><td class="verdict no">contradicted</td></tr>
+      <tr><td class="id">Population</td><td>Both headband models drop on apnoea patients.</td><td>The CNN by 0.132; the feature model not measurably.</td><td class="verdict part">one of two</td></tr>
+      <tr><td class="id">Scorers</td><td>Errors gather where human scorers disagree.</td><td>Not for either headband model; yes for YASA.</td><td class="verdict no">contradicted</td></tr>
+      <tr><td class="id">Derivation</td><td>Longer electrode distance helps.</td><td>The sign came out reversed.</td><td class="verdict no">contradicted</td></tr>
+      <tr><td class="id">Sleep disorder</td><td>Readable only if healthy sleepers are staged well.</td><td>They were not.</td><td class="verdict no">gate closed</td></tr>
+    </tbody>
+  </table>
+  <p>The table gives each test's main prediction. The rest, with their verdicts, are in the paper and the repository's notes, and every change to the plan is dated in the <a href="https://github.com/borabek/goldilocks-neurotech/blob/main/PREREGISTRATION.md">pre-registration</a>.</p>
+</section>
+
+<section aria-labelledby="reproduce">
+  <h2 id="reproduce">Reproduce</h2>
+  <p>Every push rebuilds the main results from a fresh clone. The numbers on this page and in the paper are filled in from the result files.</p>
+<pre><code>git clone https://github.com/borabek/goldilocks-neurotech &amp;&amp; cd goldilocks-neurotech
+pip install -r requirements.txt
+python src/reproduce_v2.py          # the feature model from its frozen weights
+python analysis/benchmark.py        # the paper's main table
+python scripts/verify_claims.py     # figures against results, files against hashes</code></pre>
+</section>
+
+<section aria-labelledby="cite">
+  <h2 id="cite">Cite</h2>
+  <div class="bib">
+    <button type="button" id="copy">Copy</button>
+<pre id="bibtex"><code>@misc{bayrakci2026recorder,
+  author    = {Bayrakci, Bora Ilban},
+  title     = {The recorder is not what breaks it: a pre-registered test of
+               forehead-{EEG} sleep staging on unseen datasets},
+  year      = {2026},
+  note      = {Preprint},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25547979}
+}</code></pre>
+  </div>
+</section>
+
+<footer>
+  Preprint, not peer reviewed. Research code and models, not for clinical use. Code is MIT-licensed; the paper and figures are CC BY 4.0. The recordings belong to their datasets and keep their own licences.
+</footer>
+
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const text = document.getElementById("bibtex").innerText;
+    try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select and copy"; }
+    setTimeout(() => (e.target.textContent = "Copy"), 1600);
+  });
+</script>
+</body>
+</html>

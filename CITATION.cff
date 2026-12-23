@@ -3,7 +3,7 @@ message: "If you use this code or these results, please cite the preprint."
 title: "Goldilocks: forehead-EEG sleep staging on unseen datasets"
 authors:
   - family-names: Bayrakci
-    given-names: Bora
+    given-names: Bora Ilban
     orcid: "https://orcid.org/0009-0006-1059-4019"
     affiliation: University of Essex
     email: bb24661@essex.ac.uk
@@ -37,7 +37,7 @@ preferred-citation:
   title: "The recorder is not what breaks it: a pre-registered test of forehead-EEG sleep staging on unseen datasets"
   authors:
     - family-names: Bayrakci
-      given-names: Bora
+      given-names: Bora Ilban
       orcid: "https://orcid.org/0009-0006-1059-4019"
   year: 2026
   month: 12

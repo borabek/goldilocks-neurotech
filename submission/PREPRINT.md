@@ -24,7 +24,7 @@ The preprint's DOI, 10.5281/zenodo.25547979, was reserved before the release so 
 **Title** The recorder is not what breaks it: a pre-registered test of forehead-EEG sleep staging on
 unseen datasets
 
-**Creator** Bora Bayrakci, University of Essex, with ORCID
+**Creator** Bora Ilban Bayrakci, University of Essex, with ORCID
 
 **Description** `submission/abstract.txt`
 

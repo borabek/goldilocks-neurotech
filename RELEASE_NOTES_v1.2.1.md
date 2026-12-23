@@ -23,7 +23,11 @@ now recorded as contradicted. What was wrong in v1.2.0:
 - **The verifier could not fail on retracted claims.** It printed them and exited with success. It now
   fails on everything it reports.
 
-New since v1.2.0: the C6 confusion matrices (`results/rbd_arm/c6_confusion.json`), ages and sexes of
+The paper now has its own record as a preprint, doi:10.5281/zenodo.25547979; 10.5281/zenodo.25105386 stays
+the DOI of the code. The author is given as Bora Ilban Bayrakci everywhere, with an ORCID iD, and the paper
+has a statement on ethics, funding and interests.
+
+New since v1.2.0: a project page (`site/`), the C6 confusion matrices (`results/rbd_arm/c6_confusion.json`), ages and sexes of
 the scored CAP records (`results/rbd_arm/demographics.json`), and DOIs in the bibliography.
 
 Details, dated: `PREREGISTRATION.md`, addendum of 23 December 2026.

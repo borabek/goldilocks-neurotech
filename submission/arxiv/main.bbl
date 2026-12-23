@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{16}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -113,5 +113,12 @@ Diego Alvarez-Estevez and Roselyne Rijsman.
 Dmitry Ulyanov, Andrea Vedaldi, and Victor Lempitsky.
 \newblock Instance normalization: the missing ingredient for fast stylization.
 \newblock \emph{arXiv preprint arXiv:1607.08022}, 2016.
+
+\bibitem[Bayrakci(2026)]{factorylens}
+Bora~Ilban Bayrakci.
+\newblock When one sensor breaks: reliability-aware {RGB} + {3D} anomaly
+  detection, a corruption benchmark and calibrated alarms.
+\newblock Zenodo, preprint, 2026.
+\newblock doi: 10.5281/zenodo.25547664.
 
 \end{thebibliography}

@@ -204,7 +204,7 @@ def check_templates():
     import subprocess
     stale = []
     before = {t.with_suffix(''): t.with_suffix('').read_text() if t.with_suffix('').exists() else None
-              for t in sorted(ROOT.glob('**/*.md.in')) if '.git' not in t.parts}
+              for t in sorted([*ROOT.glob('**/*.md.in'), *ROOT.glob('site/*.html.in')]) if '.git' not in t.parts}
     if not before:
         return []
     subprocess.run([sys.executable, str(ROOT / 'paper/make_numbers.py')],
@@ -275,7 +275,7 @@ HISTORICAL = ('docs/CORRECTION_', 'RELEASE_NOTES_', 'PREREGISTRATION.md', 'scrip
 
 
 def prose_files():
-    for pattern in ('**/*.tex', '**/*.md', '**/*.md.in'):
+    for pattern in ('**/*.tex', '**/*.md', '**/*.md.in', 'site/*.html.in'):
         for p in sorted(ROOT.glob(pattern)):
             rel = str(p.relative_to(ROOT))
             if rel.startswith('.') or '/.' in rel:
@@ -300,7 +300,7 @@ def check_viewer_figures(values):
         except (TypeError, ValueError):
             continue
     num = re.compile(r'(?<![\w.<>/-])(\d\.\d{2,3})(?![\w%])')
-    for html in sorted(ROOT.glob('results/**/*.html')):
+    for html in sorted([*ROOT.glob('results/**/*.html'), *ROOT.glob('site/*.html')]):
         text = html.read_text(errors='replace')
         for block in ('script', 'style'):
             text = re.sub(rf'<{block}.*?</{block}>', ' ', text, flags=re.S | re.I)

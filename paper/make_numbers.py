@@ -39,7 +39,7 @@ def render_markdown(defs):
     """
     import re
     written = []
-    for tpl in sorted(ROOT.glob('**/*.md.in')):
+    for tpl in sorted([*ROOT.glob('**/*.md.in'), *ROOT.glob('site/*.html.in')]):
         if any(part in ('.git', 'node_modules') for part in tpl.parts):
             continue
         missing = []
@@ -57,6 +57,9 @@ def render_markdown(defs):
         target = tpl.with_suffix('')
         header = ('<!-- Generated from ' + tpl.name + ' by paper/make_numbers.py. '
                   'Edit the template, not this file. -->\n')
+        if target.suffix == '.html':          # a comment may not come before the doctype in every browser
+            out = out.replace('<html lang="en">\n', '<html lang="en">\n' + header, 1)
+            header = ''
         target.write_text(header + out)
         written.append(str(target.relative_to(ROOT)))
     if written:
