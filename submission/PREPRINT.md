@@ -14,8 +14,8 @@
 1. Create the release, so that the version the paper names exists.
 2. Upload `paper/main.pdf` from that release to Zenodo as a new record.
 
-The preprint's DOI, 10.5281/zenodo.25547979, was reserved before the release so that the paper and
-`CITATION.cff` could carry it.
+Version 1.2.1 of the paper was posted on 23 December 2026 as 10.5281/zenodo.25547979. The paper, `CITATION.cff`
+and README give 10.5281/zenodo.25547978, which always leads to the latest version.
 
 ## The form
 

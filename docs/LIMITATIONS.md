@@ -47,7 +47,7 @@ section is a short version of this.
 
 - **Different scoring rules.** Sleep-EDF uses Rechtschaffen and Kales (stages 3 and 4 merged into N3),
   the others AASM. Scoring teams differ in how they call N1 and the edges of wake.
-- **Little N3 in the training data.** BOAS has 3.6% N3, so every headband model under-calls N3 everywhere.
+- **Little N3 in the training data.** BOAS has 3.6% N3, so the headband models under-call N3 heavily outside BOAS.
 - **CAP's two groups are not comparable.** The scored controls average 33 years and the RBD patients 71,
   and the sexes are unbalanced the opposite way round, so no difference between them can be put down to
   the disorder. See `results/rbd_arm/demographics.json`.

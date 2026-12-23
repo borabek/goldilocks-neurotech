@@ -16,7 +16,7 @@
 
 \title{\Large\bfseries The recorder is not what breaks it:\\a pre-registered test of forehead-EEG sleep staging on unseen datasets}
 \author{Bora Ilban Bayrakci\\[1pt]\small University of Essex\\\small\texttt{bb24661@essex.ac.uk}\\\small\href{https://orcid.org/0009-0006-1059-4019}{ORCID: 0009-0006-1059-4019}}
-\date{\small Preprint, not peer reviewed. December 2026, \href{https://doi.org/10.5281/zenodo.25547979}{doi:10.5281/zenodo.25547979}.\\Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
+\date{\small Preprint, not peer reviewed. December 2026, version 1.2.2, \href{https://doi.org/10.5281/zenodo.25547978}{doi:10.5281/zenodo.25547978}.\\Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
 
 \begin{document}
 \maketitle
@@ -76,8 +76,9 @@ with REM sleep behaviour disorder that was registered behind a gate it did not p
 takes the gap apart: four factors isolated one at a time, read against the ceiling five human
 scorers set on the same recordings, and an arithmetic of how far those factors go, which turns out
 to depend on which model you ask. The fourth is a study of why the convolutional models fail on
-wake, which ended with a replicate-seed check that undid a result I had been pleased with. Every number in the paper is written into the text by a script that reads
-the result files, and a second script checks the text against them. That second script is weaker
+wake, which ended with a replicate-seed check that undid a result I had been pleased with. The headline numbers are written into the text by a script that reads
+the result files. The rest were typed and then compared with their files one by one, and a second script checks all of them
+against the pool of saved values. That second script is weaker
 than it sounds and says so in its own output: with tens of thousands of saved values to match
 against, almost any three-decimal figure matches something, so it catches a number typed wrong far
 more reliably than a number that is merely the wrong number. It also reads figures and not
@@ -248,7 +249,7 @@ night recordings, though the CNN still misses between a third and a half of it.
 second: choosing by in-domain score did not find the models that travel, and amplitude correction
 explained part of the drop on only one of the two new datasets.
 
-\subsection{Changing only the recorder costs nothing}
+\subsection{Changing only the recorder costs nothing measurable}
 \label{sec:psg}
 
 Every comparison above changes the recorder together with the people, the laboratory, the scorers and
@@ -286,7 +287,7 @@ DOD-H. Whatever it detects there, it is not ``a different recorder''.
 
 Three of the four pre-registered predictions were therefore contradicted, and the conclusion of this
 paper has to be stated more carefully than its external results alone would suggest. Swapping the
-recorder under otherwise identical conditions is harmless. The collapse on DOD-H and HMC comes from
+recorder under otherwise identical conditions did no harm this test could measure. The collapse on DOD-H and HMC comes from
 what the headband test never varied: different people (healthy volunteers, then patients), different
 scorers and scoring rules, a different derivation and electrode position, different recording lengths
 and each laboratory's own filtering. The practical rule survives --- a score on held-out people does
@@ -311,10 +312,9 @@ minus patients in mean per-person kappa is \val{pop}{v2}{change} [$\val{pop}{v2}
 \val{pop}{v2}{change_hi}] for v2, \val{pop}{cnn}{change} [\val{pop}{cnn}{change_lo},
 \val{pop}{cnn}{change_hi}] for the frozen CNN and \val{pop}{yasa}{change}
 [\val{pop}{yasa}{change_lo}, \val{pop}{yasa}{change_hi}] for YASA. The CNN's interval excludes zero
-and so does YASA's; v2's does not. So apnoea costs the two models that were not trained on a
-headband, and costs the feature model nothing measurable --- but it is not nothing in general, and
-an earlier version of this paper, scored against labels that were half an hour out of step on two
-DOD-H recordings, reported YASA's effect as indistinguishable from zero. See the correction note in
+and so does YASA's; v2's does not. So apnoea costs the headband-trained CNN and the clinically trained YASA alike, and costs the
+feature model nothing measurable. An earlier version of this paper, scored against labels that were half an hour out of step on two
+DOD-H recordings, reported YASA's effect as indistinguishable from zero; see the correction note in
 the repository.
 
 \textbf{The derivation.} Re-scoring DOD-H on the common pair also gives the cleanest comparison in
@@ -332,8 +332,8 @@ measurable error bar of its own. On the epochs where all five agree on the stage
 \val{sc}{cnn}{hard} where three or fewer agree. The pre-registered prediction was that model errors
 would concentrate where the humans disagree; the ratio is only \val{sc}{v2}{ratio} for v2 and
 \val{sc}{cnn}{ratio} for the CNN, against \val{sc}{yasa}{ratio} for YASA, whose errors do behave
-that way. So label noise does not explain the gap, though measuring against a five-scorer consensus
-does flatter every model: scored against individual scorers instead, YASA falls from
+that way. So label noise does not explain the gap, though measuring against a five-scorer consensus does flatter every model: scored against individual scorers instead, on the epochs that have a
+clear majority, YASA falls from
 \val{sc}{yasa}{consensus} to \val{sc}{yasa}{individual} and the CNN from \val{sc}{cnn}{consensus} to
 \val{sc}{cnn}{individual}.
 
@@ -348,17 +348,20 @@ the derivation and the intervals combined as though independent, gives
 \val{add}{v2}{gap} for the feature model: \val{add}{v2}{share_pct}\% of it. For the CNN the same sum
 is \val{add}{cnn}{sum} [\val{add}{cnn}{sum_lo}, \val{add}{cnn}{sum_hi}] against
 \val{add}{cnn}{gap}, which is \val{add}{cnn}{share_pct}\%. So the claim that the pieces do not add
-up to the whole is a claim about the feature model. For the CNN they very nearly do, and what is
+up to the whole is a claim about the feature model. For the CNN they come much closer, and what is
 missing there is closer to a quarter than to four fifths. Treating independent errors as additive
 is generous, and the four factors come from overlapping recordings and the same frozen models, so
 the real interval is wider than the one printed.
 
-There is also direct evidence that the factors are not independent of each other. The derivation is
-the only factor measured in both cohorts, and the CNN's sensitivity to it is not the same in each:
+There is also direct evidence that the factors are not independent of each other. Two of
+them, the derivation and the position, were measured in both cohorts, and the CNN's sensitivity to the
+derivation is not the same in each:
 a record's own spread across the five derivations averages \val{add}{cnn}{spread_healthy} in the
 healthy cohort and \val{add}{cnn}{spread_patients} in the patient cohort, a difference of
 \val{add}{cnn}{spread_diff} [\val{add}{cnn}{spread_lo}, \val{add}{cnn}{spread_hi}],
-$p<0.001$. Neither v2 nor YASA shows it. A per-record spread is the largest of five noisy numbers
+$p<0.001$. Neither v2 nor YASA shows it. The position points the same way: moving from frontal to
+central costs the CNN \val{pop}{place_dodh_cnn}{change} in the healthy cohort and \val{pop}{place_dodo_cnn}{change} in the patient cohort, a
+difference I did not test. A per-record spread is the largest of five noisy numbers
 minus the smallest, so it is biased upward, and only the difference between cohorts is read here;
 the two cohorts' records are about the same length, so that bias is comparable. Whichever factor is
 changed, the cost of changing another one is not fixed, which is one reason a decomposition of this
@@ -412,9 +415,10 @@ All at once & \val{gap}{v2}{value} & \val{gap}{cnn}{value} & headband to DOD-H \
 \subsection{Why the CNNs lose wake}
 
 Several explanations fell away on Sleep-EDF. Changing the normalisation window or rescaling the input
-moved the CNN's macro-F1 by no more than 0.001, as the instance-normalisation argument predicted.
-Cropping to a label-free night window hardly helped; only an oracle window built from the labels
-removed the sleep-time error. Feeding it Pz-Oz instead of Fpz-Cz raised wake recall from 0.13 to 0.37,
+moved the CNN's macro-F1 by about 0.001 at most, as the instance-normalisation argument predicted.
+Cropping to a
+label-free night window took the CNN's sleep-time error from 803 to 551 minutes, still far too much; only
+an oracle window built from the labels brought it under an hour. Feeding it Pz-Oz instead of Fpz-Cz raised wake recall from 0.13 to 0.37,
 still far below the 0.87 it reaches on the headband. Rebuilding the input files from the original
 recordings reproduced them bit for bit, which rules out a stale or corrupted cache, though not a flaw in
 the preprocessing itself.
@@ -425,7 +429,7 @@ measure it. Taking 16--30\,Hz
 out of the frozen CNN's input (Figure~\ref{fig:mech}b) lowers the wake probability of wake epochs on
 every dataset, by two to four times more than it lowers that of sleep epochs. That makes it a genuine
 wake cue, and one the network uses on every device, not only on the headband. Taking out 0.5--4\,Hz has
-a bigger effect, but it raises the wake probability of sleep epochs just as much, so that band is the
+a bigger effect, but it raises the wake probability of sleep epochs about as much or more, so that band is the
 network's general sign of sleep rather than anything specific to wake.
 
 I then tested, under a pre-registered addendum, whether removing that reliance helps. A CNN trained
@@ -484,8 +488,8 @@ test time (symmetric log scale).}
 On Sleep-EDF, v2 overestimated sleep by 236 minutes on average, because most of each recording is
 daytime wake and it labels part of that as sleep (Figure~\ref{fig:failure}). A detector that needs no
 labels and keeps the longest smoothed run of sleep, with its two settings chosen on 56 development
-recordings, brought v2's error down to 158 minutes and YASA's from 110 to 41. On night recordings it
-made things slightly worse. Used only on recordings longer than 14.4 hours, a cut-off taken from the
+recordings, brought v2's error down to 158 minutes and YASA's from 110 to 41. On night recordings it made
+things worse, by 2 to 26 minutes depending on the model and dataset. Used only on recordings longer than 14.4 hours, a cut-off taken from the
 lengths of training and development recordings, it keeps the gain on Sleep-EDF and leaves every night
 recording untouched. No test recording comes near the cut-off, so the rule is safe here but has not
 really been tested.
@@ -506,7 +510,7 @@ the CNN's most confident epochs are mostly wrong (area under the curve 0.64), an
 is most sure of are wrong more often than its epochs overall. A gate at the level of the whole
 recording, which withholds the sleep-time figure when the estimated gain is far from one, did better
 where the mismatch was real. It blocked 4 of 12 large errors on Sleep-EDF without withholding a good
-figure, and flagged 24 of 25 DOD-H recordings as out of range. On BOAS it held back four good figures to
+figure, and flagged 24 of 25 DOD-H recordings as out of range, seven of them with a good figure. On BOAS it held back four good figures to
 stop one bad one. A useful gate needs more than one amplitude statistic.
 
 \begin{figure*}[t]
@@ -534,7 +538,7 @@ different mistakes on the headband.
 
 The derivation row of Table~\ref{tab:decomp} was the largest number in its v2 column and the weakest: the
 comparison was chosen after a montage mismatch forced a channel change. So it was registered as its
-own test and run once, on five derivations the two DOD cohorts share --- F3-F4, F3-M2, C3-M2, F3-O1
+own test (Arm D in the repository) and run once, on five derivations the two DOD cohorts share --- F3-F4, F3-M2, C3-M2, F3-O1
 and F4-O2 --- with the nights, the labels and the model held fixed, 10,000 person-level resamples
 and Holm correction within each cohort.
 
@@ -581,7 +585,7 @@ is made of the derivation, not what a device should do.
 \subsection{A disorder of REM sleep, and a gate that closed}
 \label{sec:rbd}
 
-The last pre-registered arm asked whether any of this survives in a population defined by a
+The last pre-registered arm (Arm C in the repository) asked whether any of this survives in a population defined by a
 disorder of REM sleep. The CAP Sleep Database (PhysioNet) holds polysomnograms of people with REM
 sleep behaviour disorder and of healthy sleepers, scored to Rechtschaffen and Kales rules at one
 Italian centre. Against BOAS it changes the recorder, the population, the scorers, the scoring rules, the derivation and the country at once, so no number from it
@@ -705,9 +709,10 @@ approval.
 
 \section{Limitations}
 
-Sleep-EDF was looked at during development, so only DOD-H and HMC are clean tests, with 25 people each.
-All the training data and two of the three external datasets come from healthy adults; HMC is a
-clinical sample, but a small one. Rank correlations over this many models are imprecise, as their
+Of the three datasets in the ranking test, Sleep-EDF was looked at during development, so only DOD-H and
+HMC are clean tests, with 25 people each. The recordings behind Sleep-EDF and DOD-H come from healthy
+adults; HMC is a clinical sample, but a small one. DOD-O and the CAP Sleep Database were opened later, each
+after its own registration. Rank correlations over this many models are imprecise, as their
 intervals show. The frozen CNN numbers come from one training seed, and the seed check shows how much
 that matters. DOD-H's signals are band-limited compared with the others, which I noted before scoring
 but which still muddies the H2 reading there. The H2 thresholds I chose turned out to sit either side of
@@ -717,8 +722,8 @@ The PSG comparison has limits of its own. Both recordings were made in the same 
 same company, on the same night, so it isolates the recorder but says nothing about a recorder used
 somewhere else. The reference labels were scored on those PSG signals, which if anything favours the
 PSG input; the headband models still matched their headband scores on it. Twenty people is enough to
-rule out a drop of the size seen on DOD-H, not a small one: the intervals admit changes of a few
-hundredths of a kappa in either direction. And the PSG montage was chosen to resemble the headband's
+rule out a drop of the size seen on DOD-H, not a small one: the intervals admit
+changes of up to about 0.08 of a kappa for v2 and 0.04 for the CNN. And the PSG montage was chosen to resemble the headband's
 position, so ``the recorder'' here means the amplifier and the electrodes, with placement reported
 separately.
 
@@ -753,10 +758,11 @@ all.
 The repository linked above holds all code, the frozen models, every saved prediction and metric file,
 the pre-registration with its amendments and deviations, and the scripts that produce every figure and
 number in this paper. Raw recordings are downloaded from their original sources by scripts in the
-repository. This paper describes release v1.2.1. The Zenodo concept DOI \texttt{10.5281/zenodo.25105386} resolves to the latest version and lists every earlier one. v1.1.0 corrected two DOD-H
+repository. This is version 1.2.2 of the paper and it describes release v1.2.2. The Zenodo concept DOI \texttt{10.5281/zenodo.25105386} resolves to the latest version and lists every earlier one. v1.1.0 corrected two DOD-H
 recordings that v1.0.0 scored against labels half an hour out of step with the signal; v1.2.0 added
 the RBD arm and the twenty-seed study and withdrew the additivity claim described above; v1.2.1
-corrects errors found in a last read before posting. What
+corrects errors found in a last read before posting, and v1.2.2 corrects sentences that a full reread after
+posting found did not match their results; no result changed in v1.2.2. What
 moved at each step is set out in the repository's correction note and release notes.
 
 \section*{Ethics, funding and interests}
@@ -810,7 +816,8 @@ DOD-H drop, 0.275 for v2 and 0.216 for the CNN --- \textbf{contradicted}; (3) YA
 \textbf{contradicted}, it fired on \val{psg}{guard}{amplitude}. Secondary, with no threshold set:
 applying the q75 gain correction to the PSG input changed v2 by $\val{psg}{gaincal}{change}$
 [$\val{psg}{gaincal}{change_lo}$, \val{psg}{gaincal}{change_hi}], so it neither helped nor clearly
-hurt where the mismatch was mild, which matches the HMC reading.
+hurt where the mismatch was mild, unlike HMC, where the mismatch
+was also modest and the correction did hurt.
 
 Arm C (Section~\ref{sec:rbd}) was pre-registered on 11 December 2026, before any CAP file was
 downloaded, with a gate and six predictions. The gate closed, so every verdict below is reported
@@ -853,6 +860,12 @@ and C5; those were computed afterwards from the arm's own saved per-record outpu
 \texttt{analysis/rbd\_arm\_remaining.py}, with the same bootstrap and seed and no threshold chosen
 after the fact.
 
+\textbf{The population arm, by its labels.} \textbf{A1} (both headband models score lower on the patients)
+\emph{supported} for the CNN, \emph{not supported} for v2; \textbf{A2} (the drop is at least 0.10) the same;
+\textbf{A3} (YASA drops less than they do) \emph{not supported}, since it drops by \val{pop}{yasa}{change} and v2 does not
+measurably drop; \textbf{A4} (the amplitude guard fires more on the patients) \emph{supported}, 43 of 55 recordings against 13
+of 25.
+
 \textbf{The scorer arm, by its labels.} Its verdicts are stored with the result, in
 \texttt{results/\allowbreak scorer\_decomposition/\allowbreak scorer\_decomposition.json},
 and are collected here so that
@@ -886,9 +899,9 @@ model and the inference path, which is what the warning concerns; it does not re
 features, which are committed.
 
 \subsection{Labelling scheme}
-BOAS has little N3: 3.6\% of scored epochs, against 14.0\% on DOD-H and 20.5\% on HMC. Every
-headband-trained model under-calls N3 everywhere, BOAS included, where v2 sends 41\% of reference N3 to
-N2. The shortfall comes from the training labels.
+BOAS has little N3: 3.6\% of labelled epochs, against 14.0\% on DOD-H and 20.5\% on HMC. Outside BOAS both v2 and the
+CNN under-call N3 heavily, finding 7 to 26\% of it. On BOAS itself the shortfall is smaller, though v2 still sends
+41\% of reference N3 to N2. I put this down to the training labels.
 
 \subsection{Author contributions}
 B.I.B.\ designed the study, wrote the pre-registration, built and evaluated the models, analysed the

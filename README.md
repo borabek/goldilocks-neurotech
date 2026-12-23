@@ -1,12 +1,12 @@
 <!-- Generated from README.md.in by paper/make_numbers.py. Edit the template, not this file. -->
 # Goldilocks: forehead-EEG sleep staging, and what actually breaks it
 
-[![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386) [![paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25547979-blue)](https://doi.org/10.5281/zenodo.25547979)
+[![checks](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/goldilocks-neurotech/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105386.svg)](https://doi.org/10.5281/zenodo.25105386) [![paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25547978-blue)](https://doi.org/10.5281/zenodo.25547978)
 
 
 > **Correction, 12 December 2026.** Two of the 25 DOD-H recordings were scored against labels half
-> an hour out of step with the signal, so the DOD-H numbers below and in release v1.0.0 are affected.
-> What changes, by how much, and what it does not change:
+> an hour out of step with the signal in release v1.0.0, so some of its DOD-H numbers are wrong.
+> Everything below is from the corrected run. What changed, by how much, and what did not:
 > [`docs/CORRECTION_2026-12-12.md`](docs/CORRECTION_2026-12-12.md). DOD-O is unaffected.
 
 Bora Ilban Bayrakci, University of Essex. Project page:
@@ -32,7 +32,7 @@ most of them did: three of the four predictions of the recorder test were contra
 derivation hypothesis came out with its sign reversed. One result that had survived its
 pre-registered test did not survive a replicate-seed check added afterwards, and is reported as
 withdrawn rather than removed. One scoring error found after release is corrected in the open, at
-the top of this page. Every number in the paper is written in by
+the top of this page. The headline numbers in the paper are written in by
 [`paper/make_numbers.py`](paper/make_numbers.py) from the result files, and
 [`scripts/verify_claims.py`](scripts/verify_claims.py) checks the text back against them. CI runs
 both on every push, re-scores the pre-registered external test to confirm it comes out unchanged,
@@ -66,7 +66,7 @@ clone, in CI on every push to `main`. More detail in
   comparisons of a few points between CNN variants mean little. The first five seeds happened to fall
   in a band 9 times narrower than the twenty, which is why the earlier
   write-up called these models indistinguishable on the headband; that word is withdrawn.
-- Changing only the recorder costs nothing. Scoring the same BOAS nights from the PSG recorded
+- Changing only the recorder costs nothing measurable. Scoring the same BOAS nights from the PSG recorded
   beside the headband -- same people, same labels, same epoch grid, different amplifier and
   electrodes -- moved v2 by -0.010 [-0.081, 0.048] and the CNN by
   +0.012 [-0.022, 0.043], while YASA, trained on
@@ -123,7 +123,7 @@ clone, in CI on every push to `main`. More detail in
   recordings alone.
 
 The preprint is [`paper/main.pdf`](paper/main.pdf), archived at
-[doi:10.5281/zenodo.25547979](https://doi.org/10.5281/zenodo.25547979). The full write-ups, with every number traced to a
+[doi:10.5281/zenodo.25547978](https://doi.org/10.5281/zenodo.25547978). The full write-ups, with every number traced to a
 result file, are in
 [`research_outputs/day1/`](research_outputs/day1/README.md) (exploratory checks) and
 [`research_outputs/day2/`](research_outputs/day2/README.md) (the pre-registered test and the
@@ -201,8 +201,9 @@ results is in [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 - Evaluation is person-level throughout, with paired bootstrap intervals (10,000 resamples) and
   a Holm correction over the confirmatory tests.
 - Results that went against the hypotheses are reported the same way as those that held.
-- Every figure in the paper, the README and the viewers is written by a script that reads a result
-  file, and `scripts/verify_claims.py` fails if one does not trace back to a saved value, if a
+- The headline figures in the paper and README, and those in the viewers, are written by a script that
+  reads a result file. The others were typed and compared with their files one by one. `scripts/verify_claims.py`
+  fails if a figure does not trace back to a saved value, if a
   rendered page has drifted from its template, if a tracked file is missing from the hash manifest,
   or if a claim this project has retracted reappears. What it cannot do is read a sentence: a
   number can be right while the sentence around it is wrong, which is why the corrections in
@@ -213,5 +214,5 @@ results is in [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 Code is MIT-licensed (`LICENSE`); the paper, figures and result files are CC BY 4.0. Third-party data
 keeps its own licence. To cite the paper: B. I. Bayrakci, *The recorder is not what breaks it: a
 pre-registered test of forehead-EEG sleep staging on unseen datasets*, 2026,
-[doi:10.5281/zenodo.25547979](https://doi.org/10.5281/zenodo.25547979). `CITATION.cff` has the entry for the
+[doi:10.5281/zenodo.25547978](https://doi.org/10.5281/zenodo.25547978). `CITATION.cff` has the entry for the
 paper and the code. Who did what: `CONTRIBUTIONS.md`.

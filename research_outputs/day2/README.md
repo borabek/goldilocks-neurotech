@@ -98,8 +98,8 @@ labels, removes the error. A real fix needs a detector trained on data with dayt
 | dodh (AASM) | 0.125 | 0.059 | 0.486 | 0.140 | 0.190 |
 | hmc (AASM) | 0.128 | 0.123 | 0.372 | 0.205 | 0.171 |
 
-BOAS has very little N3 (3.6% of scored epochs, about 4% of sleep) against 14–21% on DOD-H and
-HMC. The models trained on it under-call N3 everywhere, including on BOAS itself (v2 sends 41% of
+BOAS has very little N3 (3.6% of labelled epochs, about 4% of sleep) against 14–21% on DOD-H and
+HMC. The models trained on it under-call N3 heavily elsewhere, and miss part of it on BOAS itself (v2 sends 41% of
 reference N3 to N2). On Sleep-EDF v2 sends 74% of N3 to N2 and the CNN 85%,
 while YASA finds 93% of it. So the N3 deficit is a property of the training labels, not
 of R&K scoring on Sleep-EDF.
@@ -150,7 +150,7 @@ It removes a third of v2's error (236 to 158 min) and two thirds of YASA's (110 
 0.675 to 0.785). It can't help the CNN, which calls almost everything sleep, so its "longest run"
 is most of the recording.
 
-On the night-only datasets the same frozen detector makes things slightly worse, because it
+On the night-only datasets the same frozen detector makes things worse (by 2 to 26 minutes), because it
 throws away real sleep before or after a long awakening:
 
 | Dataset and model | Sleep-time error without → with (min) |

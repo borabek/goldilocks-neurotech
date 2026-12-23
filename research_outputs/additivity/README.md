@@ -31,8 +31,8 @@ plain CNN; both now come from the plain CNN.
 
 ## The factors are not independent
 
-The derivation is the only factor measured in both cohorts, so it is the one place this project can
-test whether a factor's cost depends on the others.
+The derivation and the position were both measured in both cohorts. The derivation is the one tested here,
+because every record carries all five derivations and so gives a spread of its own.
 
 | Model | Spread per record, healthy | Patients | Difference |
 | --- | --- | --- | --- |

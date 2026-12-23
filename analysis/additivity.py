@@ -92,8 +92,8 @@ def main():
             'largest_factor': max(factors, key=lambda k: factors[k][0]),
         }
 
-    # Are the factors independent of each other? The derivation is the one measured in both
-    # cohorts, so it is the one place this project can look.
+    # Are the factors independent of each other? The derivation was measured in
+    # both cohorts, on every record, so each record gives a spread of its own.
     spreads = per_record_spread()
     summary['derivation_by_cohort'] = {}
     for m in ('v2', 'v2_gain_q75', 'cnn', 'yasa'):

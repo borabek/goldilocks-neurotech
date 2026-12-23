@@ -7,7 +7,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-1059-4019"
     affiliation: University of Essex
     email: bb24661@essex.ac.uk
-version: "1.2.1"
+version: "1.2.2"
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/borabek/goldilocks-neurotech"
@@ -33,7 +33,7 @@ keywords:
   - pre-registration
 preferred-citation:
   type: article
-  doi: "10.5281/zenodo.25547979"
+  doi: "10.5281/zenodo.25547978"
   title: "The recorder is not what breaks it: a pre-registered test of forehead-EEG sleep staging on unseen datasets"
   authors:
     - family-names: Bayrakci

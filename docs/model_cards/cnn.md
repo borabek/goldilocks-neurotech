@@ -51,7 +51,7 @@ variant by its BOAS score would have picked the wrong one.
   training) looked like a fix on one seed and was not robust across three. `cnn_lowpass16` was worse.
 - **Confidence.** On Sleep-EDF its most confident epochs are mostly wrong (risk-coverage AURC 0.64),
   so its probabilities cannot flag the epochs to distrust on a new device.
-- **N3.** Like v2 it under-calls N3, a consequence of the little N3 in BOAS.
+- **N3.** Like v2 it under-calls N3 outside BOAS, a consequence of the little N3 in BOAS.
 
 ## Training-length note
 
