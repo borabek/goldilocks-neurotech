@@ -120,7 +120,8 @@ clone, in CI on every push to `main`. More detail in
   sleep-time error on Sleep-EDF from 110 to 41 min and v2's from 236 to 158 min, and leaves night
   recordings alone.
 
-The preprint is [`paper/main.pdf`](paper/main.pdf). The full write-ups, with every number traced to a
+The preprint is [`paper/main.pdf`](paper/main.pdf), archived at
+[doi:10.5281/zenodo.25547979](https://doi.org/10.5281/zenodo.25547979). The full write-ups, with every number traced to a
 result file, are in
 [`research_outputs/day1/`](research_outputs/day1/README.md) (exploratory checks) and
 [`research_outputs/day2/`](research_outputs/day2/README.md) (the pre-registered test and the

@@ -4,6 +4,7 @@ title: "Goldilocks: forehead-EEG sleep staging on unseen datasets"
 authors:
   - family-names: Bayrakci
     given-names: Bora
+    orcid: "https://orcid.org/0009-0006-1059-4019"
     affiliation: University of Essex
     email: bb24661@essex.ac.uk
 version: "1.2.1"
@@ -31,11 +32,15 @@ keywords:
   - distribution shift
   - pre-registration
 preferred-citation:
-  type: report
+  type: article
+  doi: "10.5281/zenodo.25547979"
   title: "The recorder is not what breaks it: a pre-registered test of forehead-EEG sleep staging on unseen datasets"
   authors:
     - family-names: Bayrakci
       given-names: Bora
+      orcid: "https://orcid.org/0009-0006-1059-4019"
   year: 2026
   month: 12
+  publisher:
+    name: Zenodo
   notes: "Preprint. Source and PDF in paper/."

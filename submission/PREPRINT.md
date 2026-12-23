@@ -13,7 +13,9 @@
 
 1. Create the release, so that the version the paper names exists.
 2. Upload `paper/main.pdf` from that release to Zenodo as a new record.
-3. Add the preprint DOI to `CITATION.cff`.
+
+The preprint's DOI, 10.5281/zenodo.25547979, was reserved before the release so that the paper and
+`CITATION.cff` could carry it.
 
 ## The form
 
