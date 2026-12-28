@@ -128,7 +128,7 @@
   <h2 id="findings">Findings</h2>
 
   <h3>1. The best model at home is not the one that travels</h3>
-  <p>Models trained on one headband were frozen and scored on Sleep-EDF, DOD-H and HMC. Their order on the headband did not carry over. YASA, trained on clinical recordings, came last on the headband and first on all three clinical-style datasets.</p>
+  <p>Models trained on one headband were frozen and scored on Sleep-EDF, DOD-H and HMC. Their order on the headband did not carry over. YASA, trained on clinical recordings, came second to last on the headband and first on all three clinical-style datasets.</p>
   <figure class="narrow" style="max-width:640px">
     <img src="figures/fig1_ranking.svg" alt="Kappa of each frozen model on held-out headband people and on three external datasets; the lines cross, so the headband order does not carry over." loading="lazy">
     <figcaption>Each line is one frozen model. Bands are 95% person-level bootstrap intervals.</figcaption>

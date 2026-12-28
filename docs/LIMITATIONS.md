@@ -40,7 +40,7 @@ section is a short version of this.
   to leave a moderate relation possible.
 - **YASA is not a neutral comparison.** It was trained on clinical PSG and the three external datasets
   are clinical-style recordings, so its win there says that training data matching the test domain
-  matters. It was the worst model on the headband. It was also run on frontal channels, not the
+  matters. On the headband it scored below seven of the eight headband models. It was also run on frontal channels, not the
   central channel it was mainly trained on.
 
 ## Labels and references

@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-1059-4019"
     affiliation: University of Essex
     email: bb24661@essex.ac.uk
-version: "1.2.2"
-date-released: "2026-12-23"
+version: "1.2.3"
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/borabek/goldilocks-neurotech"
 doi: "10.5281/zenodo.25105386"

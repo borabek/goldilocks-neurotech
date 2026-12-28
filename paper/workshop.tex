@@ -32,7 +32,7 @@ device. We ask whether that score says anything about other datasets. We trained
 a forehead headband (BOAS), froze them, and tested them on Sleep-EDF and, under an analysis plan
 committed before any label was opened, on DOD-H and HMC. Across eight frozen models, Kendall's $\tau$
 between in-domain and external kappa was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and
-$\val{rank}{hmc}{tau}$, and YASA, which came last on the headband, beat every headband model on all three
+$\val{rank}{hmc}{tau}$, and YASA, which came second to last on the headband, beat every headband model on all three
 external datasets. A second pre-registered test scored the same nights from the PSG that BOAS recorded
 beside the headband: with people, nights and labels fixed, changing the amplifier and electrodes moved
 v2 by $\val{psg}{v2}{change}$ and the CNN by \val{psg}{cnn}{change}, contradicting three of four
@@ -94,15 +94,15 @@ confirmatory tests; later analyses are labelled exploratory and logged with date
 
 \subsection{In-domain ranking does not predict external ranking}
 
-On BOAS the CNN variants rank first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa},
-ahead of v2 (\val{boas}{v2}{kappa}) and YASA (\val{boas}{yasa}{kappa}); on every external dataset the
+On BOAS six of the seven CNN variants rank first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa},
+ahead of v2 (\val{boas}{v2}{kappa}), YASA (\val{boas}{yasa}{kappa}) and the class-balanced CNN; on every external dataset the
 order changes (Figure~\ref{fig:ranking}, Table~\ref{tab:kappa}). Kendall's $\tau$ between BOAS and
 external kappa was $\val{rank}{sleep_edf}{tau}$ on Sleep-EDF, $\val{rank}{dodh}{tau}$ on DOD-H and
 $\val{rank}{hmc}{tau}$ on HMC. Widening the test to all \val{rankx}{all}{models} headband models,
 including retrained CNNs and extra seeds, gave $\val{rankx}{sleep_edf}{tau}$, $\val{rankx}{dodh}{tau}$
 and $\val{rankx}{hmc}{tau}$; we read it as support, not a separate test, because several of its models are seeds of one recipe. The class-balanced CNN, the weakest frozen model on BOAS
 (\val{boas}{cnn_balanced}{kappa}), was the best headband model on DOD-H (\val{dodh}{cnn_balanced}{kappa})
-and HMC (\val{hmc}{cnn_balanced}{kappa}). YASA came last on the headband yet beat the best headband
+and HMC (\val{hmc}{cnn_balanced}{kappa}). YASA came second to last on the headband yet beat the best headband
 model, chosen after the fact, by \val{rankx}{sleep_edf}{yasadiff}, \val{rankx}{dodh}{yasadiff} and
 \val{rankx}{hmc}{yasadiff} in kappa: what a model was trained on mattered more than how it ranked at home.
 

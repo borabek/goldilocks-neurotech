@@ -49,7 +49,7 @@ clone, in CI on every push to `main`. More detail in
   19 models, including retrained ones and extra seeds, did not
   change that. The weakest frozen CNN on the headband was the best headband model on DOD-H and HMC.
 - What a model was trained on mattered more than its rank at home. YASA, trained on clinical PSG, was
-  the worst model on the headband and the best on all three clinical-style datasets (kappa 0.655
+  second to last on the headband and the best on all three clinical-style datasets (kappa 0.655
   on DOD-H and 0.614 on HMC; the human scorers on DOD-H range from
   0.690 to 0.789).
 - A label-free gain correction, fixed in advance, helps v2 where the amplitude mismatch is large

@@ -260,6 +260,10 @@ RETIRED = [
     ('about a tenth of a kappa', 'results/population_arm: the population costs the CNN 0.132'),
     ('every headband model in both cohorts', 'results/derivation_arm: v2 with the gain correction does '
      'best on C3-M2 in DOD-O; the statement holds for v2 and the CNN'),
+    ('came last on the headband', 'results/paper/benchmark.json: YASA is second to last on BOAS (0.532); '
+     'the class-balanced CNN is last (0.479)'),
+    ('worst model on the headband', 'same'),
+    ('yasa, last on the headband', 'same, in the EMBC version'),
 ]
 
 # Every .tex and .md in the repository is read, except the records whose job is to quote the

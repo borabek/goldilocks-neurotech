@@ -16,7 +16,7 @@
 
 \title{\Large\bfseries The recorder is not what breaks it:\\a pre-registered test of forehead-EEG sleep staging on unseen datasets}
 \author{Bora Ilban Bayrakci\\[1pt]\small University of Essex\\\small\texttt{bb24661@essex.ac.uk}\\\small\href{https://orcid.org/0009-0006-1059-4019}{ORCID: 0009-0006-1059-4019}}
-\date{\small Preprint, not peer reviewed. December 2026, version 1.2.2, \href{https://doi.org/10.5281/zenodo.25547978}{doi:10.5281/zenodo.25547978}.\\Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
+\date{\small Preprint, not peer reviewed. December 2026, version 1.2.3, \href{https://doi.org/10.5281/zenodo.25547978}{doi:10.5281/zenodo.25547978}.\\Code, results and pre-registration: \url{https://github.com/borabek/goldilocks-neurotech}}
 
 \begin{document}
 \maketitle
@@ -28,7 +28,7 @@ were trained on a two-channel forehead headband (BOAS), frozen, and tested on Sl
 
 It does not. Across eight frozen headband models, Kendall's $\tau$ between headband kappa and
 external kappa was $\val{rank}{sleep_edf}{tau}$, $\val{rank}{dodh}{tau}$ and \val{rank}{hmc}{tau}.
-YASA, trained on clinical recordings, came last on the headband and beat every headband model on all
+YASA, trained on clinical recordings, came second to last on the headband and beat every headband model on all
 three clinical-style datasets: what a model was trained on mattered more than how it ranked at home.
 
 Four pre-registered tests then asked what the gap is made of, each changing one thing.
@@ -166,9 +166,10 @@ every change to the plan is logged, with its date, in the deviations section of 
 \subsection{In-domain ranking does not predict external ranking}
 \label{sec:ranking}
 
-Figure~\ref{fig:ranking} and Table~\ref{tab:bench} give the main result. On BOAS the CNN variants come
-first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa}, ahead of v2
-(\val{boas}{v2}{kappa}) and YASA (\val{boas}{yasa}{kappa}). On every external dataset the order changes.
+Figure~\ref{fig:ranking} and Table~\ref{tab:bench} give the main result. On BOAS six of the seven CNN
+variants come first, with kappa up to \val{boas}{cnn_context_sqrtbalanced}{kappa}, ahead of v2
+(\val{boas}{v2}{kappa}), YASA (\val{boas}{yasa}{kappa}) and the class-balanced CNN
+(\val{boas}{cnn_balanced}{kappa}). On every external dataset the order changes.
 Across the eight frozen headband models, Kendall's $\tau$ between BOAS kappa and external kappa was
 $\val{rank}{sleep_edf}{tau}$ on Sleep-EDF, $\val{rank}{dodh}{tau}$ on DOD-H and $\val{rank}{hmc}{tau}$
 on HMC, none of them positive enough to choose by. Eight is a small sample, so I widened the test to
@@ -187,7 +188,7 @@ eight-model result, not as a separate test. Either way, the model with the best 
 class-balanced CNN, the weakest of the frozen models on BOAS (\val{boas}{cnn_balanced}{kappa}), was the
 best headband model on DOD-H (\val{dodh}{cnn_balanced}{kappa}) and HMC (\val{hmc}{cnn_balanced}{kappa}).
 
-YASA never saw the headband and came last on it, yet it was the best model on all three external
+YASA never saw the headband and scored below seven of the eight headband models on it, yet it was the best model on all three external
 datasets. Against the best headband model on each, chosen after the fact and so flattered by the
 comparison, its kappa was higher by \val{rankx}{sleep_edf}{yasadiff}
 [\val{rankx}{sleep_edf}{yasadiff_lo}, \val{rankx}{sleep_edf}{yasadiff_hi}] on Sleep-EDF,
@@ -637,8 +638,8 @@ orders these datasets by difficulty, it is not how current their scoring rules a
 The practical lesson is about selection. If a model is going to a new device, choose it on validation
 data that looks like that device, not only on held-out people from the old one. Here the in-domain
 score was close to useless for that choice. The most useful single fact was one the in-domain score
-could not have shown. YASA was not robust to a change of device either: it was the worst model on the
-headband. It won on the three clinical-style datasets because it had been trained on recordings like
+could not have shown. YASA was not robust to a change of device either: on the headband it
+scored below seven of the eight models trained there. It won on the three clinical-style datasets because it had been trained on recordings like
 them. What a model was trained on predicted where it worked far better than how it ranked on held-out
 people from its own device.
 
@@ -758,11 +759,12 @@ all.
 The repository linked above holds all code, the frozen models, every saved prediction and metric file,
 the pre-registration with its amendments and deviations, and the scripts that produce every figure and
 number in this paper. Raw recordings are downloaded from their original sources by scripts in the
-repository. This is version 1.2.2 of the paper and it describes release v1.2.2. The Zenodo concept DOI \texttt{10.5281/zenodo.25105386} resolves to the latest version and lists every earlier one. v1.1.0 corrected two DOD-H
+repository. This is version 1.2.3 of the paper and it describes release v1.2.3. The Zenodo concept DOI \texttt{10.5281/zenodo.25105386} resolves to the latest version and lists every earlier one. v1.1.0 corrected two DOD-H
 recordings that v1.0.0 scored against labels half an hour out of step with the signal; v1.2.0 added
 the RBD arm and the twenty-seed study and withdrew the additivity claim described above; v1.2.1
-corrects errors found in a last read before posting, and v1.2.2 corrects sentences that a full reread after
-posting found did not match their results; no result changed in v1.2.2. What
+corrects errors found in a last read before posting, v1.2.2 corrects sentences that a full reread after
+posting found did not match their results, and v1.2.3 corrects YASA's place on the headband, which earlier versions
+gave as last when it is second to last; no result changed in v1.2.2 or v1.2.3. What
 moved at each step is set out in the repository's correction note and release notes.
 
 \section*{Ethics, funding and interests}
